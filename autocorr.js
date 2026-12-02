@@ -5,8 +5,6 @@
 // those peaks (in lattice units) make natural "step" directions for a
 // random walk that tends to land the viewport on self-similar features.
 
-import { computeFFT2D } from './fft.js';
-
 // Radix-2 in-place FFT (re/im arrays). Mirrors the one in fft.js but kept
 // local so this module is self-contained for inverse transforms.
 function fft1d(re, im, inverse) {
@@ -86,9 +84,15 @@ function fft2d(re, im, N, inverse) {
 // Compute the top-2 autocorrelation displacement vectors (in lattice units).
 // `data` is a Float32Array (size*size). `zoom` converts pixel lags into
 // lattice units. Returns an array of up to 2 {dx, dy, strength} entries.
-export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width) {
-  console.group('[autocorr] topAutocorrVectors');
-  console.log('inputs:', {
+export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width, opts = {}) {
+  const verbose = opts.verbose !== false;
+  const logGroup = (...a) => verbose && console.group(...a);
+  const log = (...a) => verbose && console.log(...a);
+  const warn = (...a) => verbose && console.warn(...a);
+  const logGroupEnd = () => verbose && console.groupEnd();
+
+  logGroup('[autocorr] topAutocorrVectors');
+  log('inputs:', {
     dataLength: data ? data.length : null,
     width,
     height,
@@ -96,16 +100,16 @@ export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width)
     maxN,
   });
   if (!data || data.length === 0) {
-    console.warn('[autocorr] empty/missing data array');
-    console.groupEnd();
+    warn('[autocorr] empty/missing data array');
+    logGroupEnd();
     return [];
   }
   const minDim = Math.min(width, height);
   const N = largestPow2LE(Math.min(minDim, maxN));
-  console.log('[autocorr] downsample grid N =', N, '(expected N*N =', N * N, ')');
+  log('[autocorr] downsample grid N =', N, '(expected N*N =', N * N, ')');
   if (N < 2) {
-    console.warn('[autocorr] N < 2, grid too small to analyze');
-    console.groupEnd();
+    warn('[autocorr] N < 2, grid too small to analyze');
+    logGroupEnd();
     return [];
   }
    // Zero-pad to M = 2*N so Wiener-Khinchin computes linear (non-circular)
@@ -146,7 +150,7 @@ export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width)
     }
   }
   mean /= N * N;
-  console.log('[autocorr] downsample stats:', {
+  log('[autocorr] downsample stats:', {
     scaleX,
     scaleY,
     mean,
@@ -156,12 +160,12 @@ export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width)
     nonFinite,
   });
   if (dsMax - dsMin < 1e-12) {
-    console.warn(
+    warn(
       '[autocorr] field is (nearly) constant after downsampling — autocorrelation will be flat and no off-center peaks will be found.'
     );
   }
   if (nonFinite > 0) {
-    console.warn('[autocorr]', nonFinite, 'non-finite samples in downsampled field');
+    warn('[autocorr]', nonFinite, 'non-finite samples in downsampled field');
   }
    // Place zero-mean samples into the top-left N x N quadrant of the M x M buffer.
    for (let y = 0; y < N; y++) {
@@ -193,7 +197,7 @@ export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width)
       if (v < acMin) acMin = v;
       if (v > acMax) acMax = v;
     }
-    console.log('[autocorr] raw AC (pre-shift) stats:', {
+    log('[autocorr] raw AC (pre-shift) stats:', {
       acMin,
       acMax,
       acNonFinite,
@@ -243,7 +247,7 @@ export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width)
     }
   }
   candidates.sort((a, b) => b.v - a.v);
-  console.log('[autocorr] candidate peaks:', {
+  log('[autocorr] candidate peaks:', {
     count: candidates.length,
     skippedNearCenter: belowMinR,
     top5: candidates.slice(0, 5).map((c) => ({
@@ -253,7 +257,7 @@ export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width)
     })),
   });
   if (candidates.length === 0) {
-    console.warn(
+    warn(
       '[autocorr] no off-center local maxima with v > 0 found. ' +
         'Field may be too smooth/constant or autocorrelation degenerate.'
     );
@@ -278,7 +282,7 @@ export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width)
     picked.push({ rdx: c.dx, rdy: c.dy, strength: c.v });
     if (picked.length >= 2) break;
   }
-  console.log('[autocorr] picked (after dedup):', {
+  log('[autocorr] picked (after dedup):', {
     dedupR,
     count: picked.length,
     picked: picked.map((p) => ({ rdx: p.rdx, rdy: p.rdy, strength: p.strength })),
@@ -292,7 +296,7 @@ export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width)
     dy: p.rdy * scaleY * zoom,
     strength: p.strength,
   }));
-  console.log('[autocorr] final vectors (lattice units):', result);
-  console.groupEnd();
+  log('[autocorr] final vectors (lattice units):', result);
+  logGroupEnd();
   return result;
 }

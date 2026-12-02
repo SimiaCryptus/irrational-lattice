@@ -1,0 +1,56 @@
+{
+  "experiment": "suite2-hyperuniformity-spectral",
+  "defaults": {
+    "size": 128,
+    "alphaScale": 0.08,
+    "upsample": 1,
+    "zoom": "1/1",
+    "normMode": "minmax",
+    "fftN": 128,
+    "metrics": [
+      "basic",
+      "fft",
+      "autocorr",
+      "hyperuniformity",
+      "seam"
+    ]
+  },
+  "grid": {
+    "D": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      19,
+      29
+    ],
+    "engine": [
+      "exact",
+      "trig"
+    ],
+    "mode": [
+      "magnitude",
+      "snapped"
+    ],
+    "K": [
+      1,
+      3,
+      8,
+      16
+    ],
+    "epsilon": [
+      0.05,
+      0.15,
+      0.3,
+      0.6,
+      1.2
+    ],
+    "seed": [
+      0,
+      1,
+      2
+    ]
+  }
+}

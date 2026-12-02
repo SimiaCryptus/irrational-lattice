@@ -1,0 +1,55 @@
+{
+  "experiment": "suite3-precision-horizon",
+  "defaults": {
+    "size": 64,
+    "engine": "exact",
+    "mode": "snapped",
+    "K": 3,
+    "alphaScale": 0.08,
+    "upsample": 1,
+    "zoom": "1/1",
+    "normMode": "minmax",
+    "fftN": 64,
+    "metrics": [
+      "basic",
+      "seam",
+      "horizon"
+    ]
+  },
+  "grid": {
+    "panX": [
+      256,
+      4096,
+      65536,
+      1048576,
+      16777216,
+      268435456,
+      4294967296,
+      68719476736,
+      1099511627776,
+      17592186044416,
+      281474976710656,
+      4503599627370496
+    ],
+    "D": [
+      2,
+      3,
+      5,
+      7,
+      13,
+      19,
+      29,
+      41
+    ],
+    "epsilon": [
+      0.1,
+      0.3,
+      1
+    ],
+    "seed": [
+      0,
+      1,
+      2
+    ]
+  }
+}

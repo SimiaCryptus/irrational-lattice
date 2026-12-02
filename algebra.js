@@ -82,6 +82,29 @@ export function roundQuadBig(numA, numB, den, D) {
   return m;
 }
 
+/**
+ * Cancellation-free IEEE-754 float64 evaluation of (numA + numB * sqrt(D)) / den
+ * for BigInt numA, numB, den > 0, and square-free D > 1.
+ *
+ * Subtracts large cancelling rational and irrational parts entirely inside
+ * BigInt at 53 bits of fractional precision before converting to Number,
+ * eliminating catastrophic cancellation at arbitrary pan horizons.
+ */
+export function exactRealQuadBig(numA, numB, den, D) {
+  const a = BigInt(numA);
+  const b = BigInt(numB);
+  const q = BigInt(den);
+  const Db = BigInt(D);
+  const SCALE = 1n << 53n; // 2^53
+  const bSqrtScaled = floorSqrtDBig(b * SCALE, Db);
+  const totalScaled = a * SCALE + bSqrtScaled;
+  // Round-to-nearest integer quotient of totalScaled / q.
+  const halfQ = q >> 1n;
+  const quot =
+    totalScaled >= 0n ? (totalScaled + halfQ) / q : (totalScaled - halfQ) / q;
+  return Number(quot) / 9007199254740992; // 2^53
+}
+
 export class QuadField {
   constructor(D) {
     this.D = D;

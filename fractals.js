@@ -11,6 +11,7 @@
  */
 
 import { makeFrequencies, etaAt } from './field.js';
+import { floorSqrtDBig, signQuadBig } from './algebra.js';
 
 const PHI = (1 + Math.sqrt(5)) / 2;
 const PLASTIC = 1.324717957244746;
@@ -19,47 +20,12 @@ function fractCentered(t) {
   return (t - Math.floor(t)) - 0.5;
 }
 
-/**
- * Exact integer floor(sqrt(N)) for BigInt N >= 0 via Newton's method (Part II §6).
- */
-function isqrtBig(N) {
-  if (N < 0n) throw new RangeError('Negative BigInt in isqrtBig');
-  if (N < 2n) return N;
-  let x0 = 1n << BigInt((N.toString(2).length + 1) >> 1);
-  let x1 = (x0 + N / x0) >> 1n;
-  while (x1 < x0) {
-    x0 = x1;
-    x1 = (x0 + N / x0) >> 1n;
-  }
-  return x0;
-}
-
-/**
- * Exact floor(n * sqrt(D)) for signed integer n and positive square-free D.
- * Uses floor(n * sqrt(D)) = sgn(n)*isqrt(n^2 * D) - [n < 0] (Part II §6).
- */
 function exactFloorNSqrtD(nInt, DInt) {
-  const n = BigInt(Math.trunc(nInt));
-  const D = BigInt(Math.trunc(DInt));
-  if (n === 0n) return 0n;
-  const mag = isqrtBig(n * n * D);
-  return n > 0n ? mag : -mag - 1n;
+  return floorSqrtDBig(Math.trunc(nInt), Math.trunc(DInt));
 }
 
-/**
- * Exact sign test in Q(sqrt(D)) for (a + b*sqrt(D)) where a, b are BigInt numerators
- * over a common denominator (Part II §4).
- * Returns -1, 0, or +1 with zero floating-point error.
- */
 function exactSignQuad(a, b, D) {
-  const sA = a > 0n ? 1 : a < 0n ? -1 : 0;
-  const sB = b > 0n ? 1 : b < 0n ? -1 : 0;
-  if (sB === 0) return sA;
-  if (sA === 0) return sB;
-  if (sA === sB) return sA;
-  const diff = a * a - D * b * b;
-  const sDiff = diff > 0n ? 1 : diff < 0n ? -1 : 0;
-  return sA * sDiff;
+  return signQuadBig(a, b, D);
 }
 
 /**

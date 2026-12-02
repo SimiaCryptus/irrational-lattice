@@ -1,0 +1,29 @@
+{
+  "runId": "20261201-230730-d6a0",
+  "subcommand": "sweep",
+  "experiment": "suite5-aliasing-supersample",
+  "timestamp": "2026-12-01T23:07:37.897Z",
+  "gitCommit": "47ffcd8d8498bd7b76c0a2f0c5afb6d06ef4fd23",
+  "gitDirty": true,
+  "nodeVersion": "v22.23.4",
+  "platform": "linux",
+  "cpuCount": 28,
+  "concurrency": 16,
+  "totalRuns": 36,
+  "cliArgs": [
+    "sweep",
+    "--config",
+    "/home/andrew/code/Math/quadratics/irrational_lattice/results/research-agenda/configs/suite5.json",
+    "--concurrency",
+    "16",
+    "--out",
+    "/home/andrew/code/Math/quadratics/irrational_lattice/results/research-agenda/suite5",
+    "--format",
+    "jsonl"
+  ],
+  "timingMs": {
+    "p50": 350.766,
+    "p95": 6810.331
+  },
+  "wallTimeMs": 7322.614
+}

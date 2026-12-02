@@ -1,0 +1,38 @@
+{
+  "experiment": "suite5-aliasing-supersample",
+  "defaults": {
+    "D": 5,
+    "K": 3,
+    "epsilon": 0.3,
+    "size": 128,
+    "zoom": "1/1",
+    "normMode": "minmax",
+    "fftN": 128,
+    "seed": 0,
+    "metrics": [
+      "basic",
+      "fft",
+      "seam"
+    ]
+  },
+  "grid": {
+    "engine": [
+      "exact",
+      "trig"
+    ],
+    "mode": [
+      "magnitude",
+      "snapped"
+    ],
+    "alphaScale": [
+      0.08,
+      0.5,
+      1.5
+    ],
+    "upsample": [
+      1,
+      2,
+      4
+    ]
+  }
+}

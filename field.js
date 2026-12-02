@@ -7,7 +7,7 @@
 // 2. 'trig':  Smooth trigonometric preview field using incommensurate
 //             frequencies derived from sqrt(D).
 
-import { QuadField, floorSqrtDBig, roundQuadBig } from './algebra.js';
+import { QuadField, floorSqrtDBig, roundQuadBig, exactRealQuadBig } from './algebra.js';
 import { rationalApprox } from './rational.js';
 
 // Deterministic pseudo-irrational vector built from sqrt(D) and a seed.
@@ -185,11 +185,17 @@ export function etaExactAt(xNum, yNum, coordDen, params, Db) {
   const ay = Number(numAy) * invDen;
   const by = Number(numBy) * invDen;
 
+  // Cancellation-free real embedding computed in BigInt at 53-bit precision.
+  const rx = exactRealQuadBig(numAx, numBx, denBig, Db);
+  const ry = exactRealQuadBig(numAy, numBy, denBig, Db);
+
   return {
     pair: [
       [ax, bx],
       [ay, by],
     ],
+    rx,
+    ry,
     numAx,
     numBx,
     numAy,
@@ -283,9 +289,9 @@ export function computeField(opts) {
           const ay = e[1][0],
             by = e[1][1];
 
-          // Real embedding a + b*sqrt(D) and Galois conjugate a - b*sqrt(D).
-          const rx = field.toReal(e[0]);
-          const ry = field.toReal(e[1]);
+          // Real embedding a + b*sqrt(D) (cancellation-free in exact mode) and Galois conjugate.
+          const rx = exactInfo ? exactInfo.rx : field.toReal(e[0]);
+          const ry = exactInfo ? exactInfo.ry : field.toReal(e[1]);
           const cx = field.conj(e[0]);
           const cy = field.conj(e[1]);
 
@@ -310,13 +316,8 @@ export function computeField(opts) {
               const snapX = roundQuadBig(totAx, totBx, totDen, field.Db);
               const snapY = roundQuadBig(totAy, totBy, totDen, field.Db);
 
-              const invTot = 1 / Number(totDen);
-              const dx =
-                Number(totAx - snapX * totDen) * invTot +
-                Number(totBx) * invTot * field.sqrtD;
-              const dy =
-                Number(totAy - snapY * totDen) * invTot +
-                Number(totBy) * invTot * field.sqrtD;
+              const dx = exactRealQuadBig(totAx - snapX * totDen, totBx, totDen, field.Db);
+              const dy = exactRealQuadBig(totAy - snapY * totDen, totBy, totDen, field.Db);
               return Math.hypot(dx, dy);
             }
             const tx = xo + epsilon * rx;
@@ -398,9 +399,13 @@ export function computeField(opts) {
       analyticMax = Math.SQRT1_2; // sqrt(2)/2
       break;
     case 'conjugate':
+      analyticMax = Math.SQRT2 * HK * (1 + field.sqrtD);
+      break;
     case 'magnitude':
     default:
-      analyticMax = Math.SQRT2 * HK * (1 + field.sqrtD);
+      // In exact mode, each centered fractional part lies in [-1/2, 1/2), so
+      // |r_x|, |r_y| <= H_K / 2 and ||r||_2 <= (sqrt(2)/2) * H_K.
+      analyticMax = engine === 'exact' ? Math.SQRT1_2 * HK : Math.SQRT2 * HK * (1 + field.sqrtD);
       break;
   }
 

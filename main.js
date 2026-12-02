@@ -5,6 +5,7 @@ import { computeFractalField } from './fractals.js';
 import { renderField } from './render.js';
 import { computeFFT2D, renderFFT3D } from './fft.js';
 import { topAutocorrVectors } from './autocorr.js';
+import { stepAutocorrWalk } from './walk.js';
 import { wireRationalControls, rationalApprox } from './rational.js';
 import { FieldAudio } from './audio.js';
 
@@ -117,7 +118,11 @@ function hashToState() {
   const params = new URLSearchParams(hash);
   restoringFromHash = true;
   for (const key of Object.keys(controls)) {
-     if (controls[key] && params.has(key)) controls[key].value = params.get(key);
+    if (controls[key] && params.has(key)) controls[key].value = params.get(key);
+  }
+  if (params.has('size')) {
+    const sizeInputEl = document.getElementById('sizeInput');
+    if (sizeInputEl) sizeInputEl.value = params.get('size');
   }
    if (params.has('panX')) view.panX = parseRationalParam(params.get('panX'), 0);
    if (params.has('panY')) view.panY = parseRationalParam(params.get('panY'), 0);
@@ -720,7 +725,7 @@ function computeAutocorrVectors() {
     // not be populated by the time we read it here.)
     const opts = readOpts();
     updateOutputs(opts);
-    const result = computeField(opts);
+    const result = evaluateSelectedField(opts);
     renderField(canvas, result, opts);
     lastResult = result;
     lastOpts = opts;
@@ -760,15 +765,9 @@ function acWalkStep() {
     computeAutocorrVectors();
     if (!acVectors) return;
   }
-  // Random signed combination of the available vectors.
-  for (const v of acVectors) {
-    const sign = Math.random() < 0.5 ? -1 : 1;
-    // Only take a vector ~half the time so steps vary in length.
-    if (Math.random() < 0.5) {
-      view.panX += sign * v.dx;
-      view.panY += sign * v.dy;
-    }
-  }
+  const next = stepAutocorrWalk(view.panX, view.panY, acVectors, Math.random);
+  view.panX = next.panX;
+  view.panY = next.panY;
   regenerate();
 }
 acCompute.addEventListener('click', computeAutocorrVectors);
@@ -866,3 +865,31 @@ window.addEventListener('hashchange', () => {
   if (restoringFromHash) return;
   if (hashToState()) regenerate();
 });
+
+// Read-only automation & parity verification hook (used by Playwright `verify`).
+window.__IRRATIONAL_LATTICE__ = {
+  getState() {
+    return {
+      opts: lastOpts ? { ...lastOpts } : null,
+      stats: lastResult
+        ? {
+            rawMin: lastResult.rawMin ?? lastResult.min,
+            rawMax: lastResult.rawMax ?? lastResult.max,
+            min: lastResult.min,
+            max: lastResult.max,
+            irrRMS: lastResult.irrRMS,
+            nyquistRatio: lastResult.nyquistRatio,
+            width: lastResult.width,
+            height: lastResult.height,
+          }
+        : null,
+      acVectors: acVectors ? acVectors.map((v) => ({ ...v })) : null,
+      pending: pending !== null,
+      hash: window.location.hash,
+    };
+  },
+  getFieldSample(indices) {
+    if (!lastResult || !lastResult.data) return null;
+    return indices.map((idx) => lastResult.data[idx]);
+  },
+};

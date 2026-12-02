@@ -1,0 +1,20 @@
+{
+  "experiment": "pilot-exact-vs-trig",
+  "defaults": {
+    "size": 128,
+    "upsample": 1,
+    "zoom": "1/1",
+    "normMode": "minmax",
+    "fftN": 64,
+    "metrics": ["basic", "fft", "autocorr", "hyperuniformity", "seam"]
+  },
+  "grid": {
+    "D": [2, 5, 13],
+    "engine": ["exact", "trig"],
+    "mode": ["magnitude", "snapped"],
+    "K": [3],
+    "alphaScale": [0.08],
+    "epsilon": [0.3],
+    "seed": [0]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "runId": "20261201-230738-f18c",
+  "subcommand": "walk",
+  "timestamp": "2026-12-01T23:07:40.493Z",
+  "gitCommit": "47ffcd8d8498bd7b76c0a2f0c5afb6d06ef4fd23",
+  "gitDirty": true,
+  "nodeVersion": "v22.23.4",
+  "platform": "linux",
+  "cpuCount": 28,
+  "cliArgs": [
+    "walk",
+    "--D",
+    "2",
+    "--engine",
+    "exact",
+    "--mode",
+    "magnitude",
+    "--K",
+    "3",
+    "--alpha",
+    "0.08",
+    "--size",
+    "64",
+    "--steps",
+    "40",
+    "--seed",
+    "0",
+    "--out",
+    "/home/andrew/code/Math/quadratics/irrational_lattice/results/research-agenda/suite4/walk_D2_exact_s0",
+    "--format",
+    "jsonl",
+    "--quiet"
+  ],
+  "opts": {
+    "D": 2,
+    "engine": "exact",
+    "mode": "magnitude",
+    "K": 3,
+    "alphaScale": 0.08,
+    "epsilon": 0.3,
+    "eps": 0.3,
+    "seed": 0,
+    "size": 64,
+    "width": 64,
+    "height": 64,
+    "upsample": 1,
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "offsetX": 0,
+    "offsetY": 0,
+    "normMode": "minmax",
+    "fractalIter": 14,
+    "cmap": "viridis",
+    "cmap2d": "none"
+  },
+  "steps": 40,
+  "sampleEvery": 1,
+  "acVectors": [
+    {
+      "dx": -8,
+      "dy": -25,
+      "strength": 0.0027348503453486395
+    },
+    {
+      "dx": 20,
+      "dy": -20,
+      "strength": 0.0023924772330596047
+    }
+  ],
+  "wallTimeMs": 2437.682
+}

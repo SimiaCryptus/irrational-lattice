@@ -1,0 +1,38 @@
+{
+  "experiment": "suite1-baseline-validation",
+  "defaults": {
+    "K": 1,
+    "alphaScale": 0.08,
+    "epsilon": 0.3,
+    "seed": 0,
+    "upsample": 1,
+    "zoom": "1/1",
+    "normMode": "minmax",
+    "fftN": 128,
+    "metrics": [
+      "basic",
+      "fft",
+      "autocorr",
+      "seam"
+    ]
+  },
+  "grid": {
+    "D": [
+      2,
+      3,
+      5
+    ],
+    "engine": [
+      "exact",
+      "trig"
+    ],
+    "mode": [
+      "magnitude",
+      "snapped"
+    ],
+    "size": [
+      128,
+      256
+    ]
+  }
+}
