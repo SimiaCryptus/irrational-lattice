@@ -100,8 +100,7 @@ export function exactRealQuadBig(numA, numB, den, D) {
   const totalScaled = a * SCALE + bSqrtScaled;
   // Round-to-nearest integer quotient of totalScaled / q.
   const halfQ = q >> 1n;
-  const quot =
-    totalScaled >= 0n ? (totalScaled + halfQ) / q : (totalScaled - halfQ) / q;
+  const quot = totalScaled >= 0n ? (totalScaled + halfQ) / q : (totalScaled - halfQ) / q;
   return Number(quot) / 9007199254740992; // 2^53
 }
 

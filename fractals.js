@@ -17,7 +17,7 @@ const PHI = (1 + Math.sqrt(5)) / 2;
 const PLASTIC = 1.324717957244746;
 
 function fractCentered(t) {
-  return (t - Math.floor(t)) - 0.5;
+  return t - Math.floor(t) - 0.5;
 }
 
 function exactFloorNSqrtD(nInt, DInt) {
@@ -33,13 +33,13 @@ function exactSignQuad(a, b, D) {
  * r_bar = a - b*sqrt(D), and the quadratic field norm N(xi) = a^2 - D*b^2.
  */
 function evalAlgebraicJet(x1, x2, freqs, sqrtD, D) {
-   const e = etaAt(x1, x2, freqs);
-   const ax = e[0][0];
-   const bx = e[0][1];
-   const ay = e[1][0];
-   const by = e[1][1];
-   const rx = ax + bx * sqrtD;
-   const ry = ay + by * sqrtD;
+  const e = etaAt(x1, x2, freqs);
+  const ax = e[0][0];
+  const bx = e[0][1];
+  const ay = e[1][0];
+  const by = e[1][1];
+  const rx = ax + bx * sqrtD;
+  const ry = ay + by * sqrtD;
   // Galois conjugate embedding sigma_-(a + b*sqrt(D)) = a - b*sqrt(D)
   const rxConj = ax - bx * sqrtD;
   const ryConj = ay - by * sqrtD;
@@ -58,7 +58,7 @@ function evalAlgebraicJet(x1, x2, freqs, sqrtD, D) {
  */
 function pixelSnapJulia(x1, x2, freqs, sqrtD, D, opts) {
   const maxIter = opts.fractalIter || 18;
-   const eps = opts.epsilon ?? opts.eps ?? 0.35;
+  const eps = opts.epsilon ?? opts.eps ?? 0.35;
   const gamma = opts.snapGravity ?? 0.42;
   const lockTol2 = 1e-5;
 
@@ -112,7 +112,7 @@ function pixelSnapJulia(x1, x2, freqs, sqrtD, D, opts) {
  */
 function pixelGaloisCarpet(x1, x2, freqs, sqrtD, D, opts) {
   const maxIter = opts.fractalIter || 14;
-   const eps = opts.epsilon ?? opts.eps ?? 0.4;
+  const eps = opts.epsilon ?? opts.eps ?? 0.4;
   const windowRadius = opts.cutWindow || 1.25;
 
   let zx = x1;
@@ -165,8 +165,8 @@ function pixelBeattyCascade(x1, x2, freqs, sqrtD, D, opts) {
   const DInt = Math.max(2, Math.round(D));
 
   // Precompute golden rotation cos/sin
-  const cosA = Math.cos(2 * Math.PI / PHI);
-  const sinA = Math.sin(2 * Math.PI / PHI);
+  const cosA = Math.cos((2 * Math.PI) / PHI);
+  const sinA = Math.sin((2 * Math.PI) / PHI);
 
   let ux = x1 * (opts.alphaScale || 0.08) * 16.0;
   let uy = x2 * (opts.alphaScale || 0.08) * 16.0;
@@ -188,8 +188,8 @@ function pixelBeattyCascade(x1, x2, freqs, sqrtD, D, opts) {
     const floor2 = Number(exactFloorNSqrtD(n2, DInt));
 
     // Exact algebraic integer pair (a, b) = (-floor(n*sqrt(D)), n)
-    const frac1 = (n1 * sqrtD - floor1) - 0.5;
-    const frac2 = (n2 * sqrtD - floor2) - 0.5;
+    const frac1 = n1 * sqrtD - floor1 - 0.5;
+    const frac2 = n2 * sqrtD - floor2 - 0.5;
 
     // Galois conjugate of the exact fractional part: a - b*sqrt(D) normalized
     const conjWave = Math.sin(2 * Math.PI * (floor1 * PHI - floor2 / PLASTIC));
@@ -228,8 +228,10 @@ function pixelDiophantineFlame(x1, x2, freqs, sqrtD, D, opts) {
   ty = ty - Math.floor(ty);
 
   // Convergent denominators k_n = a_n * k_{n-1} + k_{n-2}
-  let kx0 = 0, kx1 = 1;
-  let ky0 = 0, ky1 = 1;
+  let kx0 = 0,
+    kx1 = 1;
+  let ky0 = 0,
+    ky1 = 1;
   let brjunoSum = 0;
   let nobleScore = 0;
   let weight = 0.5;
@@ -247,8 +249,10 @@ function pixelDiophantineFlame(x1, x2, freqs, sqrtD, D, opts) {
 
     const kx2 = ax * kx1 + kx0;
     const ky2 = ay * ky1 + ky0;
-    kx0 = kx1; kx1 = Math.min(kx2, 1e12);
-    ky0 = ky1; ky1 = Math.min(ky2, 1e12);
+    kx0 = kx1;
+    kx1 = Math.min(kx2, 1e12);
+    ky0 = ky1;
+    ky1 = Math.min(ky2, 1e12);
 
     // Brjuno-like diophantine sum: explodes near small-denominator rationals (Arnold tongues)
     brjunoSum += weight * Math.log1p(ax + ay);
@@ -271,7 +275,7 @@ function pixelDiophantineFlame(x1, x2, freqs, sqrtD, D, opts) {
  * compares IEEE-754 float64 rounding against the exact BigInt sign test in Q(sqrt(D)).
  */
 function pixelHorizonCatastrophe(x1, x2, freqs, sqrtD, D, opts) {
-   const eps = opts.epsilon ?? opts.eps ?? 0.45;
+  const eps = opts.epsilon ?? opts.eps ?? 0.45;
   const DInt = BigInt(Math.max(2, Math.round(D)));
   const jet = evalAlgebraicJet(x1, x2, freqs, sqrtD, D);
 
@@ -304,11 +308,15 @@ function pixelHorizonCatastrophe(x1, x2, freqs, sqrtD, D, opts) {
   for (let b = 8; b <= 52; b += 2) {
     const panHorizon = Math.pow(2, b);
     // Simulate evaluating phase & snap at extreme pan (x + panHorizon) - panHorizon
-    const shiftedX = (x1 + panHorizon) + eps * Math.sin(2 * Math.PI * ((x1 + panHorizon) * sqrtD));
-    const floatSnapX = Math.round(shiftedX - panHorizon + eps * (jet.rx - Math.sin(2 * Math.PI * x1 * sqrtD)));
+    const shiftedX = x1 + panHorizon + eps * Math.sin(2 * Math.PI * ((x1 + panHorizon) * sqrtD));
+    const floatSnapX = Math.round(
+      shiftedX - panHorizon + eps * (jet.rx - Math.sin(2 * Math.PI * x1 * sqrtD))
+    );
 
-    const shiftedY = (x2 + panHorizon) + eps * Math.cos(2 * Math.PI * ((x2 + panHorizon) * PHI));
-    const floatSnapY = Math.round(shiftedY - panHorizon + eps * (jet.ry - Math.cos(2 * Math.PI * x2 * PHI)));
+    const shiftedY = x2 + panHorizon + eps * Math.cos(2 * Math.PI * ((x2 + panHorizon) * PHI));
+    const floatSnapY = Math.round(
+      shiftedY - panHorizon + eps * (jet.ry - Math.cos(2 * Math.PI * x2 * PHI))
+    );
 
     if (floatSnapX !== exactSnapX || floatSnapY !== exactSnapY) {
       disagreementCount++;
@@ -317,11 +325,11 @@ function pixelHorizonCatastrophe(x1, x2, freqs, sqrtD, D, opts) {
   }
 
   // Distance to the undecidable half-integer boundary a' + b*sqrt(D) = 0
-  const seamDistX = Math.abs((x1 + eps * jet.rx) - (mCand + 0.5));
-  const seamDistY = Math.abs((x2 + eps * jet.ry) - (nCand + 0.5));
+  const seamDistX = Math.abs(x1 + eps * jet.rx - (mCand + 0.5));
+  const seamDistY = Math.abs(x2 + eps * jet.ry - (nCand + 0.5));
   const seamProximity = -Math.log(Math.min(seamDistX, seamDistY) + 1e-7);
 
-  const v1 = (53 - firstFlipBit) + 0.35 * seamProximity;
+  const v1 = 53 - firstFlipBit + 0.35 * seamProximity;
   const v2 = disagreementCount / 23.0;
   return [v1, v2];
 }
@@ -333,33 +341,33 @@ function pixelHorizonCatastrophe(x1, x2, freqs, sqrtD, D, opts) {
  * with conjugate embedding r_bar = a - b*sqrt(D) in a area-preserving kick map.
  */
 function computeQuasicrystalAttractor(opts, freqs, sqrtD, D) {
-   const { width: W, height: H, zoom = 1, panX = 0, panY = 0, offsetX = 0, offsetY = 0 } = opts;
+  const { width: W, height: H, zoom = 1, panX = 0, panY = 0, offsetX = 0, offsetY = 0 } = opts;
   const values = new Float32Array(W * H);
   const values2 = new Float32Array(W * H);
 
-   const step = zoom;
+  const step = zoom;
   const spanX = W * step;
   const spanY = H * step;
   const cx = panX + offsetX;
   const cy = panY + offsetY;
 
-   const eps = opts.epsilon ?? opts.eps ?? 0.35;
+  const eps = opts.epsilon ?? opts.eps ?? 0.35;
   const numSeeds = 64;
   const stepsPerSeed = Math.max(4000, Math.floor((W * H * 6) / numSeeds));
 
   let maxDensity = 1;
-   let irrSumSq = 0;
-   let irrCount = 0;
+  let irrSumSq = 0;
+  let irrCount = 0;
 
   for (let s = 0; s < numSeeds; s++) {
     // Seed points distributed by plastic/golden low-discrepancy sequence
-    let x = cx + (fractCentered(s * PHI) * spanX);
-    let y = cy + (fractCentered(s * PLASTIC) * spanY);
+    let x = cx + fractCentered(s * PHI) * spanX;
+    let y = cy + fractCentered(s * PLASTIC) * spanY;
 
     for (let i = 0; i < stepsPerSeed; i++) {
       const jet = evalAlgebraicJet(x, y, freqs, sqrtD, D);
-       irrSumSq += jet.bx * jet.bx + jet.by * jet.by;
-       irrCount++;
+      irrSumSq += jet.bx * jet.bx + jet.by * jet.by;
+      irrCount++;
 
       // Symplectic-style twist coupling real and Galois conjugate embeddings
       const nx = x + eps * jet.rx + 0.15 * eps * jet.ryConj;
@@ -388,35 +396,35 @@ function computeQuasicrystalAttractor(opts, freqs, sqrtD, D) {
 
   // Log-density tone mapping
   const logMax = Math.log1p(maxDensity);
-   let minV = Infinity,
-     maxV = -Infinity;
-   let min2 = Infinity,
-     max2 = -Infinity;
+  let minV = Infinity,
+    maxV = -Infinity;
+  let min2 = Infinity,
+    max2 = -Infinity;
   for (let i = 0; i < values.length; i++) {
-     const v = Math.log1p(values[i]) / (logMax || 1);
-     values[i] = v;
-     if (v < minV) minV = v;
-     if (v > maxV) maxV = v;
-     const v2 = values2[i];
-     if (v2 < min2) min2 = v2;
-     if (v2 > max2) max2 = v2;
+    const v = Math.log1p(values[i]) / (logMax || 1);
+    values[i] = v;
+    if (v < minV) minV = v;
+    if (v > maxV) maxV = v;
+    const v2 = values2[i];
+    if (v2 < min2) min2 = v2;
+    if (v2 > max2) max2 = v2;
   }
 
   return {
-     data: values,
-     chan2: values2,
+    data: values,
+    chan2: values2,
     values,
     values2,
-     min: minV,
-     max: maxV,
-     rawMin: minV,
-     rawMax: maxV,
-     min2,
-     max2,
+    min: minV,
+    max: maxV,
+    rawMin: minV,
+    rawMax: maxV,
+    min2,
+    max2,
     width: W,
     height: H,
-     irrRMS: irrCount > 0 ? Math.sqrt(irrSumSq / irrCount) : 0,
-    nyquistRatio: (opts.alphaScale || 0.08) * step
+    irrRMS: irrCount > 0 ? Math.sqrt(irrSumSq / irrCount) : 0,
+    nyquistRatio: (opts.alphaScale || 0.08) * step,
   };
 }
 
@@ -442,23 +450,23 @@ export function computeFractalField(opts) {
     panY = 0,
     offsetX = 0,
     offsetY = 0,
-    fractalMode = 'snap_julia'
+    fractalMode = 'snap_julia',
   } = opts;
-   const W = opts.width || opts.size || 256;
-   const H = opts.height || opts.size || 256;
-   const upsample = opts.upsample && opts.upsample > 1 ? Math.min(8, Math.round(opts.upsample)) : 1;
+  const W = opts.width || opts.size || 256;
+  const H = opts.height || opts.size || 256;
+  const upsample = opts.upsample && opts.upsample > 1 ? Math.min(8, Math.round(opts.upsample)) : 1;
 
   const sqrtD = Math.sqrt(D);
-   const freqs = makeFrequencies(D, K, alphaScale, seed);
+  const freqs = makeFrequencies(D, K, alphaScale, seed);
 
   if (fractalMode === 'quasicrystal_attractor') {
-     return computeQuasicrystalAttractor({ ...opts, width: W, height: H }, freqs, sqrtD, D);
+    return computeQuasicrystalAttractor({ ...opts, width: W, height: H }, freqs, sqrtD, D);
   }
 
   const values = new Float32Array(W * H);
   const values2 = new Float32Array(W * H);
 
-   const step = zoom;
+  const step = zoom;
   const halfW = W * 0.5;
   const halfH = H * 0.5;
   const ox = panX + offsetX;
@@ -483,55 +491,54 @@ export function computeFractalField(opts) {
       kernel = pixelSnapJulia;
       break;
   }
-   let minV = Infinity,
-     maxV = -Infinity;
-   let min2 = Infinity,
-     max2 = -Infinity;
-   const invU = 1 / upsample;
-   const invU2 = 1 / (upsample * upsample);
-
+  let minV = Infinity,
+    maxV = -Infinity;
+  let min2 = Infinity,
+    max2 = -Infinity;
+  const invU = 1 / upsample;
+  const invU2 = 1 / (upsample * upsample);
 
   for (let j = 0; j < H; j++) {
     const rowOffset = j * W;
     for (let i = 0; i < W; i++) {
-       let v1Sum = 0;
-       let v2Sum = 0;
-       for (let sy = 0; sy < upsample; sy++) {
-         const subOffY = upsample > 1 ? (sy + 0.5) * invU - 0.5 : 0;
-         const x2 = (j + subOffY - halfH) * step + oy;
-         for (let sx = 0; sx < upsample; sx++) {
-           const subOffX = upsample > 1 ? (sx + 0.5) * invU - 0.5 : 0;
-           const x1 = (i + subOffX - halfW) * step + ox;
-           const [s1, s2] = kernel(x1, x2, freqs, sqrtD, D, opts);
-           v1Sum += isFinite(s1) ? s1 : 0;
-           v2Sum += isFinite(s2) ? s2 : 0;
-         }
-       }
-       const v1 = v1Sum * invU2;
-       const v2 = v2Sum * invU2;
+      let v1Sum = 0;
+      let v2Sum = 0;
+      for (let sy = 0; sy < upsample; sy++) {
+        const subOffY = upsample > 1 ? (sy + 0.5) * invU - 0.5 : 0;
+        const x2 = (j + subOffY - halfH) * step + oy;
+        for (let sx = 0; sx < upsample; sx++) {
+          const subOffX = upsample > 1 ? (sx + 0.5) * invU - 0.5 : 0;
+          const x1 = (i + subOffX - halfW) * step + ox;
+          const [s1, s2] = kernel(x1, x2, freqs, sqrtD, D, opts);
+          v1Sum += isFinite(s1) ? s1 : 0;
+          v2Sum += isFinite(s2) ? s2 : 0;
+        }
+      }
+      const v1 = v1Sum * invU2;
+      const v2 = v2Sum * invU2;
       values[rowOffset + i] = v1;
       values2[rowOffset + i] = v2;
-       if (v1 < minV) minV = v1;
-       if (v1 > maxV) maxV = v1;
-       if (v2 < min2) min2 = v2;
-       if (v2 > max2) max2 = v2;
+      if (v1 < minV) minV = v1;
+      if (v1 > maxV) maxV = v1;
+      if (v2 < min2) min2 = v2;
+      if (v2 > max2) max2 = v2;
     }
   }
 
   return {
-     data: values,
-     chan2: values2,
+    data: values,
+    chan2: values2,
     values,
     values2,
-     min: minV,
-     max: maxV,
-     rawMin: minV,
-     rawMax: maxV,
-     min2,
-     max2,
+    min: minV,
+    max: maxV,
+    rawMin: minV,
+    rawMax: maxV,
+    min2,
+    max2,
     width: W,
     height: H,
     irrRMS: 0,
-     nyquistRatio: (alphaScale * step) / upsample
+    nyquistRatio: (alphaScale * step) / upsample,
   };
 }

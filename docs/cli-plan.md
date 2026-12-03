@@ -8,18 +8,18 @@ This document specifies an actionable, reproducible command-line interface (CLI)
 
 ### Browser Dependency Audit
 
-| Source File | Pure JS / Node-Safe Exports | Browser / DOM Couplings | Notes |
-| --- | --- | --- | --- |
-| `algebra.js` | `isqrtBig`, `floorSqrtDBig`, `signQuadBig`, `roundQuadBig`, `QuadField` | **None** | Pure ES module (`BigInt` + `Math`) |
-| `field.js` | `makeFrequencies`, `etaAt`, `etaExactAt`, `computeField` | **None** | Imports only `algebra.js` & `rational.js` |
-| `fractals.js` | `computeFractalField` | **None** | Imports only `field.js` |
-| `colormap.js` | `colormaps`, `colormaps2d` | **None** | Pure RGB/HSV lookup tables |
-| `fft.js` | `computeFFT2D` | `renderFFT3D` uses `canvas.getContext('2d')` | Math export is 100% Node-safe |
-| `autocorr.js` | `topAutocorrVectors` | **None** (uses `console.group`/`log`/`warn`) | Add a `quiet` option or log sink to suppress verbose stdout in batch sweeps |
-| `rational.js` | `rationalApprox`, `gcd`, `reduce` | `wireRationalControls` uses `document.getElementById` & event listeners | Pure helpers are Node-safe as long as `wireRationalControls` is not invoked |
-| `render.js` | None | `renderField` uses `canvas.getContext('2d')`, `createImageData`, `putImageData` | Works in Node with `canvas` (`^3.2.3`, already in root `package.json`) or `sharp` |
-| `audio.js` | None | `window.AudioContext`, `requestAnimationFrame`, `performance.now`, `setTimeout` | Interactive sonification only; excluded from headless sweeps |
-| `main.js` | None | Full DOM wiring, `window.location.hash`, `history.replaceState`, `rAF`, `Math.random()` in `acWalkStep` | UI controller; exercised via Playwright in `verify` |
+| Source File   | Pure JS / Node-Safe Exports                                             | Browser / DOM Couplings                                                                                 | Notes                                                                             |
+| ------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `algebra.js`  | `isqrtBig`, `floorSqrtDBig`, `signQuadBig`, `roundQuadBig`, `QuadField` | **None**                                                                                                | Pure ES module (`BigInt` + `Math`)                                                |
+| `field.js`    | `makeFrequencies`, `etaAt`, `etaExactAt`, `computeField`                | **None**                                                                                                | Imports only `algebra.js` & `rational.js`                                         |
+| `fractals.js` | `computeFractalField`                                                   | **None**                                                                                                | Imports only `field.js`                                                           |
+| `colormap.js` | `colormaps`, `colormaps2d`                                              | **None**                                                                                                | Pure RGB/HSV lookup tables                                                        |
+| `fft.js`      | `computeFFT2D`                                                          | `renderFFT3D` uses `canvas.getContext('2d')`                                                            | Math export is 100% Node-safe                                                     |
+| `autocorr.js` | `topAutocorrVectors`                                                    | **None** (uses `console.group`/`log`/`warn`)                                                            | Add a `quiet` option or log sink to suppress verbose stdout in batch sweeps       |
+| `rational.js` | `rationalApprox`, `gcd`, `reduce`                                       | `wireRationalControls` uses `document.getElementById` & event listeners                                 | Pure helpers are Node-safe as long as `wireRationalControls` is not invoked       |
+| `render.js`   | None                                                                    | `renderField` uses `canvas.getContext('2d')`, `createImageData`, `putImageData`                         | Works in Node with `canvas` (`^3.2.3`, already in root `package.json`) or `sharp` |
+| `audio.js`    | None                                                                    | `window.AudioContext`, `requestAnimationFrame`, `performance.now`, `setTimeout`                         | Interactive sonification only; excluded from headless sweeps                      |
+| `main.js`     | None                                                                    | Full DOM wiring, `window.location.hash`, `history.replaceState`, `rAF`, `Math.random()` in `acWalkStep` | UI controller; exercised via Playwright in `verify`                               |
 
 ### Recommended Strategy: **Hybrid (Pure Node.js Engine + Playwright Verifier)**
 
@@ -28,12 +28,12 @@ Because 100% of the mathematical core (`algebra.js`, `field.js`, `fractals.js`, 
 1. **Primary execution (Pure Node.js)**: Directly imports the ES modules in Node.js (with `node:worker_threads` for multi-core sweeps) to evaluate fields, fractals, FFTs, autocorrelation vectors, and custom observables, and writes PNGs directly via `sharp` (or `canvas`).
 1. **Verification & UI capture (Playwright)**: Launches headless Chromium against `index.html` (served over a local static server) only for `verify` (Node vs. browser pixel/metric parity and URL-hash round-trip checks) and optional `--ui-capture` screenshots (e.g., capturing the 3D FFT floating window).
 
-| Axis | Pure Node.js | Playwright Only | **Hybrid (Recommended)** |
-| --- | --- | --- | --- |
-| **Throughput (256² sweep)** | ~50–200 runs/s across CPU cores | ~2–10 runs/s (IPC + browser overhead) | **High** (Node for sweeps) |
-| **Refactoring effort** | Minimal (add pure analysis/PNG helpers) | Minimal (add `window.__LAB_API__`) | **Low** (both are thin wrappers) |
-| **GPU / WebGL support** | N/A (lab is CPU-only) | Full | Full when needed |
-| **UI & hash parity risk** | Misses `main.js` DOM/hash bugs | Zero parity risk | **Zero** (`verify` catches DOM/hash regressions) |
+| Axis                        | Pure Node.js                            | Playwright Only                       | **Hybrid (Recommended)**                         |
+| --------------------------- | --------------------------------------- | ------------------------------------- | ------------------------------------------------ |
+| **Throughput (256² sweep)** | ~50–200 runs/s across CPU cores         | ~2–10 runs/s (IPC + browser overhead) | **High** (Node for sweeps)                       |
+| **Refactoring effort**      | Minimal (add pure analysis/PNG helpers) | Minimal (add `window.__LAB_API__`)    | **Low** (both are thin wrappers)                 |
+| **GPU / WebGL support**     | N/A (lab is CPU-only)                   | Full                                  | Full when needed                                 |
+| **UI & hash parity risk**   | Misses `main.js` DOM/hash bugs          | Zero parity risk                      | **Zero** (`verify` catches DOM/hash regressions) |
 
 ---
 
@@ -80,31 +80,31 @@ node quadratics/irrational_lattice/tools/cli.mjs <subcommand> [options]
 
 ### Flag Reference Table
 
-| CLI Flag | Maps to (`docs/algorithm-and-math.md`) | Type & Default | Notes |
-| --- | --- | --- | --- |
-| `--D` | $D$ (`field.js:D`) | int, default `5` | Square-free integer $> 1$ |
-| `--engine` | `engine` (`field.js:engine`) | `'exact' \| 'trig'`, default `'exact'` | Field evaluation engine |
-| `--mode` | `mode` (`main.js:mode`) | string, default `'magnitude'` | One of 5 field modes or 6 `fractal:*` modes |
-| `--K` | $K$ (`field.js:K`) | int, default `3` | Number of frequency modes |
-| `--alpha` | $\alpha_{\text{scale}}$ (`field.js:alphaScale`) | float, default `0.08` | Frequency scale |
-| `--eps` | $\varepsilon$ (`field.js:epsilon`) | float, default `0.30` | Deformation amplitude |
-| `--seed` | $s$ (`field.js:seed`) | int, default `0` | Phase/frequency seed (also seeds walk PRNG) |
-| `--size`, `--width`, `--height` | $S_{\text{grid}}, W, H$ | int, default `256` | Square `--size` or rectangular `--width`/`--height` |
-| `--upsample` | $u$ (`field.js:upsample`) | int `[1..8]`, default `1` | $u \times u$ supersampling factor |
-| `--zoom` | $z_{\text{eff}}$ (`field.js:zoom`) | float or `p/q`, default `1` | Supports exact rational syntax `11/10` |
-| `--pan-x`, `--pan-y` | $p_x, p_y$ (`field.js:panX,panY`) | float or `p/q`, default `0` | Viewport center pan |
-| `--offset-x`, `--offset-y` | $o_x, o_y$ (`field.js:offsetX,offsetY`) | int, default `0` | Integer lattice offset |
-| `--norm-mode` | `normMode` (`field.js:normMode`) | `'minmax' \| 'analytic'`, default `'minmax'` | Normalization scheme |
-| `--fractal-iter` | $M_{\text{iter}}$ (`fractals.js:fractalIter`) | int, default `14` | Fractal iteration / octave count |
-| `--cmap`, `--cmap2d` | `cmap`, `cmap2d` (`render.js`) | string, defaults `'viridis'`, `'none'` | 1D and 2D colormap for `render` |
-| `--fft-n` | `maxN` (`fft.js`, `autocorr.js`) | power-of-2 int, default `64` | FFT/autocorr grid size (allow up to `256` in CLI) |
-| `--metrics` | `tools/metrics.mjs` | comma-list, default `'basic,fft,autocorr'` | Add `hyperuniformity,seam,horizon` |
-| `--config` | JSON config path | string | Overrides defaults; CLI flags override config |
-| `--steps`, `--sample-every` | `walk` subcommand | int, defaults `100`, `1` | Walk length and logging cadence |
-| `--concurrency` | `sweep` worker pool | int, default `os.cpus().length` | Parallel worker threads |
-| `--out` | Output directory / file | string, default `./results/<run-id>` | Destination for data and PNGs |
-| `--format` | Output format | `'jsonl' \| 'csv' \| 'json'`, default `'jsonl'` | Tabular/structured output format |
-| `--headless`, `--timeout`, `--quiet` | Execution controls | bool `true`, ms `30000`, bool `false` | Playwright mode, per-run timeout, log suppression |
+| CLI Flag                             | Maps to (`docs/algorithm-and-math.md`)          | Type & Default                                  | Notes                                               |
+| ------------------------------------ | ----------------------------------------------- | ----------------------------------------------- | --------------------------------------------------- |
+| `--D`                                | $D$ (`field.js:D`)                              | int, default `5`                                | Square-free integer $> 1$                           |
+| `--engine`                           | `engine` (`field.js:engine`)                    | `'exact' \| 'trig'`, default `'exact'`          | Field evaluation engine                             |
+| `--mode`                             | `mode` (`main.js:mode`)                         | string, default `'magnitude'`                   | One of 5 field modes or 6 `fractal:*` modes         |
+| `--K`                                | $K$ (`field.js:K`)                              | int, default `3`                                | Number of frequency modes                           |
+| `--alpha`                            | $\alpha_{\text{scale}}$ (`field.js:alphaScale`) | float, default `0.08`                           | Frequency scale                                     |
+| `--eps`                              | $\varepsilon$ (`field.js:epsilon`)              | float, default `0.30`                           | Deformation amplitude                               |
+| `--seed`                             | $s$ (`field.js:seed`)                           | int, default `0`                                | Phase/frequency seed (also seeds walk PRNG)         |
+| `--size`, `--width`, `--height`      | $S_{\text{grid}}, W, H$                         | int, default `256`                              | Square `--size` or rectangular `--width`/`--height` |
+| `--upsample`                         | $u$ (`field.js:upsample`)                       | int `[1..8]`, default `1`                       | $u \times u$ supersampling factor                   |
+| `--zoom`                             | $z_{\text{eff}}$ (`field.js:zoom`)              | float or `p/q`, default `1`                     | Supports exact rational syntax `11/10`              |
+| `--pan-x`, `--pan-y`                 | $p_x, p_y$ (`field.js:panX,panY`)               | float or `p/q`, default `0`                     | Viewport center pan                                 |
+| `--offset-x`, `--offset-y`           | $o_x, o_y$ (`field.js:offsetX,offsetY`)         | int, default `0`                                | Integer lattice offset                              |
+| `--norm-mode`                        | `normMode` (`field.js:normMode`)                | `'minmax' \| 'analytic'`, default `'minmax'`    | Normalization scheme                                |
+| `--fractal-iter`                     | $M_{\text{iter}}$ (`fractals.js:fractalIter`)   | int, default `14`                               | Fractal iteration / octave count                    |
+| `--cmap`, `--cmap2d`                 | `cmap`, `cmap2d` (`render.js`)                  | string, defaults `'viridis'`, `'none'`          | 1D and 2D colormap for `render`                     |
+| `--fft-n`                            | `maxN` (`fft.js`, `autocorr.js`)                | power-of-2 int, default `64`                    | FFT/autocorr grid size (allow up to `256` in CLI)   |
+| `--metrics`                          | `tools/metrics.mjs`                             | comma-list, default `'basic,fft,autocorr'`      | Add `hyperuniformity,seam,horizon`                  |
+| `--config`                           | JSON config path                                | string                                          | Overrides defaults; CLI flags override config       |
+| `--steps`, `--sample-every`          | `walk` subcommand                               | int, defaults `100`, `1`                        | Walk length and logging cadence                     |
+| `--concurrency`                      | `sweep` worker pool                             | int, default `os.cpus().length`                 | Parallel worker threads                             |
+| `--out`                              | Output directory / file                         | string, default `./results/<run-id>`            | Destination for data and PNGs                       |
+| `--format`                           | Output format                                   | `'jsonl' \| 'csv' \| 'json'`, default `'jsonl'` | Tabular/structured output format                    |
+| `--headless`, `--timeout`, `--quiet` | Execution controls                              | bool `true`, ms `30000`, bool `false`           | Playwright mode, per-run timeout, log suppression   |
 
 ### Example `sweep` Config Schema (`sweep.json`)
 
@@ -133,13 +133,13 @@ node quadratics/irrational_lattice/tools/cli.mjs <subcommand> [options]
 
 ### Standard Exit Codes
 
-| Code | Meaning |
-| --- | --- |
-| `0` | Success (all runs / parity checks passed) |
-| `1` | Runtime or I/O error |
-| `2` | Invalid CLI arguments or config schema validation failure |
-| `3` | Verification / invariant assertion failure (`verify` subcommand) |
-| `4` | Timeout exceeded (`--timeout`) |
+| Code | Meaning                                                          |
+| ---- | ---------------------------------------------------------------- |
+| `0`  | Success (all runs / parity checks passed)                        |
+| `1`  | Runtime or I/O error                                             |
+| `2`  | Invalid CLI arguments or config schema validation failure        |
+| `3`  | Verification / invariant assertion failure (`verify` subcommand) |
+| `4`  | Timeout exceeded (`--timeout`)                                   |
 
 ---
 

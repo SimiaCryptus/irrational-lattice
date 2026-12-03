@@ -12,12 +12,12 @@ Can a deterministic, exact-arithmetic displacement field over $\mathbb{Z}[\sqrt{
 
 ### Target Publication Venues
 
-| Venue | Fit & Expectations | Angle to Emphasize |
-| --- | --- | --- |
-| ***Experimental Mathematics*** (Taylor & Francis) | Rigorous computational experiments, conjectures backed by high-precision arithmetic, exact vs. numerical diagnostics | Exact $\mathbb{Z}[\sqrt{D}]$ Beatty snapping, Diophantine control of snap-seam catastrophe horizons, and autocorrelation-convergent conjectures |
-| ***Physical Review E*** (APS) | Quantitative statistical physics, structure factor $S(k)$, number-variance $\sigma^2(R)$ scaling laws, comparison to stochastic perturbed lattices | Hyperuniformity classification (Class I/II/III) of algebraic Beatty-perturbed lattices vs. Kim & Torquato (2018) and Oğuz et al. (2017) |
-| ***ACM Transactions on Mathematical Software (TOMS)*** or ***JOSS*** | Reproducible software architecture, exact arithmetic algorithms, performance/accuracy benchmarks | Exact `BigInt` $\mathbb{Q}(\sqrt{D})$ field + snapping engine, precision-horizon benchmarks, and Hybrid CLI verification suite |
-| **arXiv** (`math.NT` / `cond-mat.stat-mech` / `cs.CG`) | Rapid dissemination as a preprint spanning number theory, statistical mechanics, and exact geometric computation | Full unified paper + open reproducibility bundle |
+| Venue                                                                | Fit & Expectations                                                                                                                                 | Angle to Emphasize                                                                                                                              |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| _**Experimental Mathematics**_ (Taylor & Francis)                    | Rigorous computational experiments, conjectures backed by high-precision arithmetic, exact vs. numerical diagnostics                               | Exact $\mathbb{Z}[\sqrt{D}]$ Beatty snapping, Diophantine control of snap-seam catastrophe horizons, and autocorrelation-convergent conjectures |
+| _**Physical Review E**_ (APS)                                        | Quantitative statistical physics, structure factor $S(k)$, number-variance $\sigma^2(R)$ scaling laws, comparison to stochastic perturbed lattices | Hyperuniformity classification (Class I/II/III) of algebraic Beatty-perturbed lattices vs. Kim & Torquato (2018) and Oğuz et al. (2017)         |
+| _**ACM Transactions on Mathematical Software (TOMS)**_ or _**JOSS**_ | Reproducible software architecture, exact arithmetic algorithms, performance/accuracy benchmarks                                                   | Exact `BigInt` $\mathbb{Q}(\sqrt{D})$ field + snapping engine, precision-horizon benchmarks, and Hybrid CLI verification suite                  |
+| **arXiv** (`math.NT` / `cond-mat.stat-mech` / `cs.CG`)               | Rapid dissemination as a preprint spanning number theory, statistical mechanics, and exact geometric computation                                   | Full unified paper + open reproducibility bundle                                                                                                |
 
 ---
 
@@ -25,24 +25,24 @@ Can a deterministic, exact-arithmetic displacement field over $\mathbb{Z}[\sqrt{
 
 1. **RQ1 (Hyperuniformity of Algebraically Perturbed Lattices — Gap from Torquato 2018; Oğuz et al. 2017; Kim & Torquato 2018)**: Does the deformed point set $P_\varepsilon = \{x + \varepsilon\,\sigma_+(\eta(x)) : x \in \mathbb{Z}^2\}$ (and its snapped residual field) preserve Class I hyperuniformity ($\sigma^2(R) \sim R$, $S(k) \to 0$ as $k \to 0$) across both `exact` and `trig` engines, or do sawtooth harmonics in `exact` mode degrade hyperuniformity?
    - **H1**: For bounded displacement $\varepsilon H_K < \tfrac{1}{2}$, $P_\varepsilon$ is Class I hyperuniform ($\sigma^2(R) \propto R^{1}$) for both engines, with a strictly smaller prefactor for `D = 5` ($\sqrt{5}$, bounded partial quotients $= 1$) than for discriminants with larger partial quotients (e.g., `D = 7, 13, 19`).
-   - *Confirm*: Log–log regression of $\sigma^2(R)$ vs. $R$ yields slope $\gamma = 1.00 \pm 0.05$ across $R \in [4, 128]$ and $S(k) \to 0$ as $k \to 0$.
-   - *Refute*: $\gamma > 1.1$ (Class II/III or non-hyperuniform) or $S(0^+) > 0$ persisting as window size $L \to \infty$.
+   - _Confirm_: Log–log regression of $\sigma^2(R)$ vs. $R$ yields slope $\gamma = 1.00 \pm 0.05$ across $R \in [4, 128]$ and $S(k) \to 0$ as $k \to 0$.
+   - _Refute_: $\gamma > 1.1$ (Class II/III or non-hyperuniform) or $S(0^+) > 0$ persisting as window size $L \to \infty$.
 1. **RQ2 (Exact vs. Float64 Snap-Horizon Catastrophe — Gap from Weihrauch 2000; Yap 1997)**: How does the fraction of lattice sites where IEEE-754 float64 snapping disagrees with `algebra.js:roundQuadBig` scale with pan horizon $P = 2^b$, discriminant $D$, and amplitude $\varepsilon$?
    - **H2**: The snap-flip rate $p_{\text{flip}}(b; D, \varepsilon)$ exhibits a sharp threshold near $b_c \approx 53 - \log_2(\alpha_{\text{scale}} \varepsilon H_K) - c(D)$ and follows a power-law growth $p_{\text{flip}}(b) \propto 2^{b - 53}$ in the pre-saturation regime, with the onset shifted later for badly approximable quadratic irrationals (smaller Lagrange/partial-quotient bound of $\sqrt{D}$).
-   - *Confirm*: Collapsed scaling of $p_{\text{flip}}$ vs. $b - b_c$ across $D \in \{2, 3, 5, 7, 11, 13, 19, 29, 41\}$ with $R^2 > 0.98$.
-   - *Refute*: Flip rate is insensitive to $D$ or grows non-monotonically without a $2^{b-53}$ scaling law.
+   - _Confirm_: Collapsed scaling of $p_{\text{flip}}$ vs. $b - b_c$ across $D \in \{2, 3, 5, 7, 11, 13, 19, 29, 41\}$ with $R^2 > 0.98$.
+   - _Refute_: Flip rate is insensitive to $D$ or grows non-monotonically without a $2^{b-53}$ scaling law.
 1. **RQ3 (Inverse Spectral Tunability under Exact Beatty Harmonics — Gap from Lagae et al. 2009)**: Can rational mode weights $w_k$ in `field.js:etaExactAt` match a target spectral power-law $S(k) \propto k^\beta$ (blue $\beta > 0$, pink $\beta = -1$, brown $\beta = -2$) within a bounded error despite the $1/m$ sawtooth harmonics of $\langle n\sqrt{D}/M \rangle$?
    - **H3**: Because $1/k$-weighted `makeFrequencies` does not sort $\|\alpha_k\|$ monotonically in $k$ (`algorithm.md` Part I §2), the current default weights yield a flat/irregular radial spectrum ($\beta \approx 0$), whereas sorting linear forms by $\|\ell_k\|_2$ and solving a non-negative least-squares weight assignment over `W_SCALE` achieves target slopes $\beta \in [-2, +2]$ with radial $R^2 > 0.90$ for $K \ge 16$.
-   - *Confirm*: Default weights fail to produce $\beta \approx -1$ while norm-sorted rational weights hit target $\beta$ within $\pm 0.15$.
-   - *Refute*: Sawtooth aliasing from higher harmonics prevents achieving $|\beta| > 1$ regardless of rational weight choice.
+   - _Confirm_: Default weights fail to produce $\beta \approx -1$ while norm-sorted rational weights hit target $\beta$ within $\pm 0.15$.
+   - _Refute_: Sawtooth aliasing from higher harmonics prevents achieving $|\beta| > 1$ regardless of rational weight choice.
 1. **RQ4 (Catastrophic Cancellation & Bounded-Window Reformulation — Gap from `docs/algorithm-and-math.md` §5–6)**: Does `etaExactAt`'s linear $O(|x|)$ growth in $a(x), b(x)$ cause measurable accuracy loss in `magnitude` mode at large pan $|p| \ge 2^{20}$, and does a BigInt-reduced evaluation (`toReal` computed after subtracting the integer part, or a true bounded-window cut-and-project field) eliminate this drift?
    - **H4**: At $|p| = 2^{25}$, current `etaExactAt` float64 `toReal` loses $> 35$ bits of accuracy relative to exact `BigInt` residual evaluation, whereas subtracting $\lfloor \cdot \rfloor$ before float conversion preserves full 53-bit precision up to arbitrary pan.
-   - *Confirm*: Direct bit-error measurement against arbitrary-precision `BigInt` oracle.
-   - *Refute*: Float64 error remains $< 10^{-12}$ at $|p| = 2^{25}$.
+   - _Confirm_: Direct bit-error measurement against arbitrary-precision `BigInt` oracle.
+   - _Refute_: Float64 error remains $< 10^{-12}$ at $|p| = 2^{25}$.
 1. **RQ5 (Autocorrelation Near-Periods & Continued-Fraction Convergents — Gap from Baake & Grimm 2013)**: Do the top-2 displacement vectors recovered by `autocorr.js:topAutocorrVectors` cluster around continued-fraction convergents $p_n/q_n$ of $\sqrt{D}$, and does the seeded autocorrelation walk maintain bounded patch L2 discrepancy compared to an isotropic random walk of equal step length?
    - **H5**: For $K = 1, 2$ and $\alpha_{\text{scale}} z_{\text{eff}} < 0.5$, the autocorrelation walk reduces mean patch L2 difference by $\ge 40\%$ relative to an equal-stride isotropic random walk, and peak lag norms match denominators of convergents of $\sqrt{D}$.
-   - *Confirm*: Paired permutation test ($p < 0.01$) across 20 seeds and 6 discriminants.
-   - *Refute*: No statistically significant reduction in patch L2 difference over isotropic walk.
+   - _Confirm_: Paired permutation test ($p < 0.01$) across 20 seeds and 6 discriminants.
+   - _Refute_: No statistically significant reduction in patch L2 difference over isotropic walk.
 
 ---
 
@@ -116,14 +116,14 @@ All suites below run via `node quadratics/irrational_lattice/tools/cli.mjs` ([cl
 
 ### Planned Paper Figures & Tables
 
-| Artifact | Content | CLI Dataset Source |
-| --- | --- | --- |
-| **Figure 1** | System schematic & 4-panel visual comparison (`exact` vs. `trig`, `magnitude` vs. `snapped` vs. `conjugate`, $D=5$) | `cli.mjs render` (Suite 1) |
-| **Figure 2** | Hyperuniformity scaling: $\sigma^2(R)/R$ vs. $R$ and radial $S(k)$ for `exact`, `trig`, and Gaussian perturbed-lattice baseline | `cli.mjs sweep` (Suites 2 & 4) |
-| **Figure 3** | Precision-horizon catastrophe: $p_{\text{flip}}(b)$ collapse across 8 discriminants $D$ + `horizon_catastrophe` inset | `cli.mjs sweep` + `render` (Suite 3) |
-| **Figure 4** | Inverse spectral shaping: achieved vs. target $\beta \in [-2, +2]$ for default vs. norm-sorted rational weights vs. Gabor noise | `cli.mjs sweep` (Suites 2 & 4) |
-| **Figure 5** | Autocorrelation walk self-similarity & continued-fraction convergent alignment | `cli.mjs walk` (Suite 4) |
-| **Table 1** | Summary comparison across $D \in \{2, 3, 5, 7, 11, 13, 19, 29\}$: partial-quotient bound, $\gamma$, $b_c$, runtime ms | Suites 2 & 3 |
+| Artifact     | Content                                                                                                                         | CLI Dataset Source                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| **Figure 1** | System schematic & 4-panel visual comparison (`exact` vs. `trig`, `magnitude` vs. `snapped` vs. `conjugate`, $D=5$)             | `cli.mjs render` (Suite 1)           |
+| **Figure 2** | Hyperuniformity scaling: $\sigma^2(R)/R$ vs. $R$ and radial $S(k)$ for `exact`, `trig`, and Gaussian perturbed-lattice baseline | `cli.mjs sweep` (Suites 2 & 4)       |
+| **Figure 3** | Precision-horizon catastrophe: $p_{\text{flip}}(b)$ collapse across 8 discriminants $D$ + `horizon_catastrophe` inset           | `cli.mjs sweep` + `render` (Suite 3) |
+| **Figure 4** | Inverse spectral shaping: achieved vs. target $\beta \in [-2, +2]$ for default vs. norm-sorted rational weights vs. Gabor noise | `cli.mjs sweep` (Suites 2 & 4)       |
+| **Figure 5** | Autocorrelation walk self-similarity & continued-fraction convergent alignment                                                  | `cli.mjs walk` (Suite 4)             |
+| **Table 1**  | Summary comparison across $D \in \{2, 3, 5, 7, 11, 13, 19, 29\}$: partial-quotient bound, $\gamma$, $b_c$, runtime ms           | Suites 2 & 3                         |
 
 ---
 
@@ -142,13 +142,13 @@ To elevate the paper beyond empirical sweeps:
 
 ### Working Title Candidates
 
-1. *Algebraic Colored Lattice Fields: Exact $\mathbb{Z}[\sqrt{D}]$ Beatty Perturbations, Nearest-Lattice Snapping, and Precision-Horizon Catastrophes*
-1. *Exact Arithmetic on Perturbed Lattices: Hyperuniformity, Spectral Shaping, and Floating-Point Breakdown in $\mathbb{Q}(\sqrt{D})$*
-1. *Deterministic Colored Noise from Quadratic Number Fields: A Computational Study of Exact Beatty-Snapped Lattices*
+1. _Algebraic Colored Lattice Fields: Exact $\mathbb{Z}[\sqrt{D}]$ Beatty Perturbations, Nearest-Lattice Snapping, and Precision-Horizon Catastrophes_
+1. _Exact Arithmetic on Perturbed Lattices: Hyperuniformity, Spectral Shaping, and Floating-Point Breakdown in $\mathbb{Q}(\sqrt{D})$_
+1. _Deterministic Colored Noise from Quadratic Number Fields: A Computational Study of Exact Beatty-Snapped Lattices_
 
 ### Draft Abstract Pitch
 
-> We introduce and analyze *algebraic colored lattice fields*: deterministic, aperiodic 2D displacement fields $\eta : \mathbb{Z}^2 \to \mathbb{Q}(\sqrt{D})^2$ constructed from multi-mode Beatty fractional parts $\langle \ell_k(x)\sqrt{D}/M \rangle$ in exact arbitrary-precision integer arithmetic, coupled with a nearest-lattice snapping map $S(x) = \operatorname{round}(x + \varepsilon\eta(x))$ decided via exact quadratic sign predicates. Bridging cut-and-project quasicrystals, perturbed-lattice hyperuniformity, and exact geometric computation, we contrast this exact $\mathbb{Z}[\sqrt{D}]$ formulation against its smooth floating-point trigonometric counterpart and stochastic perturbed-lattice baselines. Through systematic headless parameter sweeps across square-free discriminants $D \in [2, 97]$, we quantify (i) Class I hyperuniformity scaling of the deformed lattice, (ii) inverse spectral tunability under exact sawtooth harmonics, and (iii) the precision-horizon catastrophe where IEEE-754 rounding diverges from exact algebraic snapping along half-integer seams. Finally, we identify a linear-growth cancellation pathology in naive fractional-part embeddings and propose a bounded-window $\mathbb{Z}[\sqrt{D}]$ reformulation, accompanied by an open, reproducible Node.js/Playwright experimental suite.
+> We introduce and analyze _algebraic colored lattice fields_: deterministic, aperiodic 2D displacement fields $\eta : \mathbb{Z}^2 \to \mathbb{Q}(\sqrt{D})^2$ constructed from multi-mode Beatty fractional parts $\langle \ell_k(x)\sqrt{D}/M \rangle$ in exact arbitrary-precision integer arithmetic, coupled with a nearest-lattice snapping map $S(x) = \operatorname{round}(x + \varepsilon\eta(x))$ decided via exact quadratic sign predicates. Bridging cut-and-project quasicrystals, perturbed-lattice hyperuniformity, and exact geometric computation, we contrast this exact $\mathbb{Z}[\sqrt{D}]$ formulation against its smooth floating-point trigonometric counterpart and stochastic perturbed-lattice baselines. Through systematic headless parameter sweeps across square-free discriminants $D \in [2, 97]$, we quantify (i) Class I hyperuniformity scaling of the deformed lattice, (ii) inverse spectral tunability under exact sawtooth harmonics, and (iii) the precision-horizon catastrophe where IEEE-754 rounding diverges from exact algebraic snapping along half-integer seams. Finally, we identify a linear-growth cancellation pathology in naive fractional-part embeddings and propose a bounded-window $\mathbb{Z}[\sqrt{D}]$ reformulation, accompanied by an open, reproducible Node.js/Playwright experimental suite.
 
 ### Section-by-Section Outline
 
@@ -167,13 +167,13 @@ To elevate the paper beyond empirical sweeps:
 
 ### Risks & Mitigations
 
-| Risk / Threat to Validity | Mitigation |
-| --- | --- |
-| **Spatial aliasing masquerading as moiré or spectral structure** | Enforce Nyquist ratio $\mathcal{N} = \alpha_{\text{scale}} z_{\text{eff}} / u < 0.5$ in all primary suites; test $u \in \{1, 2, 4, 8\}$ explicitly in Suite 5. |
-| **Conflating float64 seeding (`makeFrequencies`) with pure exactness** | Document clearly that `formsA/B` are fixed integer parameters; optionally add a pure-integer form generator as an ablation in Suite 4. |
-| **Windowing / finite-size artifacts in $S(k)$ and $\sigma^2(R)$** | Validate across $S_{\text{grid}} \in \{256, 512, 1024\}$ and compare windowed FFT against exact unwindowed discrete point-set structure factor. |
-| **Cancellation bug in `exact` mode distorting `magnitude` / `conjugate` metrics** | Measure and report it directly in Suite 3 (H4), and evaluate both the current implementation and the fixed `BigInt`-reduced variant. |
-| **Lack of distinctiveness from standard 1D/2D cut-and-project sets** | Anchor novelty in the *multi-mode snapped residual*, *inverse spectral weighting*, and *exact-vs-IEEE-754 snap-horizon scaling*, benchmarked against Kim & Torquato (2018) and Lagae et al. (2009). |
+| Risk / Threat to Validity                                                         | Mitigation                                                                                                                                                                                          |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Spatial aliasing masquerading as moiré or spectral structure**                  | Enforce Nyquist ratio $\mathcal{N} = \alpha_{\text{scale}} z_{\text{eff}} / u < 0.5$ in all primary suites; test $u \in \{1, 2, 4, 8\}$ explicitly in Suite 5.                                      |
+| **Conflating float64 seeding (`makeFrequencies`) with pure exactness**            | Document clearly that `formsA/B` are fixed integer parameters; optionally add a pure-integer form generator as an ablation in Suite 4.                                                              |
+| **Windowing / finite-size artifacts in $S(k)$ and $\sigma^2(R)$**                 | Validate across $S_{\text{grid}} \in \{256, 512, 1024\}$ and compare windowed FFT against exact unwindowed discrete point-set structure factor.                                                     |
+| **Cancellation bug in `exact` mode distorting `magnitude` / `conjugate` metrics** | Measure and report it directly in Suite 3 (H4), and evaluate both the current implementation and the fixed `BigInt`-reduced variant.                                                                |
+| **Lack of distinctiveness from standard 1D/2D cut-and-project sets**              | Anchor novelty in the _multi-mode snapped residual_, _inverse spectral weighting_, and _exact-vs-IEEE-754 snap-horizon scaling_, benchmarked against Kim & Torquato (2018) and Lagae et al. (2009). |
 
 ### Phased Execution Roadmap
 

@@ -41,29 +41,29 @@ flowchart LR
 
 ## 2. Notation & Parameter Reference
 
-| Symbol | Code Identifier & Source | Domain / Units | Default & UI Range | Mathematical / Operational Meaning |
-| --- | --- | --- | --- | --- |
-| $D$ | `D` (`index.html#D`, `field.js:computeField`) | Square-free integer $> 1$ | `5`; dropdown of 27 square-free values in $[2, 97]$ | Discriminant parameter defining $K = \mathbb{Q}(\sqrt{D})$ |
-| $\text{engine}$ | `engine` (`index.html#engine`, `field.js:computeField`) | `{'exact', 'trig'}` | `'exact'` in UI (`'trig'` fallback in `computeField`) | Exact `BigInt` $\mathbb{Z}[\sqrt{D}]$ Beatty engine vs. float64 trig preview |
-| $\text{mode}$ | `mode` (`index.html#mode`, `main.js:readOpts`) | 5 field modes + 6 `fractal:*` modes | `'magnitude'` | Scalar observable extracted from $\eta$ or fractal kernel |
-| $K$ | `K` (`index.html#K`, `field.js:makeFrequencies`) | $\mathbb{Z}_{>0}$ | `3`; range `[1, 42]`, step `1` | Number of frequency modes / grating pairs |
-| $\alpha_{\text{scale}}$ | `alphaScale` (`index.html#alpha`, `field.js:makeFrequencies`) | $\mathbb{R}_{>0}$ (cycles / lattice unit) | `0.08`; range `[0.001, 2.0]`, step `0.001` | Bandwidth scaling of frequencies $\alpha_k, \beta_k$ |
-| $\varepsilon$ | `epsilon` / `eps` (`index.html#eps`, `field.js`, `fractals.js`) | $\mathbb{R}_{\ge 0}$ (lattice units) | `0.30`; range `[0.0, 5.0]`, step `0.01` | Deformation amplitude in $T_\varepsilon(x) = x + \varepsilon\,\eta(x)$ |
-| $s$ | `seed` (`index.html#seed`, `field.js:makeFrequencies`) | $\mathbb{Z}_{\ge 0}$ | `0`; range `[0, 1000]`, step `1` | Deterministic phase/frequency offset seed |
-| $S_{\text{grid}}$ | `size` / `sizeInput` (`index.html#sizeInput`, `rational.js`) | $\mathbb{Z}_{>0}$ (pixels) | `256`; slider `[1, 1024]`, clamped `[1, 4096]` | Smaller render dimension ($\min(W, H)$) |
-| $W, H$ | `width`, `height` (`main.js:fitCanvas`) | $\mathbb{Z}_{>0}$ (pixels) | Aspect-scaled from $S_{\text{grid}}$ | Actual pixel dimensions of computed field |
-| $u$ | `upsample` (`index.html#upsample`, `field.js`, `fractals.js`) | $\mathbb{Z} \cap [1, 8]$ | `1`; range `[1, 8]`, step `1` | $u \times u$ supersampling factor per pixel |
-| $z$ | `view.zoom` (`main.js`) | $\mathbb{R}_{>0}$ (lattice units / ref px) | `1`; clamped `[0.001, 1000]` | Viewport zoom at reference size `REF_SIZE = 512` |
-| $z_{\text{eff}}$ | `effectiveZoom()` (`main.js:59`) | $\mathbb{R}_{>0}$ (lattice units / px) | $z \cdot 512 / \min(W, H)$ | Effective sampling stride per field pixel |
-| $p/q$ | `zoomNum` / `zoomDen` (`rational.js`) | $\mathbb{Q}_{>1}$, $p,q \in [1, 10^5]$ | `11/10` (`zoomStep` slider `[1.001, 4.0]`) | Rational zoom granularity per wheel notch |
-| $(p_x, p_y)$ | `panX`, `panY` (`main.js:view`) | $\mathbb{R}^2$ (lattice units) | `(0, 0)` | Continuous viewport center pan |
-| $(o_x, o_y)$ | `offsetX`, `offsetY` (`main.js:offset`) | $\mathbb{Z}^2$ (lattice units) | `(0, 0)` | Discrete integer lattice paging offset |
-| $\text{normMode}$ | `normMode` (`index.html#normMode`, `field.js`) | `{'minmax', 'analytic'}` | `'minmax'` | Viewport min–max vs. analytic-bound normalization |
-| $M_{\text{iter}}$ | `fractalIter` (`index.html#fractalIter`, `fractals.js`) | $\mathbb{Z} \cap [2, 40]$ | `14`; range `[2, 40]`, step `1` | Iteration / octave count for fractal modes |
-| $\text{cmap}, \text{cmap2d}$ | `cmap`, `cmap2d` (`colormap.js`, `render.js`) | 10 1D maps; 5 2D options | `'viridis'`, `'snap'` | 1D or 2D (`hue` $\otimes$ `value`) colormap selection |
-| $\varphi, \rho$ | `phi`, `PHI`, `PLASTIC` (`field.js`, `fractals.js`) | Constants | $\varphi = \frac{1+\sqrt{5}}{2}$, $\rho \approx 1.3247179572$ | Golden ratio and plastic constant |
-| $Q_{\text{freq}}, Q_{\text{coord}}$ | `Q_FREQ`, `COORD_DEN` (`field.js:25,246`) | Fixed `BigInt` constants | `1024n`, `1024n` | Denominators for exact linear forms and coordinates |
-| $W_{\text{scale}}$ | `W_SCALE` (`field.js:32`) | Fixed `BigInt` constant | `2520n` ($\operatorname{lcm}(1,\dots,10)$) | Common denominator for $1/k$ harmonic weights |
+| Symbol                              | Code Identifier & Source                                        | Domain / Units                             | Default & UI Range                                            | Mathematical / Operational Meaning                                           |
+| ----------------------------------- | --------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| $D$                                 | `D` (`index.html#D`, `field.js:computeField`)                   | Square-free integer $> 1$                  | `5`; dropdown of 27 square-free values in $[2, 97]$           | Discriminant parameter defining $K = \mathbb{Q}(\sqrt{D})$                   |
+| $\text{engine}$                     | `engine` (`index.html#engine`, `field.js:computeField`)         | `{'exact', 'trig'}`                        | `'exact'` in UI (`'trig'` fallback in `computeField`)         | Exact `BigInt` $\mathbb{Z}[\sqrt{D}]$ Beatty engine vs. float64 trig preview |
+| $\text{mode}$                       | `mode` (`index.html#mode`, `main.js:readOpts`)                  | 5 field modes + 6 `fractal:*` modes        | `'magnitude'`                                                 | Scalar observable extracted from $\eta$ or fractal kernel                    |
+| $K$                                 | `K` (`index.html#K`, `field.js:makeFrequencies`)                | $\mathbb{Z}_{>0}$                          | `3`; range `[1, 42]`, step `1`                                | Number of frequency modes / grating pairs                                    |
+| $\alpha_{\text{scale}}$             | `alphaScale` (`index.html#alpha`, `field.js:makeFrequencies`)   | $\mathbb{R}_{>0}$ (cycles / lattice unit)  | `0.08`; range `[0.001, 2.0]`, step `0.001`                    | Bandwidth scaling of frequencies $\alpha_k, \beta_k$                         |
+| $\varepsilon$                       | `epsilon` / `eps` (`index.html#eps`, `field.js`, `fractals.js`) | $\mathbb{R}_{\ge 0}$ (lattice units)       | `0.30`; range `[0.0, 5.0]`, step `0.01`                       | Deformation amplitude in $T_\varepsilon(x) = x + \varepsilon\,\eta(x)$       |
+| $s$                                 | `seed` (`index.html#seed`, `field.js:makeFrequencies`)          | $\mathbb{Z}_{\ge 0}$                       | `0`; range `[0, 1000]`, step `1`                              | Deterministic phase/frequency offset seed                                    |
+| $S_{\text{grid}}$                   | `size` / `sizeInput` (`index.html#sizeInput`, `rational.js`)    | $\mathbb{Z}_{>0}$ (pixels)                 | `256`; slider `[1, 1024]`, clamped `[1, 4096]`                | Smaller render dimension ($\min(W, H)$)                                      |
+| $W, H$                              | `width`, `height` (`main.js:fitCanvas`)                         | $\mathbb{Z}_{>0}$ (pixels)                 | Aspect-scaled from $S_{\text{grid}}$                          | Actual pixel dimensions of computed field                                    |
+| $u$                                 | `upsample` (`index.html#upsample`, `field.js`, `fractals.js`)   | $\mathbb{Z} \cap [1, 8]$                   | `1`; range `[1, 8]`, step `1`                                 | $u \times u$ supersampling factor per pixel                                  |
+| $z$                                 | `view.zoom` (`main.js`)                                         | $\mathbb{R}_{>0}$ (lattice units / ref px) | `1`; clamped `[0.001, 1000]`                                  | Viewport zoom at reference size `REF_SIZE = 512`                             |
+| $z_{\text{eff}}$                    | `effectiveZoom()` (`main.js:59`)                                | $\mathbb{R}_{>0}$ (lattice units / px)     | $z \cdot 512 / \min(W, H)$                                    | Effective sampling stride per field pixel                                    |
+| $p/q$                               | `zoomNum` / `zoomDen` (`rational.js`)                           | $\mathbb{Q}_{>1}$, $p,q \in [1, 10^5]$     | `11/10` (`zoomStep` slider `[1.001, 4.0]`)                    | Rational zoom granularity per wheel notch                                    |
+| $(p_x, p_y)$                        | `panX`, `panY` (`main.js:view`)                                 | $\mathbb{R}^2$ (lattice units)             | `(0, 0)`                                                      | Continuous viewport center pan                                               |
+| $(o_x, o_y)$                        | `offsetX`, `offsetY` (`main.js:offset`)                         | $\mathbb{Z}^2$ (lattice units)             | `(0, 0)`                                                      | Discrete integer lattice paging offset                                       |
+| $\text{normMode}$                   | `normMode` (`index.html#normMode`, `field.js`)                  | `{'minmax', 'analytic'}`                   | `'minmax'`                                                    | Viewport min–max vs. analytic-bound normalization                            |
+| $M_{\text{iter}}$                   | `fractalIter` (`index.html#fractalIter`, `fractals.js`)         | $\mathbb{Z} \cap [2, 40]$                  | `14`; range `[2, 40]`, step `1`                               | Iteration / octave count for fractal modes                                   |
+| $\text{cmap}, \text{cmap2d}$        | `cmap`, `cmap2d` (`colormap.js`, `render.js`)                   | 10 1D maps; 5 2D options                   | `'viridis'`, `'snap'`                                         | 1D or 2D (`hue` $\otimes$ `value`) colormap selection                        |
+| $\varphi, \rho$                     | `phi`, `PHI`, `PLASTIC` (`field.js`, `fractals.js`)             | Constants                                  | $\varphi = \frac{1+\sqrt{5}}{2}$, $\rho \approx 1.3247179572$ | Golden ratio and plastic constant                                            |
+| $Q_{\text{freq}}, Q_{\text{coord}}$ | `Q_FREQ`, `COORD_DEN` (`field.js:25,246`)                       | Fixed `BigInt` constants                   | `1024n`, `1024n`                                              | Denominators for exact linear forms and coordinates                          |
+| $W_{\text{scale}}$                  | `W_SCALE` (`field.js:32`)                                       | Fixed `BigInt` constant                    | `2520n` ($\operatorname{lcm}(1,\dots,10)$)                    | Common denominator for $1/k$ harmonic weights                                |
 
 ---
 
@@ -98,7 +98,7 @@ where $\delta(s) = (s + \tfrac{1}{2})/u - \tfrac{1}{2}$ for $u > 1$ and $0$ for 
 
 For $k = 1, \dots, K$, the `trig` engine defines frequencies $\alpha_k, \beta_k \in [-\alpha_{\text{scale}}/2, \alpha_{\text{scale}}/2)^2$, phases $\phi_k \in [-\pi, \pi)^2$, and $1/k$ harmonic weights:
 
-$$\begin{aligned}
+$$ \begin{aligned}
 \alpha_k &= \alpha_{\text{scale}}\big(\langle k\sqrt{D} + 0.137 s\rangle,\; \langle k\varphi + 0.241 s\rangle\big), \\
 \beta_k &= \alpha_{\text{scale}}\big(\langle k\sqrt{D}\varphi + 0.353 s\rangle,\; \langle (k+1)\sqrt{D} - 0.467 s\rangle\big), \\
 \phi_k &= 2\pi\big(\langle 0.6180339\,k + 0.1 s\rangle,\; \langle 0.7548776\,k + 0.2 s\rangle\big), \qquad r_k = s_k = \frac{1}{k}.
@@ -286,3 +286,4 @@ Many recommendations from [algorithm.md](../algorithm.md) Part II §11 have alre
    - All fractal modes ignore the `engine` selector (using `etaAt` except `beatty_weierstrass` and the reference snap in `horizon_catastrophe`), and `fractals.js` duplicates `isqrtBig`/`exactFloorNSqrtD`/`exactSignQuad` from `algebra.js`.
 1. **URL hash `size` restoration bug (`main.js:119–121, 851`)**: `hashToState()` writes `size` to the hidden `<input id="size">` rather than `#sizeInput`; `rationalControls.refresh()` then overwrites `#size` with `#sizeInput`'s default (`256`).
 1. **Minor hygiene items**: `autocorr.js:8` has an unused `import { computeFFT2D }`; `main.js:723` calls `computeField(opts)` instead of `evaluateSelectedField(opts)` in the autocorrelation fallback.
+$$

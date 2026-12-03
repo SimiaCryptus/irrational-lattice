@@ -112,14 +112,14 @@ export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width,
     logGroupEnd();
     return [];
   }
-   // Zero-pad to M = 2*N so Wiener-Khinchin computes linear (non-circular)
-   // autocorrelation rather than wrapping opposite edges (Part II §8).
-   const M = N * 2;
-   const samples = new Float64Array(N * N);
-   const re = new Float64Array(M * M);
-   const im = new Float64Array(M * M);
+  // Zero-pad to M = 2*N so Wiener-Khinchin computes linear (non-circular)
+  // autocorrelation rather than wrapping opposite edges (Part II §8).
+  const M = N * 2;
+  const samples = new Float64Array(N * N);
+  const re = new Float64Array(M * M);
+  const im = new Float64Array(M * M);
 
-   // Block-average downsample and remove mean (so DC doesn't dominate).
+  // Block-average downsample and remove mean (so DC doesn't dominate).
   const scaleX = width / N;
   const scaleY = height / N;
   let mean = 0;
@@ -127,25 +127,25 @@ export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width,
     dsMax = -Infinity;
   let nonFinite = 0;
   for (let y = 0; y < N; y++) {
-     const y0 = Math.floor(y * scaleY);
-     const y1 = Math.max(y0 + 1, Math.min(height, Math.floor((y + 1) * scaleY)));
+    const y0 = Math.floor(y * scaleY);
+    const y1 = Math.max(y0 + 1, Math.min(height, Math.floor((y + 1) * scaleY)));
     for (let x = 0; x < N; x++) {
-       const x0 = Math.floor(x * scaleX);
-       const x1 = Math.max(x0 + 1, Math.min(width, Math.floor((x + 1) * scaleX)));
-       let sum = 0,
-         cnt = 0;
-       for (let sy = y0; sy < y1; sy++) {
-         const rowOff = sy * width;
-         for (let sx = x0; sx < x1; sx++) {
-           sum += data[rowOff + sx];
-           cnt++;
-         }
-       }
-       const v = cnt > 0 ? sum / cnt : 0;
+      const x0 = Math.floor(x * scaleX);
+      const x1 = Math.max(x0 + 1, Math.min(width, Math.floor((x + 1) * scaleX)));
+      let sum = 0,
+        cnt = 0;
+      for (let sy = y0; sy < y1; sy++) {
+        const rowOff = sy * width;
+        for (let sx = x0; sx < x1; sx++) {
+          sum += data[rowOff + sx];
+          cnt++;
+        }
+      }
+      const v = cnt > 0 ? sum / cnt : 0;
       if (!isFinite(v)) nonFinite++;
       if (v < dsMin) dsMin = v;
       if (v > dsMax) dsMax = v;
-       samples[y * N + x] = v;
+      samples[y * N + x] = v;
       mean += v;
     }
   }
@@ -167,31 +167,31 @@ export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width,
   if (nonFinite > 0) {
     warn('[autocorr]', nonFinite, 'non-finite samples in downsampled field');
   }
-   // Place zero-mean samples into the top-left N x N quadrant of the M x M buffer.
-   for (let y = 0; y < N; y++) {
-     for (let x = 0; x < N; x++) {
-       re[y * M + x] = samples[y * N + x] - mean;
-     }
-   }
+  // Place zero-mean samples into the top-left N x N quadrant of the M x M buffer.
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      re[y * M + x] = samples[y * N + x] - mean;
+    }
+  }
 
-   // Linear autocorrelation = IFFT( |FFT(zero-padded x)|^2 ).
-   fft2d(re, im, M, false);
-   for (let i = 0; i < M * M; i++) {
+  // Linear autocorrelation = IFFT( |FFT(zero-padded x)|^2 ).
+  fft2d(re, im, M, false);
+  for (let i = 0; i < M * M; i++) {
     const p = re[i] * re[i] + im[i] * im[i];
     re[i] = p;
     im[i] = 0;
   }
-   fft2d(re, im, M, true);
-   // Normalize inverse transform by M*M and sample count N*N.
-   const norm = M * M * (N * N);
-   for (let i = 0; i < M * M; i++) re[i] /= norm;
+  fft2d(re, im, M, true);
+  // Normalize inverse transform by M*M and sample count N*N.
+  const norm = M * M * (N * N);
+  for (let i = 0; i < M * M; i++) re[i] /= norm;
   // Diagnostic: report the central (zero-lag) autocorrelation value, which
   // equals the field variance and should be the global maximum.
   {
     let acMin = Infinity,
       acMax = -Infinity,
       acNonFinite = 0;
-     for (let i = 0; i < M * M; i++) {
+    for (let i = 0; i < M * M; i++) {
       const v = re[i];
       if (!isFinite(v)) acNonFinite++;
       if (v < acMin) acMin = v;
@@ -205,16 +205,16 @@ export function topAutocorrVectors(data, width, zoom, maxN = 64, height = width,
     });
   }
 
-   // Extract central N x N lags [-N/2, N/2) from the M x M linear autocorrelation.
+  // Extract central N x N lags [-N/2, N/2) from the M x M linear autocorrelation.
   const half = N / 2;
   const ac = new Float64Array(N * N);
   for (let y = 0; y < N; y++) {
     for (let x = 0; x < N; x++) {
-       const lagX = x - half;
-       const lagY = y - half;
-       const mx = (lagX + M) % M;
-       const my = (lagY + M) % M;
-       ac[y * N + x] = re[my * M + mx];
+      const lagX = x - half;
+      const lagY = y - half;
+      const mx = (lagX + M) % M;
+      const my = (lagY + M) % M;
+      ac[y * N + x] = re[my * M + mx];
     }
   }
 

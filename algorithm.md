@@ -34,14 +34,17 @@ For $k = 1, \dots, K$ and integer seed $s$, with $\alpha_{\text{scale}}$ the "fr
 $$
 \alpha_k = \alpha_{\text{scale}}\Big(\langle k\sqrt D + 0.137s\rangle,\ \langle k\varphi + 0.241s\rangle\Big)
 $$
+
 $$
 \beta_k = \alpha_{\text{scale}}\Big(\langle k\sqrt D\,\varphi + 0.353s\rangle,\ \langle (k+1)\sqrt D - 0.467s\rangle\Big)
 $$
 
 Phases:
+
 $$
 \phi_k = 2\pi\Big(\langle 0.6180339\,k + 0.1s\rangle,\ \langle 0.7548776\,k + 0.2s\rangle\Big)
 $$
+
 The constants are $1/\varphi$ and $1/\rho$, where $\rho \approx 1.3247$ is the plastic number. Both are badly approximable, so $\{k c\}$ is spread evenly over $[0,1)$ (Weyl equidistribution, three-gap theorem).
 
 Amplitudes: $r_k = s_k = 1/k$. This gives a $1/k$ spectral tilt, a "pink-ish" weighting in mode index. It is not a pink weighting in spatial frequency, because $|\alpha_k|$ is not monotone in $k$.
@@ -58,6 +61,7 @@ For a sample point $x = (x_1, x_2) \in \mathbb{R}^2$, define
 $$\theta^A_k = 2\pi\,\alpha_k\cdot x + \phi_{k,1},\qquad \theta^B_k = 2\pi\,\beta_k\cdot x + \phi_{k,2}.$$
 
 The four components are:
+
 $$
 \begin{aligned}
 a_x &= \textstyle\sum_k r_k \sin\theta^A_k, & b_x &= \textstyle\sum_k s_k \cos\theta^B_k,\\
@@ -77,10 +81,12 @@ The `K_field` argument to `etaAt` is unused. The `QuadField` class (`algebra.js`
 ## 4. Sampling geometry (`computeField` + `main.js`)
 
 Pixel $(i, j)$ in a render of size $W\times H$ maps to the lattice point
+
 $$
 x_1 = (i - W/2)\,z_{\text{eff}}\,u + p_x + o_x,\qquad
 x_2 = (j - H/2)\,z_{\text{eff}}\,u + p_y + o_y
 $$
+
 where:
 
 - $p = (p_x, p_y)$ is the continuous pan, set by dragging, wheel-zoom anchoring, or the autocorrelation walk.
@@ -99,12 +105,12 @@ Drag panning rounds the pixel delta to integers, so the pan moves in whole multi
 
 ## 5. Scalar modes
 
-| mode | value $v(x)$ |
-|---|---|
-| `magnitude` | $\sqrt{r_x^2 + r_y^2}$ |
-| `rational` | $\sqrt{a_x^2 + a_y^2}$ |
-| `irrational` | $\sqrt D\sqrt{b_x^2 + b_y^2}$ |
-| `snapped` | $\operatorname{dist}\big(T_\varepsilon(x), \mathbb{Z}^2\big)$ coordinatewise, see below |
+| mode         | value $v(x)$                                                                            |
+| ------------ | --------------------------------------------------------------------------------------- |
+| `magnitude`  | $\sqrt{r_x^2 + r_y^2}$                                                                  |
+| `rational`   | $\sqrt{a_x^2 + a_y^2}$                                                                  |
+| `irrational` | $\sqrt D\sqrt{b_x^2 + b_y^2}$                                                           |
+| `snapped`    | $\operatorname{dist}\big(T_\varepsilon(x), \mathbb{Z}^2\big)$ coordinatewise, see below |
 
 **Snap map.** With $\varepsilon$ the amplitude slider:
 $$T_\varepsilon(x) = x + \varepsilon\,(r_x, r_y),\qquad S(x) = \operatorname{round}(T_\varepsilon(x)),\qquad v = \|T_\varepsilon(x) - S(x)\|_2.$$
@@ -166,6 +172,7 @@ The vectors can also be edited by dragging their endpoint handles. The drag inve
   - stop before $k_n > q_{\max}$.
 
   Only full convergents are considered, not semiconvergents. The result is therefore the best approximation of the second kind, not necessarily the closest fraction with $q \le 100$.
+
 - **Grid size** is an integer.
 
 The intent is that the view parameters are exact rationals, even though everything downstream is floating point.
@@ -176,11 +183,11 @@ All controls, the pan, the zoom and the offset are serialized into the URL hash.
 
 ## 12. Complexity
 
-| stage | cost |
-|---|---|
-| Field | $O(WHK)$ trig evaluations: 4 trig calls per mode per pixel |
-| FFT and autocorrelation | $O(N^2\log N)$ with $N \le 64$; negligible |
-| Rendering | $O(WH)$ |
+| stage                   | cost                                                       |
+| ----------------------- | ---------------------------------------------------------- |
+| Field                   | $O(WHK)$ trig evaluations: 4 trig calls per mode per pixel |
+| FFT and autocorrelation | $O(N^2\log N)$ with $N \le 64$; negligible                 |
+| Rendering               | $O(WH)$                                                    |
 
 At 1024² and $K = 42$ the field costs about $1.8\times10^8$ trig calls, which explains the visible latency at high settings.
 
@@ -205,7 +212,7 @@ The project ends up as a working demonstration of where the real numbers stop pa
 
 `Math.sqrt(5)` returns a dyadic rational $m/2^{51}$, accurate to about $2^{-53}$ relative error. Every frequency coordinate in `makeFrequencies` is therefore a dyadic rational. A sum of finitely many sinusoids with dyadic frequencies is **periodic**: if every $\alpha_{k,i}$ and $\beta_{k,i}$ is a multiple of $2^{-M}$, then $\eta(x + 2^M e_i) = \eta(x)$ in exact arithmetic on those rational frequencies.
 
-So the computed field is periodic, with a period on the order of $2^{50}$ lattice units or more. The aperiodicity theorem is true of the *idealized* field. What the program shows is a periodic object whose period lies beyond any viewport you can pan to.
+So the computed field is periodic, with a period on the order of $2^{50}$ lattice units or more. The aperiodicity theorem is true of the _idealized_ field. What the program shows is a periodic object whose period lies beyond any viewport you can pan to.
 
 This is not pedantry. It shows that "aperiodic" is never verifiable on a finite window. Every finite patch of any field is also a patch of some periodic field. What the mathematics actually guarantees is quantitative:
 
@@ -239,6 +246,7 @@ In floating point the question is answered anyway, because $t$ was silently repl
 Visually, this appears as the bright seams in `snapped` mode: the loci where the residual jumps from $\approx\tfrac{\sqrt2}{2}$ back toward 0. Those seams are exactly the set where the real-number model and the machine model may disagree. They are measure-zero in the continuum, but the pixels sitting on them are real.
 
 **This is where algebraic numbers rescue the construction.** Suppose $t = a + b\sqrt D$ with $a, b \in \mathbb{Q}$. The sign of $t - c$ for rational $c$ is decidable exactly:
+
 $$
 \operatorname{sign}(a' + b\sqrt D)\ \text{with}\ a' = a - c:\quad
 \begin{cases}
@@ -246,6 +254,7 @@ $$
 \operatorname{sign}(a')\cdot\operatorname{sign}(a'^2 - Db^2) & \text{otherwise.}
 \end{cases}
 $$
+
 Moreover $a' + b\sqrt D = 0$ only if $a' = b = 0$, because $\sqrt D \notin \mathbb{Q}$. A tie at a half-integer therefore happens only when $b = 0$ and $a$ is a half-integer. That condition is itself decidable, and it is ruled out entirely if $b \ne 0$.
 
 This is the real content of the README's "rigidity" remark: **in $K = \mathbb{Q}(\sqrt D)$, nearest-lattice snapping is a total, exact, decidable function.** In $\mathbb{R}$ it is not.
@@ -254,7 +263,7 @@ This is the real content of the README's "rigidity" remark: **in $K = \mathbb{Q}
 
 The pairs $(a_x, b_x)$ produced by `etaAt` are sums of $\sin$ and $\cos$ of real arguments. These values are generally transcendental (Lindemann–Weierstrass), not rational. Writing them as $a + b\sqrt D$ is therefore a labeling, not a membership.
 
-Over $\mathbb{R}$ the decomposition is not even unique: for any real $t$, the map $(a,b)\mapsto(a + t\sqrt D,\ b - t)$ gives the same real value. The "rational part" and "irrational part" are meaningful only because the program *declares* which sum is which. Consequences:
+Over $\mathbb{R}$ the decomposition is not even unique: for any real $t$, the map $(a,b)\mapsto(a + t\sqrt D,\ b - t)$ gives the same real value. The "rational part" and "irrational part" are meaningful only because the program _declares_ which sum is which. Consequences:
 
 - The `rational` and `irrational` modes display two independent trigonometric fields. Neither is the rational or irrational part of an algebraic number in any intrinsic sense.
 - The algebraic structure that is genuinely present lives in the **frequencies**, as integer multiples of $\sqrt D$ and $\varphi$ reduced mod 1. Aperiodicity of the ideal field follows from the frequencies being $\mathbb{Q}$-linearly independent of $\mathbb{Z}^2$ (Kronecker/Weyl). It does not depend on a lower bound on $|b|$.
@@ -265,13 +274,17 @@ The README's rigidity argument should therefore be read as a design goal, not a 
 ## 6. An exactly computable alternative
 
 The trig leak can be removed by building $\eta$ from fractional parts of **algebraic integers** instead of sinusoids. Consider $\{m + n\sqrt D\}$ for integers $m, n$:
+
 $$
 \lfloor n\sqrt D\rfloor = \operatorname{sgn}(n)\cdot\operatorname{isqrt}(n^2 D) - [\,n<0\,]
 $$
+
 Here `isqrt` is the exact integer square root, computed with `BigInt` Newton iteration. The correction term applies for $n<0$, valid because $n\sqrt D$ is never an integer. So
+
 $$
 \{n\sqrt D\} = n\sqrt D - \lfloor n\sqrt D\rfloor \in \mathbb{Z} + \mathbb{Z}\sqrt D
 $$
+
 is held **exactly** as the integer pair $(-\lfloor n\sqrt D\rfloor,\ n)$.
 
 A deformation built this way stays inside $\mathbb{Z}[\sqrt D]$. For example, take
@@ -287,11 +300,11 @@ The Galois conjugate `conj` in `algebra.js` becomes useful here. For $\xi = a + 
 A pleasant but uncomfortable observation: some of the "Penrose-like moiré" is **aliasing**. The field contains spatial frequencies up to $|\alpha|_\infty \le \alpha_{\text{scale}}/2$ cycles per lattice unit. Sampled at stride $z_{\text{eff}}\,u$, the Nyquist limit is
 $$\alpha_{\text{scale}}\,z_{\text{eff}}\,u < 1 .$$
 
-With the default $\alpha = 0.08$, $z = 1$, a 256 grid and $u = 1$, the product is $0.08\cdot2 = 0.16$, safely sampled. Push $\alpha$ toward 2, zoom out, or raise `upsample` (which, as noted in Part I §4, *coarsens* the stride), and the frequencies fold back into low-frequency beat patterns. These are moiré in the original optical sense: the interference of the field's gratings with the **pixel lattice**, not with each other.
+With the default $\alpha = 0.08$, $z = 1$, a 256 grid and $u = 1$, the product is $0.08\cdot2 = 0.16$, safely sampled. Push $\alpha$ toward 2, zoom out, or raise `upsample` (which, as noted in Part I §4, _coarsens_ the stride), and the frequencies fold back into low-frequency beat patterns. These are moiré in the original optical sense: the interference of the field's gratings with the **pixel lattice**, not with each other.
 
 This has a philosophical edge. Aliasing is the discrete lattice $\mathbb{Z}^2$ reasserting itself against the continuum. A real-valued frequency is always seen only through its residue modulo the sampling lattice, which is the same reduction $\langle\cdot\rangle$ that `makeFrequencies` applies on purpose. The viewer and the generator perform the same operation, and the image cannot tell them apart.
 
-Snapped mode is worse. It is discontinuous, so its spectrum decays slowly and it aliases at *every* zoom. That cannot be avoided by point sampling; it needs area sampling (supersampling or analytic coverage of the snap cells).
+Snapped mode is worse. It is discontinuous, so its spectrum decays slowly and it aliases at _every_ zoom. That cannot be avoided by point sampling; it needs area sampling (supersampling or analytic coverage of the snap cells).
 
 Two concrete remedies:
 
@@ -305,7 +318,7 @@ The README says the ideal field has a **pure-point** spectrum: finitely many Bra
 - **Leakage.** A rectangular window of side $L$ convolves each delta with a 2D Dirichlet kernel (a periodic sinc). Peaks are smeared over $\sim 1/L$, with sidelobes decaying like $1/f$. A Hann or Kaiser window would trade resolution for much lower sidelobes, and would make the peaks of the ideal spectrum more legible.
 - **Pre-FFT aliasing.** The nearest-neighbor downsample to $N\le 64$ adds aliasing of its own: a frequency $f$ appears at $f \bmod (N/L)$. Averaging blocks, as the comment intends, would act as a crude low-pass filter.
 - **DC dominance.** The mean is not removed in `computeFFT2D`, so the DC bin is the tallest peak. The log scale hides most of the effect.
-- **Circular autocorrelation.** Wiener–Khinchin via FFT computes the *circular* autocorrelation. Lags near $\pm N/2$ mix opposite edges of the window. Zero-padding to $2N$ gives the linear autocorrelation, so the peaks the walk selects would correspond to true near-periods rather than wrap-around coincidences.
+- **Circular autocorrelation.** Wiener–Khinchin via FFT computes the _circular_ autocorrelation. Lags near $\pm N/2$ mix opposite edges of the window. Zero-padding to $2N$ gives the linear autocorrelation, so the peaks the walk selects would correspond to true near-periods rather than wrap-around coincidences.
 - **Lag quantization.** Recovered lags are integers on the $N$ grid, i.e. multiples of $(W/N)z_{\text{eff}}$ lattice units. An irrational near-period gets rounded to that grid. The walk therefore moves along a rational approximation of an irrational near-symmetry: a continued-fraction convergent in disguise.
 
 That last point closes a loop with `rational.js`. The interface represents zoom with continued-fraction convergents on purpose, and the autocorrelation walk represents near-periods with crude rational convergents by accident. In both cases the machine can only hold a rational shadow of an irrational quantity. The interesting question is how good the shadow is.
@@ -314,7 +327,7 @@ That last point closes a loop with `rational.js`. The interface represents zoom 
 
 Both `render.js` and `audio.js` use min–max normalization over the current window. The color and loudness of a site therefore depend on what else happens to be visible. Two consequences:
 
-- Panning changes colors of *unchanged* sites. This is visible during the autocorrelation walk.
+- Panning changes colors of _unchanged_ sites. This is visible during the autocorrelation walk.
 - Comparisons across $D$, $K$, or $\alpha$ are not meaningful pixel-to-pixel.
 
 A fixed normalization by the analytic bound gives an intrinsic scale: $\|r\|\le\sqrt2 H_K(1+\sqrt D)$ for magnitude, or $[0, \sqrt2/2]$ for snapped mode. It is less contrasty, but honest.
@@ -358,57 +371,75 @@ Put simply, the construction is **a field over $\mathbb{Z}[\sqrt D]$ that happen
 
 ## 12. Claims versus implementation
 
-| claim (README) | ideal mathematics | current code |
-|---|---|---|
-| coordinates in $\mathbb{Q}(\sqrt D)$ | yes, by design | pairs of transcendental doubles labeled $(a,b)$ |
-| integer-arithmetic clean | achievable via $\mathbb{Z}[\sqrt D]$ | IEEE-754 doubles and `Math.sin` |
-| provably aperiodic | yes (Kronecker/Weyl) | periodic with astronomically large period |
-| rigidity from $\|b\|$ bounded below | needs an explicit construction | not enforced; `irrRMS` only observes |
-| exact snapping | decidable in $K$ | float `Math.round`, ties resolved arbitrarily |
-| pure-point spectrum | yes | leakage-smeared, aliased FFT estimate |
-| deterministic and reproducible | yes | yes (per engine), modulo hash rounding |
-| spectrally tunable | yes | yes, via $1/k$ weights; extendable |
+| claim (README)                       | ideal mathematics                    | current code                                    |
+| ------------------------------------ | ------------------------------------ | ----------------------------------------------- |
+| coordinates in $\mathbb{Q}(\sqrt D)$ | yes, by design                       | pairs of transcendental doubles labeled $(a,b)$ |
+| integer-arithmetic clean             | achievable via $\mathbb{Z}[\sqrt D]$ | IEEE-754 doubles and `Math.sin`                 |
+| provably aperiodic                   | yes (Kronecker/Weyl)                 | periodic with astronomically large period       |
+| rigidity from $\|b\|$ bounded below  | needs an explicit construction       | not enforced; `irrRMS` only observes            |
+| exact snapping                       | decidable in $K$                     | float `Math.round`, ties resolved arbitrarily   |
+| pure-point spectrum                  | yes                                  | leakage-smeared, aliased FFT estimate           |
+| deterministic and reproducible       | yes                                  | yes (per engine), modulo hash rounding          |
+| spectrally tunable                   | yes                                  | yes, via $1/k$ weights; extendable              |
 
 The gaps in this table are not failures of the idea. Each row marks a place where the real numbers made a promise that only an algebraic number field can keep.
 ---
+
 # Part III — Algebraic & Quasicrystalline Fractal Plots
+
 The structures in Parts I and II—the snap residual, the unused Galois conjugate $\bar\xi = a - b\sqrt D$, the continued-fraction convergents, and the discontinuous rounding seams—naturally generate fractal geometry when iterated or rescaled. Below are six domain-specific fractal constructions implemented in `fractals.js`.
+
 ## 1. Iterated Snap Basin Boundaries ("Lattice Julia Set")
+
 The single-step snap map $T_\varepsilon(x) = x + \varepsilon\eta(x)$ followed by rounding $S(x) = \operatorname{round}(T_\varepsilon(x))$ is piecewise smooth with jump discontinuities along the half-integer pullbacks $T_\varepsilon^{-1}(\mathbb{Z}^2 + \tfrac12)$.
 Instead of rounding immediately, iterate the continuous-plus-quantized feedback loop:
 $$z_0 = x,\qquad z_{n+1} = z_n + \varepsilon\,\eta(z_n) - \gamma\big(z_n - \operatorname{round}(z_n)\big)$$
 where $\gamma \in (0,1]$ is a lattice-gravity parameter. Points eventually lock into a periodic orbit around a specific lattice site $L_\infty(x) \in \mathbb{Z}^2$.
+
 - **Primary scalar $v_1$:** Smoothed escape/locking time $n + \frac{\ln \tau}{\ln \|z_n - \operatorname{round}(z_n)\|}$, or the cumulative Galois norm accumulated along the trajectory.
 - **Secondary scalar $v_2$:** A spatial hash of the terminal lattice site $L_\infty(x) = (m, n)$, coloring each lattice site's basin of attraction distinctly. Because $\eta$ is incommensurate with $\mathbb{Z}^2$, every basin boundary is crumpled by all $K$ modes simultaneously, producing a quasicrystalline Julia set.
+
 ## 2. Galois Conjugate Hofstadter Carpet (Minkowski Internal-Space IFS)
+
 In Part II §6 & §10, an element $\xi = a + b\sqrt D \in \mathbb{Q}(\sqrt D)$ has two embeddings:
 $$\sigma_+(\xi) = a + b\sqrt D \quad(\text{physical space}),\qquad \sigma_-(\xi) = a - b\sqrt D \quad(\text{internal / conjugate space}).$$
 And the field norm is $N_{K/\mathbb{Q}}(\xi) = a^2 - D b^2$.
 At each iteration $n = 1, \dots, M$:
+
 1. Evaluate $(a_x, b_x, a_y, b_y) = \eta(z_n)$.
 2. Compute the conjugate displacement $\bar r = (a_x - b_x\sqrt D,\ a_y - b_y\sqrt D)$ and the norm product $\mathcal{N}_n = (a_x^2 - D b_x^2) + (a_y^2 - D b_y^2)$.
 3. **Fold** into the fundamental domain using the conjugate while scaling by the fundamental unit $\varepsilon_D$ (or $\sqrt D$):
    $$z_{n+1} = \sqrt D\,\big(\langle z_n + \varepsilon\, r(z_n)\rangle\big) + \bar r(z_n).$$
 4. Count how many iterations land inside the **quasicrystal acceptance window** $|\bar r_\bullet| < W_{\text{acc}}$ and have negative norm $\mathcal{N}_n < 0$ (hyperbolic sectors).
-The norm hyperbolas $a^2 - D b^2 = c$ slice through the multi-scale torus foldings, creating hyperbolic lacy carpets whose symmetries are governed by the unit group of $\mathbb{Z}[\sqrt D]$.
+   The norm hyperbolas $a^2 - D b^2 = c$ slice through the multi-scale torus foldings, creating hyperbolic lacy carpets whose symmetries are governed by the unit group of $\mathbb{Z}[\sqrt D]$.
+
 ## 3. Metallic Weierstrass–Beatty Cascade (Exact $\mathbb{Z}[\sqrt D]$ Sturmian Fractal)
+
 Addressing Part II §6 directly, this plot replaces $\sin/\cos$ with exact algebraic fractional parts and sums them over a geometric self-similar hierarchy of scales $\lambda_m = (\sqrt D)^m$:
 $$W(x) = \sum_{m=0}^{M-1} D^{-m H} \, \Psi\!\left( (\sqrt D)^m R_{m\theta}\, x \right)$$
 where $H \in (0,1)$ is the Hurst exponent, $R_{m\theta}$ rotates by the golden/plastic angle, and $\Psi$ is the exact Beatty sawtooth distance to the nearest half-integer seam:
 $$\Psi(u) = \Big|\,\big|\langle u_1\sqrt D\rangle\big| - \big|\langle u_2\varphi\rangle\big|\,\Big|.$$
 Because the discontinuities of $\langle t\rangle$ at integers propagate across all powers of $\sqrt D$, the graph of $W(x)$ has box-counting dimension $3 - H$ and exhibits exact inflation symmetry under $x \mapsto \sqrt D\, x$.
+
 ## 4. Diophantine Resonance Flame (Continued-Fraction Arnold Tongues)
+
 Part II §10(d) notes that on a machine, "irrational" means "quantitatively far from small-denominator rationals." At each pixel $x$, form the local ratio of the irrational and rational field magnitudes:
 $$\omega_x = \frac{a_x(x)}{b_x(x)\sqrt D + \delta},\qquad \omega_y = \frac{a_y(x)}{b_y(x)\sqrt D + \delta}.$$
 Run the Euclidean / continued-fraction Gauss map $G(t) = \{1/t\}$ simultaneously on $(\omega_x, \omega_y)$ for $M$ steps, tracking the partial quotients $a_n = \lfloor 1/t_n \rfloor$:
+
 - **Lyapunov / Brjuno sum:** $\Lambda(x) = \sum_{n=1}^M \frac{\ln(a_n^{(x)} + a_n^{(y)})}{2^n}$.
 - **Denominator explosion:** where $\omega(x)$ crosses a low-order rational $p/q$, the Gauss map terminates early, burning dark **Arnold tongues** into a glowing web of badly-approximable noble numbers (where $a_n = 1$ or $2$ forever).
+
 ## 5. Precision-Horizon Catastrophe Map (Float64 vs. Exact $\mathbb{Z}[\sqrt D]$ Divergence)
+
 A visual proof of Part II §3–4 ("rounding is not computable on $\mathbb{R}$"). For each pixel $x$, we simulate panning out to an extreme horizon $P = 2^B$ (for bit-depth $B \in [20, 53]$) and compare:
+
 1. The IEEE-754 float64 evaluation $\operatorname{round}\big((x + P) + \varepsilon\eta_{\text{float}}(x + P)\big) - P$.
 2. The exact `BigInt` algebraic sign-test evaluation in $\mathbb{Z}[\sqrt D]$ (using `isqrt(n²D)` from Part II §6).
-Sweeping $B$ from $1$ to $53$ across each pixel and summing the bit-depth at which the snap decision flips produces a **Moiré-Cantor catastrophe dust** along the snap seams—directly imaging the measure-zero set where IEEE-754 betrays the continuum.
+   Sweeping $B$ from $1$ to $53$ across each pixel and summing the bit-depth at which the snap decision flips produces a **Moiré-Cantor catastrophe dust** along the snap seams—directly imaging the measure-zero set where IEEE-754 betrays the continuum.
+
 ## 6. Strange Attractor Density of the Quasicrystal Kick Map
+
 Treat the displacement field as a symplectic-like kick map on the torus $[ -L, L )^2$:
 $$x_{n+1} = x_n + \varepsilon\, r(x_n),\qquad y_{n+1} = y_n + \varepsilon\, \bar r(x_{n+1})$$
 coupling the real embedding $r = a + b\sqrt D$ with the Galois conjugate $\bar r = a - b\sqrt D$. Accumulate a 2D histogram of $10^6$ orbit steps, coloring by local Lyapunov divergence $\ln \|\det D\Phi(x)\|$.
