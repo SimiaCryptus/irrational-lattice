@@ -1,0 +1,73 @@
+{
+  "projectName": "Irrational Lattice",
+  "tagline": "Deterministic, algebraic colored noise for lattices — coordinates in ℚ(√D) deform ℤᵈ and snap back aperiodically.",
+  "repoUrl": "math.cognotik.com/experiments/irrational_lattice/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0e0f13",
+    "surface": "#1a1c23",
+    "brand": "#7ec8ff",
+    "accent": "#5ec962",
+    "text": "#e7e9ee",
+    "textMuted": "#b8bfce"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Math",
+    "title": "Irrational Lattice",
+    "subtitle": "Deterministic algebraic colored noise on ℚ(√D) — aperiodic, spectrally tunable.",
+    "badges": ["ℚ(√D) Algebra", "3D Bragg FFT", "Quasicrystal Fractals"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Explore Irrational Lattice",
+    "subtitle": "Interactive algebraic fields, 3D spectra, and quasicrystal fractals in your browser.",
+    "url": "math.cognotik.com/experiments/irrational_lattice/",
+    "cta": "Launch Experiment"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 20,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-algebraic-field-anatomy",
+      "label": "Algebraic Field Anatomy in ℚ(√5)",
+      "startSec": 5.2,
+      "endSec": 23.7
+    },
+    {
+      "slug": "02-spectral-tuning-and-fields",
+      "label": "3D Fourier Spectrum & Pure-Point Peaks",
+      "startSec": 35.5,
+      "endSec": 45.4
+    },
+    {
+      "slug": "03-colormaps-and-rational-zoom",
+      "label": "Exact Rational Pan & Zoom",
+      "startSec": 65.0,
+      "endSec": 74.9
+    },
+    {
+      "slug": "04-autocorrelation-walk",
+      "label": "Aperiodic Autocorrelation Walk",
+      "startSec": 43.0,
+      "endSec": 52.6
+    },
+    {
+      "slug": "05-algebraic-quasicrystal-fractals",
+      "label": "Algebraic & Quasicrystal Fractals",
+      "startSec": 4.4,
+      "endSec": 22.3
+    }
+  ]
+}

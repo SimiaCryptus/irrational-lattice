@@ -1,0 +1,30 @@
+WEBVTT
+
+1
+00:00:05.412 --> 00:00:12.932
+Welcome to Irrational Lattice, a deterministic colored noise field built from quadratic number fields instead of randomness.
+
+2
+00:00:13.393 --> 00:00:23.393
+In Q adjoin root five, each integer site receives an algebraic nudge eta of x, producing long-range moire interference on a plain square grid.
+
+3
+00:00:24.090 --> 00:00:30.730
+Switching Field mode to the rational part isolates the ordinary integer component a of x across the lattice.
+
+4
+00:00:31.379 --> 00:00:41.059
+Now view the irrational part, b of x times root five. Keeping this component bounded away from zero is the rigidity that forbids periodicity.
+
+5
+00:00:41.684 --> 00:00:50.084
+The Galois conjugate flips the sign of root five, revealing the complementary internal-space shadow of the exact same algebraic field.
+
+6
+00:00:50.746 --> 00:00:57.946
+Snap displacement measures how far each nudged point travels when projected back to the nearest integer lattice site.
+
+7
+00:00:58.633 --> 00:01:07.833
+Compare the exact BigInt Beatty engine against the smooth trigonometric preview, which replaces crisp cut-and-project steps with continuous gratings.
+
