@@ -1,20 +1,20 @@
 1
-00:00:05,728 --> 00:00:13,968
+00:00:03,958 --> 00:00:12,198
 Two-dimensional colormaps encode two algebraic channels at once, pairing hue with field magnitude to expose hidden snap boundaries.
 
 2
-00:00:14,731 --> 00:00:22,411
+00:00:12,813 --> 00:00:20,493
 Switching from snap distance to rational tensor irrational highlights where integer and root-D components reinforce or cancel.
 
 3
-00:00:23,257 --> 00:00:31,657
+00:00:21,109 --> 00:00:29,509
 You can also switch to a pure one-dimensional palette like magma or twilight and enable smooth color cycling without recomputing the field.
 
 4
-00:01:05,189 --> 00:01:14,549
+00:00:40,309 --> 00:00:49,669
 Drag directly on the canvas to pan and scroll to zoom into the rational lattice. Coordinates stay encoded as exact fractions in the URL hash.
 
 5
-00:02:03,813 --> 00:02:10,773
+00:01:11,799 --> 00:01:18,759
 Integer offset buttons step the lattice origin cleanly, and Reset view returns immediately to the canonical origin.
 

@@ -1,24 +1,24 @@
 1
-00:00:04,553 --> 00:00:12,953
+00:00:03,964 --> 00:00:12,364
 Beyond scalar fields, Irrational Lattice includes six algebraic and quasicrystal fractal modes built directly on Q adjoin root D.
 
 2
-00:00:13,412 --> 00:00:21,972
+00:00:12,827 --> 00:00:21,387
 Snap Julia Basins iterates the algebraic nudge and nearest-lattice snap, coloring each pixel by locking time and terminal lattice basin.
 
 3
-00:00:25,275 --> 00:00:32,875
+00:00:22,021 --> 00:00:29,621
 Galois Conjugate Carpet folds coordinates through the Minkowski embedding, coloring regions by the hyperbolic quadratic field norm.
 
 4
-00:00:33,547 --> 00:00:42,907
+00:00:30,255 --> 00:00:39,615
 Metallic Weierstrass-Beatty sums multi-scale exact Beatty steps across powers of metallic ratios, creating jagged self-similar ridges.
 
 5
-00:00:43,571 --> 00:00:52,051
+00:00:40,257 --> 00:00:48,737
 Diophantine Resonance Flame maps rational approximation resonances across the field, lighting up delicate algebraic filaments.
 
 6
-00:00:52,653 --> 00:01:01,293
+00:00:49,372 --> 00:00:58,012
 Finally, Precision-Horizon Catastrophe and Quasicrystal Kick Attractor reveal boundary instabilities and kicked-rotor quasicrystal orbits.
 

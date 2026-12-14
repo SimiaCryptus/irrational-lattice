@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:06.263 --> 00:00:15.303
+00:00:03.879 --> 00:00:12.919
 Because the field is built from algebraic gratings, its spectrum is a design surface. Notice the live 3D Fourier spectrum floating on the right.
 
 2
-00:00:16.077 --> 00:00:25.517
+00:00:13.531 --> 00:00:22.971
 Changing the square-free integer D switches the quadratic number field. Moving from root five to root two reshapes the incommensurate grating geometry.
 
 3
-00:00:26.258 --> 00:00:35.058
+00:00:23.597 --> 00:00:32.397
 Jumping to D equals thirteen introduces a different quadratic irrational, altering both the spatial moire rhythm and the Bragg peak positions.
 
 4
-00:00:35.748 --> 00:00:45.028
+00:00:33.027 --> 00:00:42.307
 Increasing K adds more algebraic frequencies to the sum. Watch the 3D FFT window populate with sharp pure-point spectral peaks.
 
 5
-00:01:29.592 --> 00:01:38.232
+00:01:02.328 --> 00:01:10.968
 Tuning the frequency scale alpha stretches or compresses the interference bands, shifting the Bragg peaks radially outward in frequency space.
 
 6
-00:03:02.957 --> 00:03:10.237
+00:01:44.666 --> 00:01:51.946
 You can rotate and tilt the 3D FFT surface directly to inspect peak symmetry and spectral weight in real time.
 
