@@ -122,7 +122,7 @@ To ground the quantitative metrics, Figures A–E in the companion report ([repo
 
 |                        `exact` · `magnitude` ($D=5$)                         |                        `trig` · `magnitude` ($D=5$)                        |                       `exact` · `snapped` ($D=5$)                        |                       `trig` · `snapped` ($D=5$)                       |
 | :--------------------------------------------------------------------------: | :------------------------------------------------------------------------: | :----------------------------------------------------------------------: | :--------------------------------------------------------------------: |
-| ![exact magnitude](../results/research-agenda/figures/A_exact_magnitude.png) | ![trig magnitude](../results/research-agenda/figures/A_trig_magnitude.png) | ![exact snapped](../results/research-agenda/figures/A_exact_snapped.png) | ![trig snapped](../results/research-agenda/figures/A_trig_snapped.png) |
+| ![exact magnitude](../results/research-agenda/figures/A_exact_magnitude.webp) | ![trig magnitude](../results/research-agenda/figures/A_trig_magnitude.webp) | ![exact snapped](../results/research-agenda/figures/A_exact_snapped.webp) | ![trig snapped](../results/research-agenda/figures/A_trig_snapped.webp) |
 
 _Figure 1: Direct side-by-side comparison of the exact $\mathbb{Z}[\sqrt{5}]$ Beatty engine vs. smooth float64 `trig` preview ($D=5, K=3, \alpha_{\text{scale}}=0.08, \varepsilon=0.30, 256^2$)._
 
@@ -130,7 +130,7 @@ Varying the quadratic discriminant $D \in \{2, 3, 5, 7, 13, 29\}$ alters the con
 
 |                 $D=2$ (`exact` · `magnitude`)                 |                 $D=13$ (`exact` · `magnitude`)                  |           $\varepsilon=1.5$ (`exact` · `snapped`)            |             $K=32$ (`exact` · `magnitude`)             |
 | :-----------------------------------------------------------: | :-------------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------: |
-| ![D=2](../results/research-agenda/figures/B_D2_magnitude.png) | ![D=13](../results/research-agenda/figures/B_D13_magnitude.png) | ![eps=1.5](../results/research-agenda/figures/C_eps_1_5.png) | ![K=32](../results/research-agenda/figures/C_K_32.png) |
+| ![D=2](../results/research-agenda/figures/B_D2_magnitude.webp) | ![D=13](../results/research-agenda/figures/B_D13_magnitude.webp) | ![eps=1.5](../results/research-agenda/figures/C_eps_1_5.webp) | ![K=32](../results/research-agenda/figures/C_K_32.webp) |
 
 _Figure 2: Effect of discriminant $D$, large deformation amplitude $\varepsilon = 1.5$, and high mode count $K = 32$ in the exact $\mathbb{Z}[\sqrt{D}]$ engine._
 
@@ -244,7 +244,7 @@ Suite 5 (36 runs at $D = 5, K = 3, \varepsilon = 0.30, 128^2$) verifies the Nyqu
 
 |        `exact` · $u=1\times$ ($\mathcal{N}=1.50$)         |        `exact` · $u=4\times$ ($\mathcal{N}=0.38$)         |                          `horizon_catastrophe` ($D=5$)                           |                          `beatty_weierstrass` ($D=5$)                          |
 | :-------------------------------------------------------: | :-------------------------------------------------------: | :------------------------------------------------------------------------------: | :----------------------------------------------------------------------------: |
-| ![u=1](../results/research-agenda/figures/D_exact_u1.png) | ![u=4](../results/research-agenda/figures/D_exact_u4.png) | ![horizon](../results/research-agenda/figures/E_fractal_horizon_catastrophe.png) | ![beatty](../results/research-agenda/figures/E_fractal_beatty_weierstrass.png) |
+| ![u=1](../results/research-agenda/figures/D_exact_u1.webp) | ![u=4](../results/research-agenda/figures/D_exact_u4.webp) | ![horizon](../results/research-agenda/figures/E_fractal_horizon_catastrophe.webp) | ![beatty](../results/research-agenda/figures/E_fractal_beatty_weierstrass.webp) |
 
 _Figure 3: Left pair: spatial aliasing at $\alpha_{\text{scale}} = 1.5, u = 1$ vs. $u = 4\times$ supersampling. Right pair: headless $256^2$ renders of `horizon_catastrophe` (IEEE-754 vs. exact $\mathbb{Q}(\sqrt{5})$ snap divergence seams) and `beatty_weierstrass` (multi-scale exact $\mathbb{Z}[\sqrt{5}]$ Sturmian cascade, $H = 0.55$)._
 
