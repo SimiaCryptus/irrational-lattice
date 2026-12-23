@@ -382,7 +382,7 @@ Put simply, the construction is **a field over $\mathbb{Z}[\sqrt D]$ that happen
 | deterministic and reproducible       | yes                                  | yes (per engine), modulo hash rounding          |
 | spectrally tunable                   | yes                                  | yes, via $1/k$ weights; extendable              |
 
-The gaps in this table are not failures of the idea. Each row marks a place where the real numbers made a promise that only an algebraic number field can keep.
+The gaps in this table are not failures of the idea. Each row marks a place where the real numbers made a promise that only an algebraic number field can keep
 ---
 
 # Part III — Algebraic & Quasicrystalline Fractal Plots
