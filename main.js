@@ -8,9 +8,11 @@ import { topAutocorrVectors } from './autocorr.js';
 import { stepAutocorrWalk } from './walk.js';
 import { wireRationalControls, rationalApprox } from './rational.js';
 import { FieldAudio } from './audio.js';
+import { createExperimentConfig } from '../../js/experiment-config.js';
 
 const canvas = document.getElementById('field');
 const statsEl = document.getElementById('stats');
+const telemetryEl = document.getElementById('telemetry');
 const mainEl = document.querySelector('main');
 // Render dimensions in pixels. The grid-size control sets the smaller
 // dimension; the larger one is derived from the canvas display aspect so
@@ -78,59 +80,36 @@ const offset = { x: 0, y: 0 };
 
 // Color cycling phase, advanced by an animation loop when cycle > 0.
 let colorPhase = 0;
-// --- URL hash persistence (for sharable links) ---
-// Serialize all control + view state into the location hash so the exact
-// view can be restored or shared by copying the URL.
-let restoringFromHash = false;
-function stateToHash() {
-  if (restoringFromHash) return;
-  const params = new URLSearchParams();
-  for (const key of Object.keys(controls)) {
-    if (!controls[key]) continue;
-    params.set(key, controls[key].value);
+let expConfig = null;
+let visPaused = false;
+
+// --- Exact rational p/q codecs for pan, zoom, and zoomStep ---
+// Preserves nearest-lattice snap decisions bit-for-bit across shared links
+// and remains backwards-compatible with legacy rational hash URLs (Part II §11.6).
+function parseRationalParam(raw, fallback = 0, { min = -Infinity, max = Infinity } = {}) {
+  if (typeof raw === 'number') {
+    if (!Number.isFinite(raw)) return fallback;
+    const clamped = Math.min(max, Math.max(min, raw));
+    return clamped === 0 ? 0 : clamped;
   }
-  params.set('cycleSpeed', controls.cycle.value);
-  // Encode pan and zoom as exact rationals p/q so shared URLs reproduce
-  // nearest-lattice snap decisions bit-for-bit (Part II §11.6).
-  const pxR = rationalApprox(view.panX, 1000000);
-  const pyR = rationalApprox(view.panY, 1000000);
-  const zR = rationalApprox(view.zoom, 1000000);
-  params.set('panX', `${pxR.num}/${pxR.den}`);
-  params.set('panY', `${pyR.num}/${pyR.den}`);
-  params.set('zoom', `${zR.num}/${zR.den}`);
-  params.set('offsetX', offset.x);
-  params.set('offsetY', offset.y);
-  // Replace (not push) so we don't spam browser history during drags.
-  history.replaceState(null, '', '#' + params.toString());
-}
-function parseRationalParam(str, fallback = 0) {
+  const str = String(raw ?? '').trim();
   if (!str) return fallback;
   if (str.includes('/')) {
     const [n, d] = str.split('/').map(Number);
-    if (isFinite(n) && isFinite(d) && d !== 0) return n / d;
+    if (Number.isFinite(n) && Number.isFinite(d) && d !== 0) {
+      const clamped = Math.min(max, Math.max(min, n / d));
+      return clamped === 0 ? 0 : clamped;
+    }
   }
-  const v = parseFloat(str);
-  return isFinite(v) ? v : fallback;
+  const v = Number.parseFloat(str);
+  if (!Number.isFinite(v)) return fallback;
+  const clamped = Math.min(max, Math.max(min, v));
+  return clamped === 0 ? 0 : clamped;
 }
-function hashToState() {
-  const hash = window.location.hash.replace(/^#/, '');
-  if (!hash) return false;
-  const params = new URLSearchParams(hash);
-  restoringFromHash = true;
-  for (const key of Object.keys(controls)) {
-    if (controls[key] && params.has(key)) controls[key].value = params.get(key);
-  }
-  if (params.has('size')) {
-    const sizeInputEl = document.getElementById('sizeInput');
-    if (sizeInputEl) sizeInputEl.value = params.get('size');
-  }
-  if (params.has('panX')) view.panX = parseRationalParam(params.get('panX'), 0);
-  if (params.has('panY')) view.panY = parseRationalParam(params.get('panY'), 0);
-  if (params.has('zoom')) view.zoom = parseRationalParam(params.get('zoom'), 1);
-  if (params.has('offsetX')) offset.x = parseInt(params.get('offsetX'), 10);
-  if (params.has('offsetY')) offset.y = parseInt(params.get('offsetY'), 10);
-  restoringFromHash = false;
-  return true;
+
+function serializeRationalParam(val, maxDen = 1000000) {
+  const r = rationalApprox(Number(val), maxDen);
+  return `${r.num}/${r.den}`;
 }
 
 function readOpts() {
@@ -186,6 +165,9 @@ function updateOutputs(o) {
 function updateStats(o, result, elapsed) {
   const nyq = result.nyquistRatio ?? (o.alphaScale * o.zoom) / (o.upsample || 1);
   const nyqWarn = nyq >= 1 ? ' (aliasing)' : '';
+  if (telemetryEl) {
+    telemetryEl.textContent = `D=${o.D} · K=${o.K} · z=${o.zoom.toFixed(2)} · ${elapsed.toFixed(0)}ms`;
+  }
   statsEl.innerHTML = `
         <div><span>D</span><span>${o.D}</span></div>
         <div><span>&radic;D</span><span>${Math.sqrt(o.D).toFixed(6)}</span></div>
@@ -215,8 +197,8 @@ let pending = null;
 function regenerate() {
   const opts = readOpts();
   updateOutputs(opts);
-  // Persist the current state to the URL hash for sharing.
-  stateToHash();
+  // Persist the current state to the URL hash via experiment-config (debounced).
+  if (expConfig) expConfig.notifyChange();
 
   // Defer to next frame to keep slider drag responsive.
   if (pending) cancelAnimationFrame(pending);
@@ -382,6 +364,11 @@ document.querySelectorAll('.sweep-btn').forEach((btn) => {
 // --- Animation loop: color cycling + parameter sweeps ---
 let lastT = performance.now();
 function animate(now) {
+  if (visPaused) {
+    lastT = now;
+    requestAnimationFrame(animate);
+    return;
+  }
   const dt = (now - lastT) / 1000;
   lastT = now;
 
@@ -412,17 +399,16 @@ function animate(now) {
 }
 requestAnimationFrame(animate);
 
-// --- Fit canvas display size to available space ---
+// --- Fit canvas display size to available stage space ---
+let lastStageW = 0;
+let lastStageH = 0;
 function fitCanvas() {
   const wrap = canvas.parentElement;
-  // Available width inside the wrap (minus its padding).
-  const style = getComputedStyle(wrap);
-  const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
-  const avail = wrap.clientWidth - padX;
-  // Fill the available rectangle. Cap the height by the viewport.
-  const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-  const dispW = Math.max(64, avail);
-  const dispH = Math.max(64, window.innerHeight * 0.9 - padY);
+  if (!wrap) return;
+  const dispW = Math.max(64, wrap.clientWidth);
+  const dispH = Math.max(64, wrap.clientHeight);
+  lastStageW = dispW;
+  lastStageH = dispH;
   canvas.style.width = dispW + 'px';
   canvas.style.height = dispH + 'px';
 
@@ -438,12 +424,27 @@ function fitCanvas() {
     renderDims.height = Math.max(1, Math.round(gridSize / aspect));
   }
 }
-window.addEventListener('resize', () => {
-  fitCanvas();
-  regenerate();
-});
 
-// --- Pan & zoom interaction on the canvas ---
+if (typeof ResizeObserver !== 'undefined' && canvas.parentElement) {
+  const stageObserver = new ResizeObserver(() => {
+    const wrap = canvas.parentElement;
+    if (!wrap) return;
+    const w = Math.max(64, wrap.clientWidth);
+    const h = Math.max(64, wrap.clientHeight);
+    if (w !== lastStageW || h !== lastStageH) {
+      fitCanvas();
+      regenerate();
+    }
+  });
+  stageObserver.observe(canvas.parentElement);
+} else {
+  window.addEventListener('resize', () => {
+    fitCanvas();
+    regenerate();
+  });
+}
+
+// --- Pan & zoom interaction on the canvas (Pointer Events + pinch-to-zoom) ---
 // The canvas is displayed scaled (CSS) relative to its pixel resolution
 // (size x size). Convert client pixels to field pixels accordingly.
 function clientToFieldPixel(ev) {
@@ -465,7 +466,37 @@ function pixelToLattice(fx, fy) {
 let dragging = false;
 let dragStart = null;
 let panStart = null;
-canvas.addEventListener('mousedown', (ev) => {
+const activePointers = new Map();
+let pinchState = null;
+
+canvas.addEventListener('pointerdown', (ev) => {
+  if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+  activePointers.set(ev.pointerId, { clientX: ev.clientX, clientY: ev.clientY });
+  try {
+    canvas.setPointerCapture(ev.pointerId);
+  } catch {
+    /* ignore */
+  }
+
+  // Two-finger pinch-to-zoom
+  if (activePointers.size === 2) {
+    dragging = false;
+    acDragging = null;
+    const pts = [...activePointers.values()];
+    const dist = Math.hypot(pts[1].clientX - pts[0].clientX, pts[1].clientY - pts[0].clientY);
+    const midClient = {
+      clientX: (pts[0].clientX + pts[1].clientX) / 2,
+      clientY: (pts[0].clientY + pts[1].clientY) / 2,
+    };
+    const midFp = clientToFieldPixel(midClient);
+    pinchState = {
+      dist: Math.max(1, dist),
+      zoomStart: view.zoom,
+      anchorLattice: pixelToLattice(midFp.fx, midFp.fy),
+    };
+    return;
+  }
+
   // First check whether we're grabbing an autocorrelation vector endpoint.
   const fp = clientToFieldPixel(ev);
   const hit = acHitTest(fp.fx, fp.fy);
@@ -476,11 +507,39 @@ canvas.addEventListener('mousedown', (ev) => {
     return;
   }
   dragging = true;
-  dragStart = clientToFieldPixel(ev);
+  dragStart = fp;
   panStart = { x: view.panX, y: view.panY };
   canvas.style.cursor = 'grabbing';
 });
-window.addEventListener('mousemove', (ev) => {
+
+canvas.addEventListener('pointermove', (ev) => {
+  if (activePointers.has(ev.pointerId)) {
+    activePointers.set(ev.pointerId, { clientX: ev.clientX, clientY: ev.clientY });
+  }
+
+  // Active 2-finger pinch zoom
+  if (pinchState && activePointers.size === 2) {
+    const pts = [...activePointers.values()];
+    const dist = Math.max(
+      1,
+      Math.hypot(pts[1].clientX - pts[0].clientX, pts[1].clientY - pts[0].clientY)
+    );
+    const scale = pinchState.dist / dist;
+    view.zoom = Math.min(Math.max(pinchState.zoomStart * scale, 0.001), 1000);
+    const midClient = {
+      clientX: (pts[0].clientX + pts[1].clientX) / 2,
+      clientY: (pts[0].clientY + pts[1].clientY) / 2,
+    };
+    const midFp = clientToFieldPixel(midClient);
+    const w = canvas.width;
+    const h = canvas.height;
+    const z = effectiveZoom(Math.min(w, h));
+    view.panX = pinchState.anchorLattice.x - (midFp.fx - w / 2) * z;
+    view.panY = pinchState.anchorLattice.y - (midFp.fy - h / 2) * z;
+    regenerate();
+    return;
+  }
+
   // Editing an autocorrelation vector endpoint.
   if (acDragging) {
     const { fx, fy } = clientToFieldPixel(ev);
@@ -501,35 +560,46 @@ window.addEventListener('mousemove', (ev) => {
     regenerate();
     return;
   }
-  if (!dragging) return;
-  const cur = clientToFieldPixel(ev);
-  // Drag moves the view: dragging right pulls content right => pan left.
-  // Round the pixel delta so panning snaps to whole field-pixel steps.
-  // This keeps the lattice sampling aligned to the pixel grid and avoids
-  // sub-pixel resampling jitter while dragging.
-  const dxPx = Math.round(cur.fx - dragStart.fx);
-  const dyPx = Math.round(cur.fy - dragStart.fy);
-  const z = effectiveZoom(Math.min(canvas.width, canvas.height));
-  view.panX = panStart.x - dxPx * z;
-  view.panY = panStart.y - dyPx * z;
-  regenerate();
+
+  if (dragging) {
+    const cur = clientToFieldPixel(ev);
+    // Drag moves the view: dragging right pulls content right => pan left.
+    // Round the pixel delta so panning snaps to whole field-pixel steps.
+    // This keeps the lattice sampling aligned to the pixel grid and avoids
+    // sub-pixel resampling jitter while dragging.
+    const dxPx = Math.round(cur.fx - dragStart.fx);
+    const dyPx = Math.round(cur.fy - dragStart.fy);
+    const z = effectiveZoom(Math.min(canvas.width, canvas.height));
+    view.panX = panStart.x - dxPx * z;
+    view.panY = panStart.y - dyPx * z;
+    regenerate();
+    return;
+  }
+
+  // Cursor feedback: show a pointer over draggable endpoint handles.
+  if (ev.pointerType === 'mouse') {
+    const { fx, fy } = clientToFieldPixel(ev);
+    canvas.style.cursor = acHitTest(fx, fy) ? 'pointer' : 'grab';
+  }
 });
-// Cursor feedback: show a pointer over draggable endpoint handles.
-canvas.addEventListener('mousemove', (ev) => {
-  if (dragging || acDragging) return;
-  const { fx, fy } = clientToFieldPixel(ev);
-  canvas.style.cursor = acHitTest(fx, fy) ? 'pointer' : 'grab';
-});
-window.addEventListener('mouseup', () => {
+
+function endPointer(ev) {
+  activePointers.delete(ev.pointerId);
+  if (activePointers.size < 2) {
+    pinchState = null;
+  }
   if (acDragging) {
     acDragging = null;
     canvas.style.cursor = 'grab';
     return;
   }
-  if (!dragging) return;
-  dragging = false;
-  canvas.style.cursor = 'grab';
-});
+  if (dragging) {
+    dragging = false;
+    canvas.style.cursor = 'grab';
+  }
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
 // Wheel to zoom, keeping the lattice point under the cursor fixed.
 canvas.addEventListener(
   'wheel',
@@ -555,7 +625,7 @@ canvas.addEventListener(
   { passive: false }
 );
 canvas.style.cursor = 'grab';
-// --- 3D FFT floating subwindow ---
+// --- 3D FFT spectrum (embedded in Analysis tab) ---
 const fftWindow = document.getElementById('fftWindow');
 const fftTitlebar = document.getElementById('fftTitlebar');
 const fftBody = document.getElementById('fftBody');
@@ -565,14 +635,21 @@ const fftRefresh = document.getElementById('fftRefresh');
 const fftRot = document.getElementById('fftRot');
 const fftTilt = document.getElementById('fftTilt');
 const fftScale = document.getElementById('fftScale');
+const fftRotOut = document.getElementById('fftRotOut');
+const fftTiltOut = document.getElementById('fftTiltOut');
+const fftScaleOut = document.getElementById('fftScaleOut');
 let lastFFT = null;
 function updateFFT() {
-  if (fftWindow.classList.contains('collapsed')) return;
+  if (!fftWindow || fftWindow.classList.contains('collapsed')) return;
+  if (fftCanvas && fftCanvas.offsetParent === null) return;
   if (!lastResult) return;
   lastFFT = computeFFT2D(lastResult.data, lastOpts.width, 64, lastOpts.height);
   drawFFT();
 }
 function drawFFT() {
+  if (fftRotOut) fftRotOut.textContent = `${fftRot.value}°`;
+  if (fftTiltOut) fftTiltOut.textContent = `${fftTilt.value}°`;
+  if (fftScaleOut) fftScaleOut.textContent = parseFloat(fftScale.value).toFixed(2);
   if (!lastFFT) return;
   renderFFT3D(fftCanvas, lastFFT, {
     rot: parseFloat(fftRot.value),
@@ -589,11 +666,23 @@ fftCollapse.addEventListener('click', () => {
   fftCollapse.textContent = fftWindow.classList.contains('collapsed') ? '▸' : '▾';
   updateFFT();
 });
-// Dragging the subwindow by its titlebar.
+// Recompute FFT when the Analysis tab or Settings popup becomes visible.
+const analysisTab = document.getElementById('tab-analysis');
+if (analysisTab) {
+  analysisTab.addEventListener('click', () => requestAnimationFrame(updateFFT));
+}
+const appRoot = document.getElementById('app');
+if (appRoot) {
+  appRoot.addEventListener('exp:settings-toggle', (e) => {
+    if (e.detail && e.detail.open) requestAnimationFrame(updateFFT);
+  });
+}
+// Dragging the subwindow by its titlebar (only when floating fixed).
 let fwDragging = false;
 let fwStart = null;
 let fwOrigin = null;
 fftTitlebar.addEventListener('mousedown', (ev) => {
+  if (getComputedStyle(fftWindow).position !== 'fixed') return;
   // Ignore drags that start on a button.
   if (ev.target.closest('button')) return;
   fwDragging = true;
@@ -774,6 +863,7 @@ acCompute.addEventListener('click', computeAutocorrVectors);
 acStep.addEventListener('click', acWalkStep);
 acSpeed.addEventListener('input', () => {
   acSpeedOut.textContent = parseFloat(acSpeed.value).toFixed(1);
+  if (expConfig) expConfig.notifyChange();
 });
 acPlay.addEventListener('click', () => {
   acPlaying = !acPlaying;
@@ -843,28 +933,209 @@ audioRate.addEventListener('input', () => {
   fieldAudio.setScanRate(r);
 });
 
-// Initial render.
-fitCanvas();
-hashToState();
-// Reflect any hash-restored size into the rational stepper display.
-if (rationalControls && rationalControls.refresh) rationalControls.refresh();
-fitCanvas();
-regenerate();
-// --- Sidebar collapse toggle ---
-const sidebarToggle = document.getElementById('sidebarToggle');
-sidebarToggle.addEventListener('click', () => {
-  mainEl.classList.toggle('sidebar-collapsed');
-  sidebarToggle.classList.toggle('active', mainEl.classList.contains('sidebar-collapsed'));
-  // The canvas wrap changes width when the sidebar collapses; refit.
+// --- Config-centric schema, URL/history sync, favorites & JSON I/O ---
+const D_OPTIONS = [
+  '2', '3', '5', '6', '7', '10', '11', '13', '17', '19', '23', '29', '31',
+  '37', '41', '43', '47', '53', '59', '61', '67', '71', '73', '79', '83', '89', '97',
+];
+
+const MODE_OPTIONS = [
+  'magnitude',
+  'rational',
+  'irrational',
+  'conjugate',
+  'snapped',
+  'fractal:snap_julia',
+  'fractal:galois_carpet',
+  'fractal:beatty_weierstrass',
+  'fractal:diophantine_flame',
+  'fractal:horizon_catastrophe',
+  'fractal:quasicrystal_attractor',
+];
+
+const CMAP_OPTIONS = [
+  'viridis', 'magma', 'grayscale', 'twilight', 'rainbow',
+  'disco', 'neon', 'fire', 'ice', 'plasma',
+];
+
+const CMAP2D_OPTIONS = ['none', 'snap', 'rational_irrational', 'conj_mag', 'xy_phase'];
+
+const CONFIG_SCHEMA = {
+  D: { type: 'enum', options: D_OPTIONS, default: '5' },
+  engine: { type: 'enum', options: ['exact', 'trig'], default: 'exact' },
+  mode: { type: 'enum', options: MODE_OPTIONS, default: 'magnitude' },
+  fractalIter: { type: 'int', min: 2, max: 40, default: 14 },
+  normMode: { type: 'enum', options: ['minmax', 'analytic'], default: 'minmax' },
+  K: { type: 'int', min: 1, max: 42, default: 3 },
+  alpha: { type: 'float', min: 0.001, max: 2.0, precision: 3, default: 0.08 },
+  eps: { type: 'float', min: 0.0, max: 5.0, precision: 2, default: 0.3 },
+  size: { type: 'int', min: 1, max: 4096, default: 256 },
+  cmap: { type: 'enum', options: CMAP_OPTIONS, default: 'viridis' },
+  cmap2d: { type: 'enum', options: CMAP2D_OPTIONS, default: 'snap' },
+  cycle: { type: 'float', min: 0.0, max: 2.0, precision: 2, default: 0.0 },
+  seed: { type: 'int', min: 0, max: 1000, default: 0 },
+  zoomStep: {
+    type: 'float',
+    default: 1.1,
+    parse: (raw) => parseRationalParam(raw, 1.1, { min: 1.0001, max: 100000 }),
+    serialize: (val) => serializeRationalParam(val, 100000),
+  },
+  upsample: { type: 'int', min: 1, max: 8, default: 1 },
+  panX: {
+    type: 'float',
+    default: 0,
+    parse: (raw) => parseRationalParam(raw, 0),
+    serialize: (val) => serializeRationalParam(val, 1000000),
+  },
+  panY: {
+    type: 'float',
+    default: 0,
+    parse: (raw) => parseRationalParam(raw, 0),
+    serialize: (val) => serializeRationalParam(val, 1000000),
+  },
+  zoom: {
+    type: 'float',
+    default: 1,
+    parse: (raw) => parseRationalParam(raw, 1, { min: 0.001, max: 1000 }),
+    serialize: (val) => serializeRationalParam(val, 1000000),
+  },
+  offsetX: { type: 'int', default: 0 },
+  offsetY: { type: 'int', default: 0 },
+  acSpeed: { type: 'float', min: 0.1, max: 20, precision: 1, default: 2 },
+};
+
+function readConfigState() {
+  return {
+    D: controls.D.value,
+    engine: controls.engine.value,
+    mode: controls.mode.value,
+    fractalIter: parseInt(controls.fractalIter.value, 10),
+    normMode: controls.normMode.value,
+    K: parseInt(controls.K.value, 10),
+    alpha: parseFloat(controls.alpha.value),
+    eps: parseFloat(controls.eps.value),
+    size: parseInt(controls.size.value, 10),
+    cmap: controls.cmap.value,
+    cmap2d: controls.cmap2d.value,
+    cycle: parseFloat(controls.cycle.value),
+    seed: parseInt(controls.seed.value, 10),
+    zoomStep: zoomGranularity(),
+    upsample: parseInt(controls.upsample.value, 10) || 1,
+    panX: view.panX === 0 ? 0 : view.panX,
+    panY: view.panY === 0 ? 0 : view.panY,
+    zoom: view.zoom,
+    offsetX: offset.x,
+    offsetY: offset.y,
+    acSpeed: parseFloat(acSpeed.value) || 2,
+  };
+}
+
+function applyConfigState(s) {
+  controls.D.value = String(s.D);
+  controls.engine.value = s.engine;
+  controls.mode.value = s.mode;
+  controls.fractalIter.value = String(s.fractalIter);
+  controls.normMode.value = s.normMode;
+  controls.K.value = String(s.K);
+  controls.alpha.value = String(s.alpha);
+  controls.eps.value = String(s.eps);
+  controls.size.value = String(s.size);
+  const sizeInputEl = document.getElementById('sizeInput');
+  if (sizeInputEl) sizeInputEl.value = String(s.size);
+  controls.cmap.value = s.cmap;
+  controls.cmap2d.value = s.cmap2d;
+  controls.cycle.value = String(s.cycle);
+  controls.seed.value = String(s.seed);
+  controls.upsample.value = String(s.upsample);
+
+  const zFrac = rationalApprox(s.zoomStep, 100000);
+  if (zoomNumEl) zoomNumEl.value = String(Math.max(1, Math.abs(zFrac.num)));
+  if (zoomDenEl) zoomDenEl.value = String(Math.max(1, zFrac.den));
+  if (controls.zoomStep) {
+    const lo = Number(controls.zoomStep.min);
+    const hi = Number(controls.zoomStep.max);
+    controls.zoomStep.value = String(Math.min(hi, Math.max(lo, s.zoomStep)));
+  }
+
+  view.panX = s.panX;
+  view.panY = s.panY;
+  view.zoom = s.zoom;
+  offset.x = s.offsetX;
+  offset.y = s.offsetY;
+
+  if (acSpeed) {
+    acSpeed.value = String(s.acSpeed);
+    if (acSpeedOut) acSpeedOut.textContent = Number(s.acSpeed).toFixed(1);
+  }
+
+  if (rationalControls && rationalControls.refresh) rationalControls.refresh();
   fitCanvas();
   regenerate();
+}
+
+// Initial layout & config hydration.
+fitCanvas();
+expConfig = createExperimentConfig({
+  slug: 'irrational-lattice',
+  version: 1,
+  schema: CONFIG_SCHEMA,
+  getState: readConfigState,
+  applyState: applyConfigState,
+  isRunning: () =>
+    acPlaying ||
+    parseFloat(controls.cycle.value) > 0 ||
+    Object.values(sweeping).some(Boolean),
+  onVisibilityPause: () => {
+    visPaused = true;
+  },
+  onVisibilityResume: () => {
+    visPaused = false;
+    lastT = performance.now();
+  },
+  onLaunchFlags: ({ autoplay, warmup }) => {
+    if (warmup > 0) {
+      const steps = Math.min(warmup, 200);
+      for (let i = 0; i < steps; i++) acWalkStep();
+    }
+    if (autoplay === true) {
+      if (parseFloat(controls.cycle.value) <= 0 && !acPlaying) {
+        acPlaying = true;
+        acPlay.textContent = '❚❚ pause';
+        acAccum = 0;
+      }
+    } else if (autoplay === false) {
+      acPlaying = false;
+      acPlay.textContent = '▶ play';
+      for (const target of Object.keys(sweeping)) delete sweeping[target];
+      document.querySelectorAll('.sweep-btn.active').forEach((b) => b.classList.remove('active'));
+    }
+  },
 });
 
-// Respond to external hash changes (shared link pasted, back/forward nav).
-window.addEventListener('hashchange', () => {
-  if (restoringFromHash) return;
-  if (hashToState()) regenerate();
-});
+// --- Settings popup footer actions ---
+const btnResetDefaults = document.getElementById('btn-reset-defaults');
+if (btnResetDefaults) {
+  btnResetDefaults.addEventListener('click', () => {
+    for (const target of Object.keys(sweeping)) {
+      delete sweeping[target];
+    }
+    document.querySelectorAll('.sweep-btn.active').forEach((b) => b.classList.remove('active'));
+    colorPhase = 0;
+    if (expConfig) expConfig.resetDefaults({ push: true });
+  });
+}
+
+// --- Legacy sidebar collapse toggle (guarded for backwards compatibility) ---
+const sidebarToggle = document.getElementById('sidebarToggle');
+if (sidebarToggle) {
+  sidebarToggle.addEventListener('click', () => {
+    mainEl.classList.toggle('sidebar-collapsed');
+    sidebarToggle.classList.toggle('active', mainEl.classList.contains('sidebar-collapsed'));
+    // The canvas wrap changes width when the sidebar collapses; refit.
+    fitCanvas();
+    regenerate();
+  });
+}
 
 // Read-only automation & parity verification hook (used by Playwright `verify`).
 window.__IRRATIONAL_LATTICE__ = {

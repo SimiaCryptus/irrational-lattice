@@ -5,6 +5,7 @@
   "category": "lab",
   "href": "index.html",
   "readme": "README.md",
+  "paper": "docs/paper.md",
   "demo": "demo/series/index.html",
   "video": "demo/demo.mp4",
   "order": 3,
