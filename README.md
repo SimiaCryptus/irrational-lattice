@@ -1,114 +1,93 @@
-# Algebraic Colored Lattice Fields
+# Algebraic Colored Lattice Fields (Irrational Lattice)
 
-_A deterministic way to make a lattice interesting — without randomness, and without losing the exact arithmetic that makes lattices so pleasant to work with._
-
----
-
-## Why I Built This
-
-I keep coming back to the same frustration: lattices are too clean. The very properties that make a lattice analytically tractable — periodicity, translational symmetry, uniform spacing — are exactly what make it a poor stand-in for anything that is supposed to look physical, textured, or generic. A pure lattice carries no information; every point is interchangeable with every other point under translation, and that uniformity is both a mathematical gift and, if you're trying to model something real, a quiet lie.
-
-The obvious fix is to sprinkle in some noise. But randomness trades one kind of emptiness for another. White noise has no correlations, no spectral "color," no algebraic backbone; smoother random fields are nicer to look at but still require a probability measure, a choice of distribution, and they throw away the exact arithmetic that made the lattice worth starting from.
-
-So the question that motivated this project was: can we build a perturbation that is _deterministic, algebraically grounded, provably aperiodic, and spectrally tunable_? Not random, not periodic — something genuinely in between. Colored noise, but for fields, and computed in exact integer arithmetic.
-
-It turns out you can, and the mechanism is surprisingly simple.
+Deterministic, provably aperiodic "colored noise" for integer lattices: coordinates in a real quadratic number field $\mathbb{Q}(\sqrt{D})$ deform $\mathbb{Z}^2$ via exact `BigInt` Beatty gratings and snap back to the nearest integer site with zero randomness and zero floating-point rounding drift.
 
 ---
 
-## The Idea in Plain Terms
+## What You're Seeing (Quick Visual Guide)
 
-Start with an ordinary grid — think of the integer points of the plane, $\mathbb{Z}^2$. Now nudge each point by a tiny amount, and then snap it back to the nearest grid point. That's the whole construction. The magic is entirely in _how_ you compute the nudge.
-
-There are two steps:
-
-1. **Algebraic deformation.** For each grid point, we compute a small displacement whose coordinates live not in the ordinary rational numbers but in a _quadratic number field_ — numbers of the form $a + b\sqrt{D}$ for a fixed square-free integer $D$ (the golden-ratio field, $\mathbb{Q}(\sqrt{5})$, is a natural example). This displacement field is what I call $\eta$.
-
-2. **Nearest-lattice snapping.** After nudging, we project each point back to the nearest grid point. The result is a point set that stays _infinitesimally close_ to the original grid, yet — provably — never repeats.
-
-The reason it never repeats is worth dwelling on, because it's the heart of the thing. The irrational part of each displacement (the $b\sqrt{D}$ piece) is kept bounded away from zero by construction. If the pattern _did_ have a repeating translation, the irrational parts would have to cancel out everywhere simultaneously — which would force that irrational component to collapse to zero. The lower bound forbids exactly that. In short: the irrational component acts as a rigidity condition, and rigidity is what kills periodicity.
+- **Quasicrystal Moiré on a Square Grid:** Bright and dark bands show the magnitude $\|\eta(x)\|_2$ of an incommensurate algebraic displacement field — shimmering, near-repeating stripes reminiscent of Penrose tilings, but constrained to $\mathbb{Z}^2$.
+- **Bivariate Snap-Seam Coloring:** By default (`Visuals → 2D color map → snap distance ⊗ field`), brightness encodes field magnitude while hue encodes proximity to half-integer Voronoi boundaries where points snap to neighboring integer cells.
+- **Exact Facets vs. Smooth Swells:** The default **Exact $\mathbb{Z}[\sqrt{D}]$** engine renders crisp, crystalline sawtooth ridges; switching to **Smooth trig preview** produces soft, band-limited sinusoidal waves.
+- **3D FFT Spectrum & Autocorrelation Overlays:** Inside **⚙ Settings → Analysis**, a live 3D Fourier surface exposes Bragg-like frequency spikes and sawtooth harmonics, while **Tools → Autocorrelation Walk** overlays the strongest near-periodicity lag vectors directly on the canvas.
+- **Live Telemetry & Aliasing Guard:** The top HUD tracks `D`, `K`, zoom `z`, and render time; **Analysis → Live Field Statistics** monitors irrational RMS and flags `Nyquist αz/u >= 1 (aliasing)` when grating frequencies exceed pixel resolution.
 
 ---
 
-## What You Actually See
+## Try These First (3 Signature Recipes)
 
-Here is the part I find genuinely delightful. If you plot the magnitude of the displacement field $\|\eta(x)\|$ across a large region, you don't get static, and you don't get stripes. You get something that looks strikingly like the large-scale _moiré_ patterns you see when you zoom out on a Penrose tiling — those ghostly bands that almost repeat but never quite do.
+Open **⚙ Settings** (`S` or `,`) to dial in three contrasting regimes immediately:
 
-This is not a coincidence. Penrose tilings get their character from projecting a higher-dimensional grid along directions defined by the golden ratio; the shimmering bands are the interference of incommensurate algebraic gratings. Our field is built from the same raw material — a $\sqrt{D}$ grating that is deliberately incommensurate with the integer lattice — so it produces the same family of long-range interference patterns. The difference is that here the pattern is:
-
-- constrained to a plain square grid (not five-fold symmetric),
-- infinitesimal in amplitude (the geometry stays hugging the original lattice),
-- and, crucially, **tunable** — you can dial the "color" of the pattern by choosing which algebraic frequencies to include.
-
-The mental image I keep is "Penrose moiré, constrained to a square grid, with adjustable spectral weight." Long-range quasi-stripes, algebraic interference, no true periodicity, and no randomness anywhere in sight.
+| Recipe | Exact UI Settings | What to Watch For |
+| --- | --- | --- |
+| **1. The Hyperuniformity Engine Split** | `Lattice → Algebraic Field`: `D = 5`, `Field mode = \|η(x)\|`, `K = 3`, `α = 0.080`, `ε = 0.30`; toggle `Field engine` between `Exact Z[√D]` and `Smooth trig preview` while viewing `Analysis → 3D FFT Spectrum`. | `Exact` shows crisp Beatty facets on a broadband $1/m$ harmonic floor (preserving Class I hyperuniformity); `Trig` collapses to smooth low-frequency swells that break hyperuniformity. |
+| **2. High-Amplitude Snap Seams** | `Lattice → Algebraic Field`: `Exact Z[√D]`, `D = 5`, `Field mode = Snap displacement`; `Wave Parameters`: `K = 16`, `ε = 1.50`; `Visuals`: `2D color map = none`, `Color map = magma`. | Once $\varepsilon H_K \ge 0.5$, deformed lattice sites jump across multiple integer cells, carving an intricate polygonal web of exact Voronoi snap seams. |
+| **3. Precision-Horizon Catastrophe** | `Lattice → Algebraic Field`: `D = 5`, `Field mode = Fractal: Precision-Horizon Catastrophe`, `Fractal iters = 14`; then try `Fractal: Metallic Weierstrass–Beatty`. | Glowing filaments trace the exact Voronoi seams where IEEE-754 float64 `Math.round` flips to the wrong integer cell past $P = 2^{44}$ lattice units. |
 
 ---
 
-## Using the Tool
+## How It Works (Intuition & Core Math)
 
-The interface is built around a single, direct feedback loop: change the algebraic ingredients, watch the field respond. The parameters you can play with map cleanly onto the theory:
+A pure integer lattice $\mathbb{Z}^2$ is maximally ordered and sterile; random white noise destroys exact arithmetic and spatial correlation. To bridge the gap, we assign every point $x \in \mathbb{Z}^2$ a deterministic displacement $\eta(x)$ valued in the quadratic number field $K = \mathbb{Q}(\sqrt{D})$ ($D > 1$ square-free):
 
-- **The field $D$** — choosing the square-free integer behind $\sqrt{D}$ sets the underlying incommensurate grating. Different fields give different flavors of interference.
-- **The frequencies** — a set of irrational direction vectors that determine _which_ spatial patterns appear in the field.
-- **The coefficients** — the amplitude assigned to each frequency; this is your equalizer for shaping the "color" of the noise (blue, pink, hyperuniform, and everything between).
-- **The amplitude $\varepsilon$** — how far points are allowed to wander before snapping. Small values keep the geometry tight against the grid; larger values make the moiré more dramatic.
+$$\eta(x) = \big(a_x(x) + b_x(x)\sqrt{D},\; a_y(x) + b_y(x)\sqrt{D}\big), \qquad \bar{\eta}(x) = a(x) - b(x)\sqrt{D}.$$
 
-In the exact $\mathbb{Z}[\sqrt{D}]$ mode, all lattice evaluations and nearest-lattice snapping decisions are computed in exact integer arithmetic (`BigInt`) before final pixel display. In the smooth trigonometric preview mode, the field is deterministic per engine and approximates the ideal aperiodic limit with a floating-point period $\gtrsim 2^{50}$. In both modes there is no per-pixel randomness and no seed to remember: the same parameters always give the same picture, and URLs encode view coordinates as exact rationals so shared links reproduce snap boundaries faithfully.
+In the **Exact $\mathbb{Z}[\sqrt{D}]$** engine (`field.js:etaExactAt`, `algebra.js`), each of $K$ incommensurate grating pairs evaluates an exact centered Beatty fractional part using arbitrary-precision `BigInt` integer square roots (`floorSqrtDBig`):
 
----
+$$\left\langle \frac{n\sqrt{D}}{M} \right\rangle = \frac{-(2m + 1)M + 2n\sqrt{D}}{2M} \in \left[-\frac{1}{2}, \frac{1}{2}\right), \qquad m = \left\lfloor \frac{n\sqrt{D}}{M} \right\rfloor.$$
 
-## A Little Context
+Points are then deformed and snapped back to the nearest integer site via an exact algebraic sign test (`roundQuadBig`, `signQuadBig`):
 
-It's worth locating this in the landscape, because it borrows from several well-studied neighborhoods without being identical to any of them.
+$$S(x) = \operatorname{round}\!\big(x + \varepsilon\,\sigma_+(\eta(x))\big) \in \mathbb{Z}^2.$$
 
-- **Quasicrystals** (Penrose and Ammann–Beenker tilings, cut-and-project sets) share the "irrational coordinates with an algebraic backbone" flavor — but they are genuinely _different_ point sets, not infinitesimal nudges of a lattice. We stay close to the grid and snap back; they project away from it.
-- **Perturbed lattices** in the usual sense nudge each point by a small, often _random_ displacement. Ours is a perturbed lattice too, but with a deterministic, algebraically structured nudge and a nonlinear snapping step that the standard theory doesn't include.
-- **Algebraic number fields in tiling theory** are old friends. What's unusual here is that the number field generates the _deformation_, one level removed from the geometry — which is precisely what buys us the freedom to tune the spectrum.
-
-So this is best thought of as a small hybrid: a bit of quasicrystal theory, a bit of perturbed-lattice theory, a bit of algebraic number theory, and a bit of quantization — assembled into a single primitive that is simpler, and far more computationally tractable, than any of its ancestors.
-It shares its central conviction — that the _number field_ of a construction's
-coordinates, not its visual form, is the real invariant — with the **Pentagon
-Lattice Geometry** work, where exact golden-ratio arithmetic (the field
-$\mathbb{Q}(\sqrt5)$ that also serves as the natural example here) is what keeps
-a delicate multi-sheeted structure from tearing under rounding error. The two
-projects approach algebraic structure from opposite directions: Pentagon
-Geometry _stacks_ frustrated tiles onto extra sheets, while this one _nudges_ a
-flat grid and snaps it back — but both insist on exact arithmetic in a quadratic
-field as the thing that makes the construction well-defined.
+Because the irrational component $b(x)\sqrt{D}$ is incommensurate with $\mathbb{Z}^2$, no nonzero translation can cancel the displacement everywhere, killing exact periodicity while keeping every snap predicate integer-exact. For an accessible walkthrough with 5 hands-on browser labs, see the [Background & Learning Guide](./docs/education/01-background.md); for full code-to-theory equations and complexity analysis, see [docs/algorithm-and-math.md](./docs/algorithm-and-math.md).
 
 ---
 
-## Why It's Interesting
+## Working Results & Key Findings
 
-A few reasons this holds my attention:
+Across **2,874 reproducible headless CLI runs** and a 42-figure visual atlas spanning $D \in \{2, 3, 5, 7, 11, 13, 19, 29, 41\}$ (synthesized in [docs/paper.md](./docs/paper.md) and [results/research-agenda/report.html](./results/research-agenda/report.html)), we tested five pre-registered hypotheses (H1–H5):
 
-1. **It fills a real gap.** Between "sterile lattice" and "structureless random noise" there's a whole territory of _structured determinism_ that is hard to reach by conventional means. This construction lands squarely in it.
-2. **The spectrum is a design surface, not an accident.** The field has a pure-point (Bragg-peak) spectrum whose intensities you choose. Designing the spectrum is an inverse problem in algebraic harmonic analysis — the kind of open question I find hard to walk away from.
-3. **It's exact.** No probability measure, no distribution, no ensemble. You can reason about it, reproduce it, and compute it in integer arithmetic all the way down.
-4. **It's beautiful.** I'll admit that's not a rigorous criterion, but the visuals genuinely reward exploration.
+| `exact` · `magnitude` ($D=5$) | `trig` · `magnitude` ($D=5$) | `horizon_catastrophe` ($D=5$) |
+| :---: | :---: | :---: |
+| ![Crisp quasicrystalline Beatty moiré ridges produced by the exact Z[sqrt(5)] engine at D=5, K=3, alpha=0.08](./results/research-agenda/figures/A_exact_magnitude.webp) | ![Smooth long-wavelength sinusoidal waves produced by the floating-point trig preview at D=5, K=3, alpha=0.08](./results/research-agenda/figures/A_trig_magnitude.webp) | ![Glowing Voronoi snap-flip filaments showing where IEEE-754 float64 diverges from exact Q(sqrt(5)) rounding past pan horizon 2^44](./results/research-agenda/figures/E_fractal_horizon_catastrophe.webp) |
 
----
-
-## Who Might Find This Useful
-
-- **Researchers in aperiodic order and quasicrystals**, as a new and unusually simple point of comparison — an _infinitesimal_ aperiodic structure rather than a projected one.
-- **People working with procedural textures and generative art**, who want structured, tunable, repeatable "noise" with a distinctive moiré character and zero randomness to manage.
-- **Anyone modeling structured disorder** — coherence-cost fields, local energy densities, disorder fields — where you'd like the substrate to carry algebraic structure rather than statistical structure.
-- **The mathematically curious**, who simply want to turn some knobs and watch incommensurate gratings interfere.
+- **Hyperuniformity Engine Split (H1 — Partial):** In the bounded regime ($\varepsilon H_K < 0.5$), the `exact` Beatty engine preserves **Class I hyperuniformity** ($\gamma = 1.031$, 95% CI $[1.021, 1.041]$; $512^2$ validation $\gamma = 1.024$, matching an uncorrelated Gaussian perturbed lattice at $\gamma = 0.982$). By contrast, `trig` is strongly **anti-hyperuniform** ($\gamma = 1.850$–$2.366$) due to long-wavelength smooth-sinusoid correlations. Unexpectedly, $\gamma$ is nearly invariant across discriminants $D$ ($0.996$–$1.089$).
+- **Precision-Horizon Catastrophe (H2 — Partial):** IEEE-754 `Math.round` matches exact `roundQuadBig` with zero flips for pan horizons $P \le 2^{40}$, then hits a sharp catastrophe threshold at **$b_c \approx 44$**, rising to mean $2.85\%$ (max $16.8\%$) wrong snaps at $P = 2^{52}$.
+- **Sawtooth Harmonic Floor (H3 — Refuted):** Norm-sorted rational mode weights ($K = 16$) cannot steer the `exact` radial spectral slope ($\beta$ stays pinned in $[-0.401, -0.318]$, $R^2 \le 0.187$) because $1/m$ Beatty sawtooth harmonics create an irreducible broadband floor — revealing a fundamental trade-off between Class I hyperuniformity and continuous spectral shaping.
+- **Catastrophic Cancellation Fixed (H4 — Confirmed & Fixed):** Naive float64 evaluation (`QuadField.toReal`) loses up to $37.8$ bits of precision at $P = 2^{45}$; our fixed-point `BigInt` primitive `exactRealQuadBig` holds error at machine epsilon ($1.11 \times 10^{-16}$, **$0$ bits lost**) across all tested horizons.
+- **Autocorrelation-Guided Walks (H5 — Refuted at $K = 3$):** Across 30 seeded 40-step walks, autocorrelation-guided navigation reduces mean patch $L_2$ discrepancy by $7.7\%$ vs. step-matched isotropic walks ($p = 0.1778$, not significant at $K = 3$).
 
 ---
 
-## Where This Could Go
+## Documentation & Exploration Map
 
-A few directions I'm keen to explore, and would love feedback on:
+| Resource | Depth | What You'll Find |
+| --- | --- | --- |
+| [Background & Learning Guide](./docs/education/01-background.md) | Layer 1 (Beginner) | Intuition, Visual Vocabulary, `.exp-settings-popup` Control Decoder, gentle math, and 5 Predict → Observe → Explain browser labs. |
+| [Narrated Demo Video Series](./demo/series/index.html) | Layer 1 (Visual) | Five narrated walkthrough episodes covering field anatomy, spectral tuning, rational zoom, autocorrelation walks, and algebraic fractals. |
+| [Algorithm & Mathematical Spec](./docs/algorithm-and-math.md) | Layer 2 (Technical) | Exact equations, `BigInt` primitives, full parameter table, complexity bounds, and code-to-prose discrepancy audit. |
+| [Prior & Related Work](./docs/prior-work.md) | Layer 2 (Literature) | Verified bibliography and comparative matrix across quasicrystals, Beatty sequences, hyperuniformity, Gabor noise, and exact geometric computation. |
+| [Headless CLI Plan](./docs/cli-plan.md) | Layer 2 (Tooling) | Hybrid Node.js + Playwright CLI design, subcommand schemas, and determinism verification. |
+| [Research Agenda](./docs/research-agenda.md) | Layer 3 (Design) | Pre-registered hypotheses (H1–H5), experimental suites, and statistical methodology. |
+| [Research Paper Draft](./docs/paper.md) | Layer 3 (Findings) | Complete empirical manuscript with honest verdicts, bootstrap CIs, and visual atlas. |
+| [Automated Experimental Report](./results/research-agenda/report.html) | Layer 3 (Data) | Interactive HTML report with 42 headless figures and [analysis-summary.json](./results/research-agenda/analysis-summary.json). |
+| [Original Design Notes](./algorithm.md) | Archive | Historical algorithm notes and fractal design provenance (reconciled in `docs/algorithm-and-math.md`). |
+| [Mathematical Glossary](../../glossary/index.html) | Reference | Site-wide definitions for quadratic fields, Galois conjugation, quasicrystals, hyperuniformity, and Fourier analysis. |
 
-- **Spectral classification** — given a target spectrum (blue, pink, hyperuniform), which algebraic ingredients get you there?
-- **Multi-scale stacking** — layering fields at different scales and directions for a hierarchical, multi-color result.
-- **Higher-degree fields** — moving beyond $\sqrt{D}$ to algebraic numbers of degree three and up, and asking how field degree translates into visual complexity.
-- **Physical coupling** — treating the field as a substrate that some dynamics live on, and asking how algebraic structure in the substrate propagates into observable behavior.
+---
 
-None of these are settled. If any of them resonates with your own work, I'd genuinely like to hear about it.
+## Running Locally / Headless CLI
 
-More soon, I hope — and in the meantime, enjoy turning the knobs.
+Serve the `Math/` directory with any static server and open `experiments/irrational_lattice/index.html`, or run the pure Node.js headless CLI directly from `experiments/irrational_lattice/`:
 
-- **The field engine** — switch between the **Exact $\mathbb{Z}[\sqrt{D}]$** engine (built from exact integer fractional parts $\lfloor n\sqrt{D}\rfloor$ using `BigInt` arithmetic and exact sign tests for snapping) and the **Smooth trig preview** (a floating-point sinusoidal counterpart whose computed period is $\gtrsim 2^{50}$).
+```bash
+# Verify exact BigInt invariants and bitwise determinism
+node tools/cli.mjs verify --checks invariants,determinism
+
+# Evaluate a single configuration and emit JSON metrics
+node tools/cli.mjs run --D 5 --engine exact --mode magnitude --K 3 --alpha 0.08 --eps 0.30 --size 128
+
+# Reproduce all 5 research suites (2,874 runs + 42 figures + HTML report)
+node tools/run-research-agenda.mjs
+```
