@@ -1,20 +1,20 @@
 1
-00:00:04,130 --> 00:00:14,130
+00:00:04,013 --> 00:00:14,013
 Even though the field never repeats, it exhibits strong quasi-periodicity. Autocorrelation analysis locates the dominant near-repeat displacement vectors.
 
 2
-00:00:14,591 --> 00:00:23,471
+00:00:14,477 --> 00:00:23,357
 Clicking analyze runs a zero-padded Wiener-Khinchin FFT and extracts the two strongest off-center autocorrelation peaks in lattice units.
 
 3
-00:00:24,664 --> 00:00:32,024
+00:00:24,512 --> 00:00:31,872
 Toggling show vectors overlays both displacement arrows from the canvas center, complete with draggable handles for manual steering.
 
 4
-00:00:33,256 --> 00:00:42,136
+00:00:32,989 --> 00:00:41,869
 Each step jumps the viewport by a signed combination of those vectors, landing on a self-similar moire neighborhood without ever repeating exactly.
 
 5
-00:00:43,242 --> 00:00:52,282
+00:00:42,972 --> 00:00:52,012
 Pressing play runs a continuous autocorrelation random walk across the infinite aperiodic plane, hopping smoothly from echo to echo.
 
