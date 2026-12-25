@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test";
 import {
   demoSelect,
+  ensureControlVisible,
   installDemoCursor,
-  setFftCollapsed,
+  setSettingsDock,
+  setSettingsOpen,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
@@ -75,7 +77,7 @@ test("Episode 1: Algebraic field anatomy and exact vs trig engines", async ({ pa
   await page.goto(appUrl);
   await expect(page.locator("#field")).toBeVisible();
   await waitForFieldReady(page);
-  await setFftCollapsed(page, true, false);
+  await setSettingsOpen(page, false, false);
 
   await narrator.say(page, NARRATION.intro);
   await narrator.say(page, NARRATION.overview);
@@ -87,7 +89,9 @@ test("Episode 1: Algebraic field anatomy and exact vs trig engines", async ({ pa
   );
 
   await narrator.speakDuring(page, NARRATION.rational, async () => {
-    await demoSelect(page, page.locator("#mode"), "rational", paced, 400);
+    await setSettingsDock(page, true, paced, 180);
+    const modeSelect = await ensureControlVisible(page, "#mode", paced, 120);
+    await demoSelect(page, modeSelect, "rational", paced, 400);
     await waitForFieldReady(page);
   });
   await expect(page.locator("#mode")).toHaveValue("rational");
@@ -99,7 +103,8 @@ test("Episode 1: Algebraic field anatomy and exact vs trig engines", async ({ pa
   );
 
   await narrator.speakDuring(page, NARRATION.irrational, async () => {
-    await demoSelect(page, page.locator("#mode"), "irrational", paced, 400);
+    const modeSelect = await ensureControlVisible(page, "#mode", paced, 120);
+    await demoSelect(page, modeSelect, "irrational", paced, 400);
     await waitForFieldReady(page);
   });
   await expect(page.locator("#mode")).toHaveValue("irrational");
@@ -111,7 +116,8 @@ test("Episode 1: Algebraic field anatomy and exact vs trig engines", async ({ pa
   );
 
   await narrator.speakDuring(page, NARRATION.conjugate, async () => {
-    await demoSelect(page, page.locator("#mode"), "conjugate", paced, 400);
+    const modeSelect = await ensureControlVisible(page, "#mode", paced, 120);
+    await demoSelect(page, modeSelect, "conjugate", paced, 400);
     await waitForFieldReady(page);
   });
   await expect(page.locator("#mode")).toHaveValue("conjugate");
@@ -123,7 +129,8 @@ test("Episode 1: Algebraic field anatomy and exact vs trig engines", async ({ pa
   );
 
   await narrator.speakDuring(page, NARRATION.snapped, async () => {
-    await demoSelect(page, page.locator("#mode"), "snapped", paced, 400);
+    const modeSelect = await ensureControlVisible(page, "#mode", paced, 120);
+    await demoSelect(page, modeSelect, "snapped", paced, 400);
     await waitForFieldReady(page);
   });
   await expect(page.locator("#mode")).toHaveValue("snapped");
@@ -135,9 +142,12 @@ test("Episode 1: Algebraic field anatomy and exact vs trig engines", async ({ pa
   );
 
   await narrator.speakDuring(page, NARRATION.trig, async () => {
-    await demoSelect(page, page.locator("#mode"), "magnitude", paced, 250);
-    await demoSelect(page, page.locator("#engine"), "trig", paced, 450);
+    const modeSelect = await ensureControlVisible(page, "#mode", paced, 120);
+    await demoSelect(page, modeSelect, "magnitude", paced, 250);
+    const engineSelect = await ensureControlVisible(page, "#engine", paced, 120);
+    await demoSelect(page, engineSelect, "trig", paced, 350);
     await waitForFieldReady(page);
+    await setSettingsOpen(page, false, paced, 250);
   });
   await expect(page.locator("#engine")).toHaveValue("trig");
   await demo.capture(

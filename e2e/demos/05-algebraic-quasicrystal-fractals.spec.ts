@@ -2,8 +2,10 @@ import { expect, test } from "@playwright/test";
 import {
   demoSelect,
   demoSweepSlider,
+  ensureControlVisible,
   installDemoCursor,
-  setFftCollapsed,
+  setSettingsDock,
+  setSettingsOpen,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
@@ -74,12 +76,14 @@ test("Episode 5: Six algebraic and quasicrystal fractal generators", async ({ pa
   await page.goto(appUrl);
   await expect(page.locator("#field")).toBeVisible();
   await waitForFieldReady(page);
-  await setFftCollapsed(page, true, false);
+  await setSettingsOpen(page, false, false);
 
   await narrator.say(page, NARRATION.intro);
 
   await narrator.speakDuring(page, NARRATION.snapJulia, async () => {
-    await demoSelect(page, page.locator("#mode"), "fractal:snap_julia", paced, 400);
+    await setSettingsDock(page, true, paced, 160);
+    const modeSelect = await ensureControlVisible(page, "#mode", paced, 120);
+    await demoSelect(page, modeSelect, "fractal:snap_julia", paced, 400);
     await waitForFieldReady(page);
     await demoSweepSlider(page, "#fractalIter", 20, paced, {
       steps: 8,
@@ -96,7 +100,8 @@ test("Episode 5: Six algebraic and quasicrystal fractal generators", async ({ pa
   );
 
   await narrator.speakDuring(page, NARRATION.galoisCarpet, async () => {
-    await demoSelect(page, page.locator("#mode"), "fractal:galois_carpet", paced, 450);
+    const modeSelect = await ensureControlVisible(page, "#mode", paced, 120);
+    await demoSelect(page, modeSelect, "fractal:galois_carpet", paced, 450);
     await waitForFieldReady(page);
   });
   await demo.capture(
@@ -107,7 +112,8 @@ test("Episode 5: Six algebraic and quasicrystal fractal generators", async ({ pa
   );
 
   await narrator.speakDuring(page, NARRATION.beattyWeierstrass, async () => {
-    await demoSelect(page, page.locator("#mode"), "fractal:beatty_weierstrass", paced, 450);
+    const modeSelect = await ensureControlVisible(page, "#mode", paced, 120);
+    await demoSelect(page, modeSelect, "fractal:beatty_weierstrass", paced, 450);
     await waitForFieldReady(page);
   });
   await demo.capture(
@@ -118,8 +124,10 @@ test("Episode 5: Six algebraic and quasicrystal fractal generators", async ({ pa
   );
 
   await narrator.speakDuring(page, NARRATION.diophantineFlame, async () => {
-    await demoSelect(page, page.locator("#cmap"), "fire", paced, 200);
-    await demoSelect(page, page.locator("#mode"), "fractal:diophantine_flame", paced, 450);
+    const cmapSelect = await ensureControlVisible(page, "#cmap", paced, 150);
+    await demoSelect(page, cmapSelect, "fire", paced, 200);
+    const modeSelect = await ensureControlVisible(page, "#mode", paced, 150);
+    await demoSelect(page, modeSelect, "fractal:diophantine_flame", paced, 450);
     await waitForFieldReady(page);
   });
   await demo.capture(
@@ -130,11 +138,15 @@ test("Episode 5: Six algebraic and quasicrystal fractal generators", async ({ pa
   );
 
   await narrator.speakDuring(page, NARRATION.horizonAndAttractor, async () => {
-    await demoSelect(page, page.locator("#mode"), "fractal:horizon_catastrophe", paced, 500);
+    const modeSelect = await ensureControlVisible(page, "#mode", paced, 120);
+    await demoSelect(page, modeSelect, "fractal:horizon_catastrophe", paced, 500);
     await waitForFieldReady(page);
-    await demoSelect(page, page.locator("#cmap"), "plasma", paced, 200);
-    await demoSelect(page, page.locator("#mode"), "fractal:quasicrystal_attractor", paced, 500);
+    const cmapSelect = await ensureControlVisible(page, "#cmap", paced, 150);
+    await demoSelect(page, cmapSelect, "plasma", paced, 200);
+    await ensureControlVisible(page, "#mode", paced, 150);
+    await demoSelect(page, modeSelect, "fractal:quasicrystal_attractor", paced, 450);
     await waitForFieldReady(page);
+    await setSettingsOpen(page, false, paced, 250);
   });
   await demo.capture(
     page,

@@ -5,8 +5,10 @@ import {
   demoSelect,
   demoSweepSlider,
   demoZoomCanvas,
+  ensureControlVisible,
   installDemoCursor,
-  setFftCollapsed,
+  setSettingsDock,
+  setSettingsOpen,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
@@ -75,7 +77,7 @@ test("Episode 3: 2D colormaps, color cycling, pan, and rational zoom", async ({ 
   await page.goto(appUrl);
   await expect(page.locator("#field")).toBeVisible();
   await waitForFieldReady(page);
-  await setFftCollapsed(page, true, false);
+  await setSettingsOpen(page, false, false);
 
   await narrator.say(page, NARRATION.intro);
   await demo.capture(
@@ -86,9 +88,11 @@ test("Episode 3: 2D colormaps, color cycling, pan, and rational zoom", async ({ 
   );
 
   await narrator.speakDuring(page, NARRATION.cmap2d, async () => {
-    await demoSelect(page, page.locator("#cmap2d"), "rational_irrational", paced, 450);
+    await setSettingsDock(page, true, paced, 160);
+    const cmap2d = await ensureControlVisible(page, "#cmap2d", paced, 150);
+    await demoSelect(page, cmap2d, "rational_irrational", paced, 450);
     await waitForFieldReady(page);
-    await demoSelect(page, page.locator("#cmap2d"), "conj_mag", paced, 450);
+    await demoSelect(page, cmap2d, "conj_mag", paced, 450);
     await waitForFieldReady(page);
   });
   await expect(page.locator("#cmap2d")).toHaveValue("conj_mag");
@@ -100,8 +104,10 @@ test("Episode 3: 2D colormaps, color cycling, pan, and rational zoom", async ({ 
   );
 
   await narrator.speakDuring(page, NARRATION.cmap1d, async () => {
-    await demoSelect(page, page.locator("#cmap2d"), "none", paced, 250);
-    await demoSelect(page, page.locator("#cmap"), "magma", paced, 300);
+    const cmap2d = await ensureControlVisible(page, "#cmap2d", paced, 120);
+    await demoSelect(page, cmap2d, "none", paced, 250);
+    const cmap1d = await ensureControlVisible(page, "#cmap", paced, 120);
+    await demoSelect(page, cmap1d, "magma", paced, 300);
     await demoSweepSlider(page, "#cycle", 0.55, paced, {
       steps: 10,
       durationMs: 500,
@@ -122,16 +128,22 @@ test("Episode 3: 2D colormaps, color cycling, pan, and rational zoom", async ({ 
   );
 
   await narrator.speakDuring(page, NARRATION.zoomAndPan, async () => {
-    await demoSelect(page, page.locator("#cmap2d"), "snap", paced, 250);
+    const cmap2d = await ensureControlVisible(page, "#cmap2d", paced, 120);
+    await demoSelect(page, cmap2d, "snap", paced, 200);
+    await setSettingsOpen(page, false, paced, 200);
     await demoZoomCanvas(page, 0.5, 0.5, 6, paced, 250);
     await demoPanCanvas(page, 0.55, 0.5, 0.35, 0.38, paced, 300);
   });
-  const stateAfterNav = await page.evaluate(() =>
-    (window as unknown as {
-      __IRRATIONAL_LATTICE__: { getState: () => { hash: string; opts: { zoom: number } } };
-    }).__IRRATIONAL_LATTICE__.getState(),
-  );
-  expect(stateAfterNav.hash).toContain("zoom=");
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as unknown as {
+            __IRRATIONAL_LATTICE__: { getState: () => { hash: string } };
+          }).__IRRATIONAL_LATTICE__.getState().hash,
+      ),
+    )
+    .toContain("zoom=");
   await demo.capture(
     page,
     "04-zoomed-and-panned",
@@ -140,8 +152,11 @@ test("Episode 3: 2D colormaps, color cycling, pan, and rational zoom", async ({ 
   );
 
   await narrator.speakDuring(page, NARRATION.offsetAndReset, async () => {
-    await demoClick(page, page.locator("#offsetXPlus"), paced, 250);
-    await demoClick(page, page.locator("#offsetYPlus"), paced, 250);
+    await setSettingsDock(page, true, paced, 160);
+    const offsetXPlus = await ensureControlVisible(page, "#offsetXPlus", paced, 150);
+    await demoClick(page, offsetXPlus, paced, 250);
+    const offsetYPlus = await ensureControlVisible(page, "#offsetYPlus", paced, 100);
+    await demoClick(page, offsetYPlus, paced, 250);
     await waitForFieldReady(page);
     await demoClick(page, page.locator("#resetView"), paced, 350);
     await waitForFieldReady(page);

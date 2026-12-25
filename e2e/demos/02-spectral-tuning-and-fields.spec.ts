@@ -2,8 +2,11 @@ import { expect, test } from "@playwright/test";
 import {
   demoSelect,
   demoSweepSlider,
+  ensureControlVisible,
   installDemoCursor,
+  selectSettingsTab,
   setFftCollapsed,
+  setSettingsDock,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
@@ -73,20 +76,23 @@ test("Episode 2: Quadratic fields, K/alpha tuning, and 3D FFT spectrum", async (
 
   await page.goto(appUrl);
   await expect(page.locator("#field")).toBeVisible();
-  await expect(page.locator("#fftCanvas")).toBeVisible();
   await waitForFieldReady(page);
+  await setSettingsDock(page, true, false);
+  await selectSettingsTab(page, "analysis", false);
   await setFftCollapsed(page, false, false);
+  await expect(page.locator("#fftCanvas")).toBeVisible();
 
   await narrator.say(page, NARRATION.intro);
   await demo.capture(
     page,
     "01-initial-fft-d5",
-    "Default D = 5 field alongside the live floating 3D FFT spectrum window.",
+    "Default D = 5 field alongside the live 3D FFT spectrum in the docked Analysis panel.",
     { fullPage: false },
   );
 
   await narrator.speakDuring(page, NARRATION.changeD, async () => {
-    await demoSelect(page, page.locator("#D"), "2", paced, 450);
+    const dSelect = await ensureControlVisible(page, "#D", paced, 150);
+    await demoSelect(page, dSelect, "2", paced, 450);
     await waitForFieldReady(page);
   });
   await expect(page.locator("#D")).toHaveValue("2");
@@ -98,7 +104,8 @@ test("Episode 2: Quadratic fields, K/alpha tuning, and 3D FFT spectrum", async (
   );
 
   await narrator.speakDuring(page, NARRATION.higherD, async () => {
-    await demoSelect(page, page.locator("#D"), "13", paced, 450);
+    const dSelect = await ensureControlVisible(page, "#D", paced, 150);
+    await demoSelect(page, dSelect, "13", paced, 450);
     await waitForFieldReady(page);
   });
   await expect(page.locator("#D")).toHaveValue("13");
@@ -110,12 +117,14 @@ test("Episode 2: Quadratic fields, K/alpha tuning, and 3D FFT spectrum", async (
   );
 
   await narrator.speakDuring(page, NARRATION.sweepK, async () => {
-    await demoSelect(page, page.locator("#D"), "5", paced, 250);
+    const dSelect = await ensureControlVisible(page, "#D", paced, 150);
+    await demoSelect(page, dSelect, "5", paced, 250);
     await demoSweepSlider(page, "#K", 12, paced, {
       steps: 12,
       durationMs: 750,
-      pauseAfterMs: 300,
+      pauseAfterMs: 250,
     });
+    await selectSettingsTab(page, "analysis", paced, 250);
   });
   await expect(page.locator("#kOut")).toHaveText("12");
   await demo.capture(
@@ -129,8 +138,9 @@ test("Episode 2: Quadratic fields, K/alpha tuning, and 3D FFT spectrum", async (
     await demoSweepSlider(page, "#alpha", 0.22, paced, {
       steps: 14,
       durationMs: 750,
-      pauseAfterMs: 300,
+      pauseAfterMs: 250,
     });
+    await selectSettingsTab(page, "analysis", paced, 250);
   });
   await demo.capture(
     page,
@@ -140,6 +150,7 @@ test("Episode 2: Quadratic fields, K/alpha tuning, and 3D FFT spectrum", async (
   );
 
   await narrator.speakDuring(page, NARRATION.fftInspect, async () => {
+    await selectSettingsTab(page, "analysis", paced, 150);
     await demoSweepSlider(page, "#fftRot", 135, paced, {
       steps: 14,
       durationMs: 650,

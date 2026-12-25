@@ -2,8 +2,10 @@ import { expect, test } from "@playwright/test";
 import {
   demoClick,
   demoSweepSlider,
+  ensureControlVisible,
   installDemoCursor,
-  setFftCollapsed,
+  setSettingsDock,
+  setSettingsOpen,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
@@ -72,12 +74,14 @@ test("Episode 4: Autocorrelation vector discovery and self-similar walk", async 
   await page.goto(appUrl);
   await expect(page.locator("#field")).toBeVisible();
   await waitForFieldReady(page);
-  await setFftCollapsed(page, true, false);
+  await setSettingsOpen(page, false, false);
 
   await narrator.say(page, NARRATION.intro);
 
   await narrator.speakDuring(page, NARRATION.analyze, async () => {
-    await demoClick(page, page.locator("#acCompute"), paced, 450);
+    await setSettingsDock(page, true, paced, 160);
+    const acCompute = await ensureControlVisible(page, "#acCompute", paced, 150);
+    await demoClick(page, acCompute, paced, 450);
     await waitForFieldReady(page);
   });
   await expect(page.locator("#acOut")).not.toHaveText("no vectors");
@@ -89,7 +93,8 @@ test("Episode 4: Autocorrelation vector discovery and self-similar walk", async 
   );
 
   await narrator.speakDuring(page, NARRATION.showVectors, async () => {
-    await demoClick(page, page.locator("#acShow"), paced, 450);
+    const acShow = await ensureControlVisible(page, "#acShow", paced, 120);
+    await demoClick(page, acShow, paced, 450);
     await waitForFieldReady(page);
   });
   await expect(page.locator("#acShow")).toHaveText("hide vectors");
@@ -101,9 +106,10 @@ test("Episode 4: Autocorrelation vector discovery and self-similar walk", async 
   );
 
   await narrator.speakDuring(page, NARRATION.stepWalk, async () => {
-    await demoClick(page, page.locator("#acStep"), paced, 400);
+    const acStep = await ensureControlVisible(page, "#acStep", paced, 120);
+    await demoClick(page, acStep, paced, 400);
     await waitForFieldReady(page);
-    await demoClick(page, page.locator("#acStep"), paced, 400);
+    await demoClick(page, acStep, paced, 400);
     await waitForFieldReady(page);
   });
   await demo.capture(
@@ -119,14 +125,16 @@ test("Episode 4: Autocorrelation vector discovery and self-similar walk", async 
       durationMs: 350,
       pauseAfterMs: 150,
     });
-    await demoClick(page, page.locator("#acPlay"), paced, 150);
+    const acPlay = await ensureControlVisible(page, "#acPlay", paced, 120);
+    await demoClick(page, acPlay, paced, 150);
     if (paced) {
       await page.waitForTimeout(1600);
     } else {
       await page.waitForTimeout(300);
     }
-    await demoClick(page, page.locator("#acPlay"), paced, 250);
+    await demoClick(page, acPlay, paced, 250);
     await waitForFieldReady(page);
+    await setSettingsOpen(page, false, paced, 200);
   });
   await expect(page.locator("#acPlay")).toHaveText("▶ play");
   await demo.capture(
