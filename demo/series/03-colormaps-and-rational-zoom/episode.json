@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-colormaps-and-rational-zoom",
+  "title": "Episode 3 — 2D Colormaps & Rational Lattice Navigation",
+  "projectName": "irrational-lattice",
+  "generatedAt": "2026-12-26T19:30:04.471Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 109.04,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 3: 2D colormaps, color cycling, pan, and rational zoom",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Two-dimensional colormaps encode two algebraic channels at once, pairing hue with field magnitude to expose hidden snap boundaries."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Default 2D colormap pairing snap distance with field magnitude.",
+          "imageRelPath": "screenshots/01-01-snap-2d-colormap.webp",
+          "alt": "Default 2D colormap pairing snap distance with field magnitude.",
+          "config": {
+            "label": "Default 2D colormap pairing snap distance with field magnitude.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Switching from snap distance to rational tensor irrational highlights where integer and root-D components reinforce or cancel."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Galois conjugate ⊗ field 2D colormap revealing dual-embedding structure.",
+          "imageRelPath": "screenshots/02-02-conjugate-2d-colormap.webp",
+          "alt": "Galois conjugate ⊗ field 2D colormap revealing dual-embedding structure.",
+          "config": {
+            "label": "Galois conjugate ⊗ field 2D colormap revealing dual-embedding structure.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#cmap2d=conj_mag",
+            "autoplayUrl": "../../../index.html?autoplay=1#cmap2d=conj_mag",
+            "paramsDiff": {
+              "cmap2d": "conj_mag"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "cmap2d": "conj_mag"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "You can also switch to a pure one-dimensional palette like magma or twilight and enable smooth color cycling without recomputing the field."
+        },
+        {
+          "kind": "screenshot",
+          "text": "1D magma palette after live color cycling on the cached field.",
+          "imageRelPath": "screenshots/03-03-magma-1d-colormap.webp",
+          "alt": "1D magma palette after live color cycling on the cached field.",
+          "config": {
+            "label": "1D magma palette after live color cycling on the cached field.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#cmap=magma&cmap2d=none",
+            "autoplayUrl": "../../../index.html?autoplay=1#cmap=magma&cmap2d=none",
+            "paramsDiff": {
+              "cmap": "magma",
+              "cmap2d": "none"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "cmap": "magma",
+                "cmap2d": "none"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Drag directly on the canvas to pan and scroll to zoom into the rational lattice. Coordinates stay encoded as exact fractions in the URL hash."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Zoomed and panned viewport with exact rational coordinates persisted in the URL hash.",
+          "imageRelPath": "screenshots/04-04-zoomed-and-panned.webp",
+          "alt": "Zoomed and panned viewport with exact rational coordinates persisted in the URL hash.",
+          "config": {
+            "label": "Zoomed and panned viewport with exact rational coordinates persisted in the URL hash.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#cmap=magma&panX=45993959%2F550548&panY=31969795%2F913491&zoom=559007%2F990315",
+            "autoplayUrl": "../../../index.html?autoplay=1#cmap=magma&panX=45993959%2F550548&panY=31969795%2F913491&zoom=559007%2F990315",
+            "paramsDiff": {
+              "cmap": "magma",
+              "panX": 83.54214164795904,
+              "panY": 34.9973836633342,
+              "zoom": 0.5644739300537773
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "cmap": "magma",
+                "panX": 83.54214164795904,
+                "panY": 34.9973836633342,
+                "zoom": 0.5644739300537773
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Integer offset buttons step the lattice origin cleanly, and Reset view returns immediately to the canonical origin."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Integer offset stepped to (1, 1) and viewport returned to the origin via Reset view.",
+          "imageRelPath": "screenshots/05-05-offset-and-reset.webp",
+          "alt": "Integer offset stepped to (1, 1) and viewport returned to the origin via Reset view.",
+          "config": {
+            "label": "Integer offset stepped to (1, 1) and viewport returned to the origin via Reset view.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#cmap=magma&offsetX=1&offsetY=1",
+            "autoplayUrl": "../../../index.html?autoplay=1#cmap=magma&offsetX=1&offsetY=1",
+            "paramsDiff": {
+              "cmap": "magma",
+              "offsetX": 1,
+              "offsetY": 1
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "cmap": "magma",
+                "offsetX": 1,
+                "offsetY": 1
+              }
+            }
+          }
+        }
+      ],
+      "durationMs": 48475
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-spectral-tuning-and-fields",
+  "title": "Episode 2 — Spectral Tuning & 3D FFT Bragg Peaks",
+  "projectName": "irrational-lattice",
+  "generatedAt": "2026-12-26T19:29:15.704Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 125.04,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 2: Quadratic fields, K/alpha tuning, and 3D FFT spectrum",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Because the field is built from algebraic gratings, its spectrum is a design surface. Notice the live 3D Fourier spectrum floating on the right."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Default D = 5 field alongside the live 3D FFT spectrum in the docked Analysis panel.",
+          "imageRelPath": "screenshots/01-01-initial-fft-d5.webp",
+          "alt": "Default D = 5 field alongside the live 3D FFT spectrum in the docked Analysis panel.",
+          "config": {
+            "label": "Default D = 5 field alongside the live 3D FFT spectrum in the docked Analysis panel.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Changing the square-free integer D switches the quadratic number field. Moving from root five to root two reshapes the incommensurate grating geometry."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Switching to ℚ(√2) reshapes the incommensurate grating geometry.",
+          "imageRelPath": "screenshots/02-02-field-d2.webp",
+          "alt": "Switching to ℚ(√2) reshapes the incommensurate grating geometry.",
+          "config": {
+            "label": "Switching to ℚ(√2) reshapes the incommensurate grating geometry.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#D=2",
+            "autoplayUrl": "../../../index.html?autoplay=1#D=2",
+            "paramsDiff": {
+              "D": "2"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "D": "2"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Jumping to D equals thirteen introduces a different quadratic irrational, altering both the spatial moire rhythm and the Bragg peak positions."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Higher square-free integer D = 13 yields a distinct moiré interference pattern.",
+          "imageRelPath": "screenshots/03-03-field-d13.webp",
+          "alt": "Higher square-free integer D = 13 yields a distinct moiré interference pattern.",
+          "config": {
+            "label": "Higher square-free integer D = 13 yields a distinct moiré interference pattern.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#D=13",
+            "autoplayUrl": "../../../index.html?autoplay=1#D=13",
+            "paramsDiff": {
+              "D": "13"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "D": "13"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Increasing K adds more algebraic frequencies to the sum. Watch the 3D FFT window populate with sharp pure-point spectral peaks."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Increasing K to 12 enriches both spatial texture and pure-point 3D FFT Bragg peaks.",
+          "imageRelPath": "screenshots/04-04-high-k-bragg-peaks.webp",
+          "alt": "Increasing K to 12 enriches both spatial texture and pure-point 3D FFT Bragg peaks.",
+          "config": {
+            "label": "Increasing K to 12 enriches both spatial texture and pure-point 3D FFT Bragg peaks.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#K=12",
+            "autoplayUrl": "../../../index.html?autoplay=1#K=12",
+            "paramsDiff": {
+              "K": 12
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "K": 12
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Tuning the frequency scale alpha stretches or compresses the interference bands, shifting the Bragg peaks radially outward in frequency space."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Raising frequency scale α shifts Bragg peaks outward in the 3D FFT spectrum.",
+          "imageRelPath": "screenshots/05-05-alpha-scale-shift.webp",
+          "alt": "Raising frequency scale α shifts Bragg peaks outward in the 3D FFT spectrum.",
+          "config": {
+            "label": "Raising frequency scale α shifts Bragg peaks outward in the 3D FFT spectrum.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#K=12&alpha=0.22",
+            "autoplayUrl": "../../../index.html?autoplay=1#K=12&alpha=0.22",
+            "paramsDiff": {
+              "K": 12,
+              "alpha": 0.22
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "K": 12,
+                "alpha": 0.22
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "You can rotate and tilt the 3D FFT surface directly to inspect peak symmetry and spectral weight in real time."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Rotated and tilted 3D FFT surface highlighting symmetric algebraic Bragg peaks.",
+          "imageRelPath": "screenshots/06-06-fft-rotated-view.webp",
+          "alt": "Rotated and tilted 3D FFT surface highlighting symmetric algebraic Bragg peaks.",
+          "config": {
+            "label": "Rotated and tilted 3D FFT surface highlighting symmetric algebraic Bragg peaks.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#K=12&alpha=0.22",
+            "autoplayUrl": "../../../index.html?autoplay=1#K=12&alpha=0.22",
+            "paramsDiff": {
+              "K": 12,
+              "alpha": 0.22
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "K": 12,
+                "alpha": 0.22
+              }
+            }
+          }
+        }
+      ],
+      "durationMs": 23696
+    }
+  ]
+}

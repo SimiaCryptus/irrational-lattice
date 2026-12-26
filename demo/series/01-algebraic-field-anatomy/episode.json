@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-algebraic-field-anatomy",
+  "title": "Episode 1 — Algebraic Field Anatomy in ℚ(√D)",
+  "projectName": "irrational-lattice",
+  "generatedAt": "2026-12-26T19:28:51.773Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 74.28,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 1: Algebraic field anatomy and exact vs trig engines",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Welcome to Irrational Lattice, a deterministic colored noise field built from quadratic number fields instead of randomness."
+        },
+        {
+          "kind": "narration",
+          "text": "In Q adjoin root five, each integer site receives an algebraic nudge eta of x, producing long-range moire interference on a plain square grid."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Default exact ℤ[√5] field magnitude |η(x)| with K = 3 incommensurate gratings.",
+          "imageRelPath": "screenshots/01-01-default-magnitude-q-sqrt5.webp",
+          "alt": "Default exact ℤ[√5] field magnitude |η(x)| with K = 3 incommensurate gratings.",
+          "config": {
+            "label": "Default exact ℤ[√5] field magnitude |η(x)| with K = 3 incommensurate gratings.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Switching Field mode to the rational part isolates the ordinary integer component a of x across the lattice."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Rational component |a(x)| isolated from the quadratic field displacement.",
+          "imageRelPath": "screenshots/02-02-rational-part.webp",
+          "alt": "Rational component |a(x)| isolated from the quadratic field displacement.",
+          "config": {
+            "label": "Rational component |a(x)| isolated from the quadratic field displacement.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#mode=rational",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=rational",
+            "paramsDiff": {
+              "mode": "rational"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "mode": "rational"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Now view the irrational part, b of x times root five. Keeping this component bounded away from zero is the rigidity that forbids periodicity."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Irrational component |b(x)|√5 whose nonzero lower bound enforces global aperiodicity.",
+          "imageRelPath": "screenshots/03-03-irrational-part.webp",
+          "alt": "Irrational component |b(x)|√5 whose nonzero lower bound enforces global aperiodicity.",
+          "config": {
+            "label": "Irrational component |b(x)|√5 whose nonzero lower bound enforces global aperiodicity.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#mode=irrational",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=irrational",
+            "paramsDiff": {
+              "mode": "irrational"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "mode": "irrational"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "The Galois conjugate flips the sign of root five, revealing the complementary internal-space shadow of the exact same algebraic field."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Galois conjugate |η̄(x)| = |a(x) − b(x)√5| revealing the algebraic twin embedding.",
+          "imageRelPath": "screenshots/04-04-galois-conjugate.webp",
+          "alt": "Galois conjugate |η̄(x)| = |a(x) − b(x)√5| revealing the algebraic twin embedding.",
+          "config": {
+            "label": "Galois conjugate |η̄(x)| = |a(x) − b(x)√5| revealing the algebraic twin embedding.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#mode=conjugate",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=conjugate",
+            "paramsDiff": {
+              "mode": "conjugate"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "mode": "conjugate"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Snap displacement measures how far each nudged point travels when projected back to the nearest integer lattice site."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Nearest-lattice snap displacement showing exact boundary transitions on ℤ².",
+          "imageRelPath": "screenshots/05-05-snap-displacement.webp",
+          "alt": "Nearest-lattice snap displacement showing exact boundary transitions on ℤ².",
+          "config": {
+            "label": "Nearest-lattice snap displacement showing exact boundary transitions on ℤ².",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#mode=snapped",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=snapped",
+            "paramsDiff": {
+              "mode": "snapped"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "mode": "snapped"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Compare the exact BigInt Beatty engine against the smooth trigonometric preview, which replaces crisp cut-and-project steps with continuous gratings."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Smooth trigonometric preview engine contrasting continuous interference with exact Beatty steps.",
+          "imageRelPath": "screenshots/06-06-smooth-trig-engine.webp",
+          "alt": "Smooth trigonometric preview engine contrasting continuous interference with exact Beatty steps.",
+          "config": {
+            "label": "Smooth trigonometric preview engine contrasting continuous interference with exact Beatty steps.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#engine=trig",
+            "autoplayUrl": "../../../index.html?autoplay=1#engine=trig",
+            "paramsDiff": {
+              "engine": "trig"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "engine": "trig"
+              }
+            }
+          }
+        }
+      ],
+      "durationMs": 21010
+    }
+  ]
+}

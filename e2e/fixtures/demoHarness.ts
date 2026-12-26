@@ -3,15 +3,15 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import type { AddressInfo } from "node:net";
 import path from "node:path";
 import type { Locator, Page } from "@playwright/test";
-import { DemoReport } from "../demoReport";
-import { DemoNarrator } from "../narrator";
-import { createSplashHelpers } from "./splash";
 import {
+  DemoNarrator,
+  DemoReport,
+  createSplashHelpers,
   demoClick,
   demoSelect,
   demoType,
   installDemoCursor,
-} from "./uiMotion";
+} from "../../../../packages/e2e-demo-kit/dist/index.js";
 
 export { demoClick, demoSelect, demoType, installDemoCursor };
 
@@ -446,8 +446,12 @@ export async function setupEpisode(options: {
     demoRoot: DEMO_ROOT,
     title: options.title,
     projectName: PROJECT_NAME,
+    experimentHref: "../../../index.html",
+    companionHref: "../../../../../companion/irrational-lattice/index.html",
   });
-  const narrator = new DemoNarrator();
+  const narrator = new DemoNarrator({
+    onSpeak: (text) => demo.logNarration(text),
+  });
 
   demo.init();
   await narrator.prerender(options.narrationLines);

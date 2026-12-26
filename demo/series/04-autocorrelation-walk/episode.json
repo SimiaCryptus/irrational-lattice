@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-autocorrelation-walk",
+  "title": "Episode 4 — Autocorrelation Analysis & Self-Similar Walks",
+  "projectName": "irrational-lattice",
+  "generatedAt": "2026-12-26T19:30:39.748Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 120.6,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 4: Autocorrelation vector discovery and self-similar walk",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Even though the field never repeats, it exhibits strong quasi-periodicity. Autocorrelation analysis locates the dominant near-repeat displacement vectors."
+        },
+        {
+          "kind": "narration",
+          "text": "Clicking analyze runs a zero-padded Wiener-Khinchin FFT and extracts the two strongest off-center autocorrelation peaks in lattice units."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Top-2 autocorrelation displacement vectors computed and reported in lattice units.",
+          "imageRelPath": "screenshots/01-01-autocorr-analyzed.webp",
+          "alt": "Top-2 autocorrelation displacement vectors computed and reported in lattice units.",
+          "config": {
+            "label": "Top-2 autocorrelation displacement vectors computed and reported in lattice units.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Toggling show vectors overlays both displacement arrows from the canvas center, complete with draggable handles for manual steering."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Autocorrelation vectors (+v and −v) overlaid on the lattice field with draggable endpoint handles.",
+          "imageRelPath": "screenshots/02-02-autocorr-vectors-overlay.webp",
+          "alt": "Autocorrelation vectors (+v and −v) overlaid on the lattice field with draggable endpoint handles.",
+          "config": {
+            "label": "Autocorrelation vectors (+v and −v) overlaid on the lattice field with draggable endpoint handles.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Each step jumps the viewport by a signed combination of those vectors, landing on a self-similar moire neighborhood without ever repeating exactly."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Viewport stepped along autocorrelation vectors into a self-similar moiré neighborhood.",
+          "imageRelPath": "screenshots/03-03-manual-walk-steps.webp",
+          "alt": "Viewport stepped along autocorrelation vectors into a self-similar moiré neighborhood.",
+          "config": {
+            "label": "Viewport stepped along autocorrelation vectors into a self-similar moiré neighborhood.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#panX=275%2F16&panY=-56%2F1",
+            "autoplayUrl": "../../../index.html?autoplay=1#panX=275%2F16&panY=-56%2F1",
+            "paramsDiff": {
+              "panX": 17.1875,
+              "panY": -56
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "panX": 17.1875,
+                "panY": -56
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Pressing play runs a continuous autocorrelation random walk across the infinite aperiodic plane, hopping smoothly from echo to echo."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Lattice view after running the continuous autocorrelation-driven random walk.",
+          "imageRelPath": "screenshots/04-04-after-autocorr-walk.webp",
+          "alt": "Lattice view after running the continuous autocorrelation-driven random walk.",
+          "config": {
+            "label": "Lattice view after running the continuous autocorrelation-driven random walk.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#panX=4125%2F16&panY=-32%2F1&acSpeed=4",
+            "autoplayUrl": "../../../index.html?autoplay=1#panX=4125%2F16&panY=-32%2F1&acSpeed=4",
+            "paramsDiff": {
+              "panX": 257.8125,
+              "panY": -32,
+              "acSpeed": 4
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "panX": 257.8125,
+                "panY": -32,
+                "acSpeed": 4
+              }
+            }
+          }
+        }
+      ],
+      "durationMs": 34985
+    }
+  ]
+}

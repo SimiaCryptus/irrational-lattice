@@ -1,0 +1,176 @@
+{
+  "$schema": "cognotik-math-recipes/v1",
+  "experiment": "irrational_lattice",
+  "recipes": [
+    {
+      "id": "R1-exact-hyperuniform-baseline",
+      "phenomenonId": "P1",
+      "title": "Exact Z[√5] Class I Hyperuniform Baseline",
+      "regime": "class-1-hyperuniform",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "irrational_lattice",
+        "v": 1,
+        "name": "Exact Z[sqrt(5)] Hyperuniform Baseline",
+        "params": {
+          "D": "5",
+          "engine": "exact",
+          "mode": "magnitude",
+          "K": 3,
+          "alpha": 0.08,
+          "eps": 0.3,
+          "size": 256,
+          "cmap": "viridis",
+          "cmap2d": "snap",
+          "seed": 0
+        }
+      },
+      "launchFlags": { "autoplay": false, "seed": 0 },
+      "url": "../../index.html#D=5&engine=exact&mode=magnitude&K=3&alpha=0.08&eps=0.3&cmap2d=snap",
+      "metrics": { "gammaBounded": 1.031, "gammaHighRes": 1.024, "spectralSlope": -0.559 },
+      "summary": "Exact BigInt Beatty gratings in Z[√5] produce crisp quasi-crystalline moiré ridges while preserving Class I hyperuniformity (γ = 1.031, matching uncorrelated Gaussian baselines)."
+    },
+    {
+      "id": "R2-trig-antihyperuniform",
+      "phenomenonId": "P2",
+      "title": "Smooth Trig Engine Split (Anti-Hyperuniform)",
+      "regime": "anti-hyperuniform-smooth",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "irrational_lattice",
+        "v": 1,
+        "name": "Smooth Trig Anti-Hyperuniform Field",
+        "params": {
+          "D": "5",
+          "engine": "trig",
+          "mode": "magnitude",
+          "K": 3,
+          "alpha": 0.08,
+          "eps": 0.3,
+          "size": 256,
+          "cmap": "viridis",
+          "cmap2d": "snap",
+          "seed": 0
+        }
+      },
+      "launchFlags": { "autoplay": false, "seed": 0 },
+      "url": "../../index.html#D=5&engine=trig&mode=magnitude&K=3&alpha=0.08&eps=0.3&cmap2d=snap",
+      "metrics": { "gammaBounded": 1.85, "gammaHighRes": 2.366, "spectralSlope": -3.6 },
+      "summary": "Switching to smooth float64 sinusoids concentrates energy at low wavenumbers (β = -3.60), creating coherent long-wavelength swells that destroy hyperuniformity (γ = 2.366)."
+    },
+    {
+      "id": "R3-large-amp-snap-seams",
+      "phenomenonId": "P3",
+      "title": "Large-Amplitude Voronoi Snap-Seam Network",
+      "regime": "multi-cell-snapping",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "irrational_lattice",
+        "v": 1,
+        "name": "Large-Amplitude Snap Seams",
+        "params": {
+          "D": "5",
+          "engine": "exact",
+          "mode": "snapped",
+          "K": 3,
+          "alpha": 0.08,
+          "eps": 1.5,
+          "size": 256,
+          "cmap": "viridis",
+          "cmap2d": "snap",
+          "seed": 0
+        }
+      },
+      "launchFlags": { "autoplay": false, "seed": 0 },
+      "url": "../../index.html#D=5&engine=exact&mode=snapped&K=3&alpha=0.08&eps=1.5&cmap2d=snap",
+      "metrics": { "gammaLarge": 1.118, "rawMaxBound": 0.7071 },
+      "summary": "Raising ε = 1.5 pushes displaced sites across multiple half-integer Voronoi boundaries, lighting up a dense geometric network of exact snap-displacement seams."
+    },
+    {
+      "id": "R4-high-k-sawtooth-floor",
+      "phenomenonId": "P4",
+      "title": "High-Mode Sawtooth Harmonic Floor (D=13, K=16)",
+      "regime": "broadband-harmonic-floor",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "irrational_lattice",
+        "v": 1,
+        "name": "High-Mode Sawtooth Harmonic Floor",
+        "params": {
+          "D": "13",
+          "engine": "exact",
+          "mode": "magnitude",
+          "K": 16,
+          "alpha": 0.25,
+          "eps": 0.3,
+          "size": 256,
+          "cmap": "viridis",
+          "cmap2d": "none",
+          "seed": 0
+        }
+      },
+      "launchFlags": { "autoplay": false, "seed": 0 },
+      "url": "../../index.html#D=13&engine=exact&mode=magnitude&K=16&alpha=0.25&eps=0.3&cmap2d=none",
+      "metrics": { "achievedBetaMin": -0.401, "achievedBetaMax": -0.318, "gammaD13": 0.996 },
+      "summary": "Superposing K=16 incommensurate Z[√13] Beatty gratings exposes the irreducible 1/m sawtooth harmonic floor (β pinned near -0.35) while keeping γ = 0.996."
+    },
+    {
+      "id": "R5-aliasing-supersample",
+      "phenomenonId": "P5",
+      "title": "Nyquist Aliasing & 4x Supersampling Rescue",
+      "regime": "aliasing-mitigation",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "irrational_lattice",
+        "v": 1,
+        "name": "Nyquist Aliasing 4x Supersample",
+        "params": {
+          "D": "5",
+          "engine": "exact",
+          "mode": "snapped",
+          "K": 3,
+          "alpha": 1.5,
+          "eps": 0.3,
+          "size": 256,
+          "upsample": 4,
+          "cmap": "viridis",
+          "cmap2d": "snap",
+          "seed": 0
+        }
+      },
+      "launchFlags": { "autoplay": false, "seed": 0 },
+      "url": "../../index.html#D=5&engine=exact&mode=snapped&K=3&alpha=1.5&eps=0.3&upsample=4&cmap2d=snap",
+      "metrics": { "nyquistU1": 1.5, "nyquistU4": 0.375, "exactStdU1": 0.153, "exactStdU4": 0.0424 },
+      "summary": "At α=1.5, point sampling (u=1) crosses the Nyquist limit (N=1.50) and injects severe moiré aliasing; 4x box supersampling brings N=0.38 and suppresses false seams."
+    },
+    {
+      "id": "R6-horizon-catastrophe-fractal",
+      "phenomenonId": "P6",
+      "title": "Precision-Horizon Catastrophe & Algebraic Fractals",
+      "regime": "ieee754-breakdown",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "irrational_lattice",
+        "v": 1,
+        "name": "Precision-Horizon Catastrophe",
+        "params": {
+          "D": "5",
+          "engine": "exact",
+          "mode": "fractal:horizon_catastrophe",
+          "fractalIter": 14,
+          "K": 3,
+          "alpha": 0.08,
+          "eps": 0.3,
+          "size": 256,
+          "cmap": "viridis",
+          "cmap2d": "none",
+          "seed": 0
+        }
+      },
+      "launchFlags": { "autoplay": false, "seed": 0 },
+      "url": "../../index.html#D=5&engine=exact&mode=fractal%3Ahorizon_catastrophe&fractalIter=14&K=3&alpha=0.08&eps=0.3&cmap2d=none",
+      "metrics": { "onsetExponentBc": 44, "meanFlipRateB52": 0.0285, "maxFlipRateB52": 0.168 },
+      "summary": "Visualizes exact Q(√5) vs. IEEE-754 float64 snap divergence seams that erupt past pan horizon b_c ≈ 44 and reach up to 16.8% mis-snapped sites at P = 2^52."
+    }
+  ]
+}

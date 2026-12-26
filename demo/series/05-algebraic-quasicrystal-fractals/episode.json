@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "slug": "05-algebraic-quasicrystal-fractals",
+  "title": "Episode 5 — Algebraic & Quasicrystal Fractals",
+  "projectName": "irrational-lattice",
+  "generatedAt": "2026-12-26T19:31:03.426Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 66.8,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 5: Six algebraic and quasicrystal fractal generators",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Beyond scalar fields, Irrational Lattice includes six algebraic and quasicrystal fractal modes built directly on Q adjoin root D."
+        },
+        {
+          "kind": "narration",
+          "text": "Snap Julia Basins iterates the algebraic nudge and nearest-lattice snap, coloring each pixel by locking time and terminal lattice basin."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Snap Julia Basins colored by iterated locking time and terminal ℤ² basin hash.",
+          "imageRelPath": "screenshots/01-01-fractal-snap-julia.webp",
+          "alt": "Snap Julia Basins colored by iterated locking time and terminal ℤ² basin hash.",
+          "config": {
+            "label": "Snap Julia Basins colored by iterated locking time and terminal ℤ² basin hash.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#mode=fractal%3Asnap_julia&fractalIter=20",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=fractal%3Asnap_julia&fractalIter=20",
+            "paramsDiff": {
+              "mode": "fractal:snap_julia",
+              "fractalIter": 20
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "mode": "fractal:snap_julia",
+                "fractalIter": 20
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Galois Conjugate Carpet folds coordinates through the Minkowski embedding, coloring regions by the hyperbolic quadratic field norm."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Galois Conjugate Carpet driven by the Minkowski embedding and hyperbolic field norm.",
+          "imageRelPath": "screenshots/02-02-fractal-galois-carpet.webp",
+          "alt": "Galois Conjugate Carpet driven by the Minkowski embedding and hyperbolic field norm.",
+          "config": {
+            "label": "Galois Conjugate Carpet driven by the Minkowski embedding and hyperbolic field norm.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#mode=fractal%3Agalois_carpet&fractalIter=20",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=fractal%3Agalois_carpet&fractalIter=20",
+            "paramsDiff": {
+              "mode": "fractal:galois_carpet",
+              "fractalIter": 20
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "mode": "fractal:galois_carpet",
+                "fractalIter": 20
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Metallic Weierstrass-Beatty sums multi-scale exact Beatty steps across powers of metallic ratios, creating jagged self-similar ridges."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Metallic Weierstrass–Beatty fractal built from multi-scale exact Beatty steps.",
+          "imageRelPath": "screenshots/03-03-fractal-beatty-weierstrass.webp",
+          "alt": "Metallic Weierstrass–Beatty fractal built from multi-scale exact Beatty steps.",
+          "config": {
+            "label": "Metallic Weierstrass–Beatty fractal built from multi-scale exact Beatty steps.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#mode=fractal%3Abeatty_weierstrass&fractalIter=20",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=fractal%3Abeatty_weierstrass&fractalIter=20",
+            "paramsDiff": {
+              "mode": "fractal:beatty_weierstrass",
+              "fractalIter": 20
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "mode": "fractal:beatty_weierstrass",
+                "fractalIter": 20
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Diophantine Resonance Flame maps rational approximation resonances across the field, lighting up delicate algebraic filaments."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Diophantine Resonance Flame highlighting rational approximation filaments.",
+          "imageRelPath": "screenshots/04-04-fractal-diophantine-flame.webp",
+          "alt": "Diophantine Resonance Flame highlighting rational approximation filaments.",
+          "config": {
+            "label": "Diophantine Resonance Flame highlighting rational approximation filaments.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#mode=fractal%3Adiophantine_flame&fractalIter=20&cmap=fire",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=fractal%3Adiophantine_flame&fractalIter=20&cmap=fire",
+            "paramsDiff": {
+              "mode": "fractal:diophantine_flame",
+              "fractalIter": 20,
+              "cmap": "fire"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "mode": "fractal:diophantine_flame",
+                "fractalIter": 20,
+                "cmap": "fire"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Finally, Precision-Horizon Catastrophe and Quasicrystal Kick Attractor reveal boundary instabilities and kicked-rotor quasicrystal orbits."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Quasicrystal Kick Attractor rendered in the plasma palette.",
+          "imageRelPath": "screenshots/05-05-fractal-quasicrystal-attractor.webp",
+          "alt": "Quasicrystal Kick Attractor rendered in the plasma palette.",
+          "config": {
+            "label": "Quasicrystal Kick Attractor rendered in the plasma palette.",
+            "experimentSlug": "irrational-lattice",
+            "url": "../../../index.html#mode=fractal%3Aquasicrystal_attractor&fractalIter=20&cmap=plasma",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=fractal%3Aquasicrystal_attractor&fractalIter=20&cmap=plasma",
+            "paramsDiff": {
+              "mode": "fractal:quasicrystal_attractor",
+              "fractalIter": 20,
+              "cmap": "plasma"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "irrational-lattice",
+              "v": 1,
+              "params": {
+                "mode": "fractal:quasicrystal_attractor",
+                "fractalIter": 20,
+                "cmap": "plasma"
+              }
+            }
+          }
+        }
+      ],
+      "durationMs": 23363
+    }
+  ]
+}

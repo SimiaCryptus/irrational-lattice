@@ -20,6 +20,7 @@ import { createRng } from './rng.mjs';
 import { computePatchL2Diff, collectMetrics } from './metrics.mjs';
 import { renderFieldToPng } from './render-png.mjs';
 import { evaluateConfig, runSingleTask } from './worker.mjs';
+import { loadConfigInput, loadRecipesFile } from '../../../scripts/lib/experiment-cli-kit.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const LAB_DIR = resolve(__dirname, '..');
@@ -168,12 +169,12 @@ function percentile(sorted, p) {
 }
 
 function buildOpts(values, configDefaults = {}) {
-  const D = parseIntStrict(values.D, 'D', configDefaults.D ?? 5);
+  const D = parseIntStrict(values.D, 'D', configDefaults.D !== undefined ? Number(configDefaults.D) : 5);
   const engine = values.engine ?? configDefaults.engine ?? 'exact';
   const mode = values.mode ?? configDefaults.mode ?? 'magnitude';
   const K = parseIntStrict(values.K, 'K', configDefaults.K ?? 3);
-  const alphaScale = parseRational(values.alpha, configDefaults.alphaScale ?? 0.08);
-  const epsilon = parseRational(values.eps, configDefaults.epsilon ?? 0.3);
+  const alphaScale = parseRational(values.alpha, configDefaults.alphaScale ?? configDefaults.alpha ?? 0.08);
+  const epsilon = parseRational(values.eps, configDefaults.epsilon ?? configDefaults.eps ?? 0.3);
   const seed = parseIntStrict(values.seed, 'seed', configDefaults.seed ?? 0);
   const size = parseIntStrict(values.size, 'size', configDefaults.size ?? 256);
   const width = parseIntStrict(values.width, 'width', configDefaults.width ?? size);
@@ -234,12 +235,13 @@ async function writeRunMeta(outDir, meta) {
 
 async function cmdRun(values, rawArgs) {
   const runId = makeRunId();
-  const config = values.config ? JSON.parse(await readFile(values.config, 'utf8')) : {};
-  const opts = buildOpts(values, config.defaults || config);
+  const loadedCfg = values.config ? loadConfigInput(values.config) : null;
+  const configDefaults = loadedCfg ? (loadedCfg.params?.defaults || loadedCfg.params || {}) : {};
+  const opts = buildOpts(values, configDefaults);
   const format = values.format || 'jsonl';
   if (!VALID_FORMATS.has(format)) throw new Error(`Invalid --format: ${format}`);
-  const fftN = parseIntStrict(values['fft-n'], 'fft-n', config.defaults?.fftN ?? 64);
-  const metricsList = parseMetricsList(values.metrics, config.defaults || config);
+  const fftN = parseIntStrict(values['fft-n'], 'fft-n', configDefaults.fftN ?? 64);
+  const metricsList = parseMetricsList(values.metrics, configDefaults);
   const outDir = resolve(values.out || join(LAB_DIR, 'results', runId));
   await mkdir(outDir, { recursive: true });
 
@@ -775,6 +777,24 @@ async function cmdVerify(values) {
     }
   }
 
+  if (values.recipes) {
+    const catalog = loadRecipesFile(values.recipes);
+    const recipeResults = [];
+    for (const r of catalog.recipes) {
+      const p = r.envelope?.params || {};
+      const rOpts = buildOpts({ size: '64' }, { ...p, size: 64, upsample: Math.min(Number(p.upsample ?? 1), 2) });
+      const a = runSingleTask({ opts: rOpts, metricsList: ['basic'], fftN: 64, includeTiming: false });
+      const b = runSingleTask({ opts: rOpts, metricsList: ['basic'], fftN: 64, includeTiming: false });
+      assert(JSON.stringify(a.row) === JSON.stringify(b.row), `recipe ${r.id} determinism`);
+      assert(
+        Number.isFinite(a.result.rawMin) && Number.isFinite(a.result.rawMax),
+        `recipe ${r.id} finite range`
+      );
+      recipeResults.push({ id: r.id, status: 'pass', rawMin: a.result.rawMin, rawMax: a.result.rawMax });
+    }
+    results.push({ check: 'recipes', status: 'pass', count: recipeResults.length, recipes: recipeResults });
+  }
+
   if (!values.quiet) {
     console.log(JSON.stringify({ ok: true, results }, null, 2));
   }
@@ -820,6 +840,7 @@ async function main() {
         'sample-every': { type: 'string' },
         concurrency: { type: 'string' },
         checks: { type: 'string' },
+        recipes: { type: 'string' },
         'ui-capture': { type: 'boolean', default: false },
         'dump-raw': { type: 'boolean', default: false },
         out: { type: 'string' },
