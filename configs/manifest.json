@@ -1,0 +1,350 @@
+{
+  "$schema": "cognotik-math-configs-manifest/v1",
+  "experiment": "irrational-lattice",
+  "dir": "irrational_lattice",
+  "title": "Irrational Lattice",
+  "generatedAt": "2026-12-27T00:45:43.902Z",
+  "configs": [
+    {
+      "id": "exact-hyperuniform-baseline",
+      "title": "Exact Z[√5] Class I Hyperuniform Baseline",
+      "description": "Exact BigInt Beatty gratings in Z[√5] produce crisp quasi-crystalline moiré ridges while preserving Class I hyperuniformity (γ = 1.031, matching uncorrelated Gaussian baselines).",
+      "tags": [
+        "class-1-hyperuniform",
+        "P1"
+      ],
+      "preset": null,
+      "params": {
+        "D": "5",
+        "engine": "exact",
+        "mode": "magnitude",
+        "K": 3,
+        "alpha": 0.08,
+        "eps": 0.3,
+        "size": 256,
+        "cmap": "viridis",
+        "cmap2d": "snap",
+        "seed": 0
+      },
+      "paramsDiff": {
+        "D": "5",
+        "engine": "exact",
+        "mode": "magnitude",
+        "K": 3,
+        "alpha": 0.08,
+        "eps": 0.3,
+        "size": 256,
+        "cmap": "viridis",
+        "cmap2d": "snap",
+        "seed": 0
+      },
+      "launch": {
+        "autoplay": false,
+        "hud": "min",
+        "seed": 0,
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "irrational-lattice",
+        "v": 1,
+        "params": {}
+      },
+      "urlSuffix": "?autoplay=0&hud=min#D=5&engine=exact&mode=magnitude&K=3&alpha=0.08&eps=0.3&size=256&cmap=viridis&cmap2d=snap&seed=0",
+      "autoplaySuffix": "?autoplay=1",
+      "render": "configs/renders/exact-hyperuniform-baseline.webp",
+      "hash": "f71e1f203050",
+      "metrics": {
+        "gammaBounded": 1.031,
+        "gammaHighRes": 1.024,
+        "spectralSlope": -0.559,
+        "telemetry": "D=5 · K=3 · z=2.00 · 1381ms",
+        "canvas": "410x256",
+        "renderMs": 3060,
+        "consoleErrors": 0
+      },
+      "renderedAt": "2026-12-27T00:45:09.753Z"
+    },
+    {
+      "id": "trig-antihyperuniform",
+      "title": "Smooth Trig Engine Split (Anti-Hyperuniform)",
+      "description": "Switching to smooth float64 sinusoids concentrates energy at low wavenumbers (β = -3.60), creating coherent long-wavelength swells that destroy hyperuniformity (γ = 2.366).",
+      "tags": [
+        "anti-hyperuniform-smooth",
+        "P2"
+      ],
+      "preset": null,
+      "params": {
+        "D": "5",
+        "engine": "trig",
+        "mode": "magnitude",
+        "K": 3,
+        "alpha": 0.08,
+        "eps": 0.3,
+        "size": 256,
+        "cmap": "viridis",
+        "cmap2d": "snap",
+        "seed": 0
+      },
+      "paramsDiff": {
+        "engine": "trig"
+      },
+      "launch": {
+        "autoplay": false,
+        "hud": "min",
+        "seed": 0,
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "irrational-lattice",
+        "v": 1,
+        "params": {
+          "engine": "trig"
+        }
+      },
+      "urlSuffix": "#engine=trig",
+      "autoplaySuffix": "?autoplay=1#engine=trig",
+      "render": "configs/renders/trig-antihyperuniform.webp",
+      "hash": "c0dbe2edefc2",
+      "metrics": {
+        "gammaBounded": 1.85,
+        "gammaHighRes": 2.366,
+        "spectralSlope": -3.6,
+        "telemetry": "D=5 · K=3 · z=2.00 · 74ms",
+        "canvas": "410x256",
+        "renderMs": 1609,
+        "consoleErrors": 0
+      },
+      "renderedAt": "2026-12-27T00:45:11.400Z"
+    },
+    {
+      "id": "large-amp-snap-seams",
+      "title": "Large-Amplitude Voronoi Snap-Seam Network",
+      "description": "Raising ε = 1.5 pushes displaced sites across multiple half-integer Voronoi boundaries, lighting up a dense geometric network of exact snap-displacement seams.",
+      "tags": [
+        "multi-cell-snapping",
+        "P3"
+      ],
+      "preset": null,
+      "params": {
+        "D": "5",
+        "engine": "exact",
+        "mode": "snapped",
+        "K": 3,
+        "alpha": 0.08,
+        "eps": 1.5,
+        "size": 256,
+        "cmap": "viridis",
+        "cmap2d": "snap",
+        "seed": 0
+      },
+      "paramsDiff": {
+        "mode": "snapped",
+        "eps": 1.5
+      },
+      "launch": {
+        "autoplay": false,
+        "hud": "min",
+        "seed": 0,
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "irrational-lattice",
+        "v": 1,
+        "params": {
+          "mode": "snapped",
+          "eps": 1.5
+        }
+      },
+      "urlSuffix": "#mode=snapped&eps=1.5",
+      "autoplaySuffix": "?autoplay=1#mode=snapped&eps=1.5",
+      "render": "configs/renders/large-amp-snap-seams.webp",
+      "hash": "9e914edc151d",
+      "metrics": {
+        "gammaLarge": 1.118,
+        "rawMaxBound": 0.7071,
+        "telemetry": "D=5 · K=3 · z=2.00 · 1381ms",
+        "canvas": "410x256",
+        "renderMs": 2950,
+        "consoleErrors": 0
+      },
+      "renderedAt": "2026-12-27T00:45:14.391Z"
+    },
+    {
+      "id": "high-k-sawtooth-floor",
+      "title": "High-Mode Sawtooth Harmonic Floor (D=13, K=16)",
+      "description": "Superposing K=16 incommensurate Z[√13] Beatty gratings exposes the irreducible 1/m sawtooth harmonic floor (β pinned near -0.35) while keeping γ = 0.996.",
+      "tags": [
+        "broadband-harmonic-floor",
+        "P4"
+      ],
+      "preset": null,
+      "params": {
+        "D": "13",
+        "engine": "exact",
+        "mode": "magnitude",
+        "K": 16,
+        "alpha": 0.25,
+        "eps": 0.3,
+        "size": 256,
+        "cmap": "viridis",
+        "cmap2d": "none",
+        "seed": 0
+      },
+      "paramsDiff": {
+        "D": "13",
+        "K": 16,
+        "alpha": 0.25,
+        "cmap2d": "none"
+      },
+      "launch": {
+        "autoplay": false,
+        "hud": "min",
+        "seed": 0,
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "irrational-lattice",
+        "v": 1,
+        "params": {
+          "D": "13",
+          "K": 16,
+          "alpha": 0.25,
+          "cmap2d": "none"
+        }
+      },
+      "urlSuffix": "#D=13&K=16&alpha=0.25&cmap2d=none",
+      "autoplaySuffix": "?autoplay=1#D=13&K=16&alpha=0.25&cmap2d=none",
+      "render": "configs/renders/high-k-sawtooth-floor.webp",
+      "hash": "a3918359d057",
+      "metrics": {
+        "achievedBetaMin": -0.401,
+        "achievedBetaMax": -0.318,
+        "gammaD13": 0.996,
+        "telemetry": "D=13 · K=16 · z=2.00 · 3429ms",
+        "canvas": "410x256",
+        "renderMs": 4971,
+        "consoleErrors": 0
+      },
+      "renderedAt": "2026-12-27T00:45:19.403Z"
+    },
+    {
+      "id": "aliasing-supersample",
+      "title": "Nyquist Aliasing & 4x Supersampling Rescue",
+      "description": "At α=1.5, point sampling (u=1) crosses the Nyquist limit (N=1.50) and injects severe moiré aliasing; 4x box supersampling brings N=0.38 and suppresses false seams.",
+      "tags": [
+        "aliasing-mitigation",
+        "P5"
+      ],
+      "preset": null,
+      "params": {
+        "D": "5",
+        "engine": "exact",
+        "mode": "snapped",
+        "K": 3,
+        "alpha": 1.5,
+        "eps": 0.3,
+        "size": 256,
+        "upsample": 4,
+        "cmap": "viridis",
+        "cmap2d": "snap",
+        "seed": 0
+      },
+      "paramsDiff": {
+        "mode": "snapped",
+        "alpha": 1.5,
+        "upsample": 4
+      },
+      "launch": {
+        "autoplay": false,
+        "hud": "min",
+        "seed": 0,
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "irrational-lattice",
+        "v": 1,
+        "params": {
+          "mode": "snapped",
+          "alpha": 1.5,
+          "upsample": 4
+        }
+      },
+      "urlSuffix": "#mode=snapped&alpha=1.5&upsample=4",
+      "autoplaySuffix": "?autoplay=1#mode=snapped&alpha=1.5&upsample=4",
+      "render": "configs/renders/aliasing-supersample.webp",
+      "hash": "36f548c98345",
+      "metrics": {
+        "nyquistU1": 1.5,
+        "nyquistU4": 0.375,
+        "exactStdU1": 0.153,
+        "exactStdU4": 0.0424,
+        "telemetry": "D=5 · K=3 · z=2.00 · 20931ms",
+        "canvas": "410x256",
+        "renderMs": 22507,
+        "consoleErrors": 0
+      },
+      "renderedAt": "2026-12-27T00:45:41.948Z"
+    },
+    {
+      "id": "horizon-catastrophe-fractal",
+      "title": "Precision-Horizon Catastrophe & Algebraic Fractals",
+      "description": "Visualizes exact Q(√5) vs. IEEE-754 float64 snap divergence seams that erupt past pan horizon b_c ≈ 44 and reach up to 16.8% mis-snapped sites at P = 2^52.",
+      "tags": [
+        "ieee754-breakdown",
+        "P6"
+      ],
+      "preset": null,
+      "params": {
+        "D": "5",
+        "engine": "exact",
+        "mode": "fractal:horizon_catastrophe",
+        "fractalIter": 14,
+        "K": 3,
+        "alpha": 0.08,
+        "eps": 0.3,
+        "size": 256,
+        "cmap": "viridis",
+        "cmap2d": "none",
+        "seed": 0
+      },
+      "paramsDiff": {
+        "mode": "fractal:horizon_catastrophe",
+        "cmap2d": "none"
+      },
+      "launch": {
+        "autoplay": false,
+        "hud": "min",
+        "seed": 0,
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "irrational-lattice",
+        "v": 1,
+        "params": {
+          "mode": "fractal:horizon_catastrophe",
+          "cmap2d": "none"
+        }
+      },
+      "urlSuffix": "#mode=fractal%3Ahorizon_catastrophe&cmap2d=none",
+      "autoplaySuffix": "?autoplay=1#mode=fractal%3Ahorizon_catastrophe&cmap2d=none",
+      "render": "configs/renders/horizon-catastrophe-fractal.webp",
+      "hash": "b6e1718c8586",
+      "metrics": {
+        "onsetExponentBc": 44,
+        "meanFlipRateB52": 0.0285,
+        "maxFlipRateB52": 0.168,
+        "telemetry": "D=5 · K=3 · z=2.00 · 389ms",
+        "canvas": "410x256",
+        "renderMs": 1911,
+        "consoleErrors": 0
+      },
+      "renderedAt": "2026-12-27T00:45:43.899Z"
+    }
+  ]
+}
